@@ -1,0 +1,8 @@
+id,question,answer_scale,closest_seed,suggested_group,cosine_similarity,baseline_cluster,baseline_seed_ids,expected_group
+Q02,Was your delivery late?,Yes / No,Q01,Arrival by promised date,0.7221588,2,,Arrival by promised date
+Q03,Did your order arrive by the promised date?,Yes / No,Q01,Arrival by promised date,0.7825042,1,Q01,Arrival by promised date
+Q06,Was the shipping box intact when you received it?,Yes / No,Q05,Package condition,0.7024852,4,Q05,Package condition
+Q07,How much damage did you see on the shipping box at delivery?,None / Slight / Moderate / Severe,Q05,Package condition,0.630815,5,,Package condition
+Q09,Did the retailer approve your refund request?,Yes / No,Q08,Refund approval,0.83842385,6,Q08,Refund approval
+Q10,Did the money reach your account?,Yes / No,Q11,Refund received,0.6961717,7,,Refund received
+Q12,Can you see the refund credit on your account statement?,Yes / No,Q11,Refund received,0.79318976,8,Q11,Refund received

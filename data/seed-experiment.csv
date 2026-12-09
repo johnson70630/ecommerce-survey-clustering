@@ -1,0 +1,13 @@
+id,role,group
+Q01,seed,Arrival by promised date
+Q02,holdout,Arrival by promised date
+Q03,holdout,Arrival by promised date
+Q04,seed,Elapsed delivery time
+Q05,seed,Package condition
+Q06,holdout,Package condition
+Q07,holdout,Package condition
+Q08,seed,Refund approval
+Q09,holdout,Refund approval
+Q10,holdout,Refund received
+Q11,seed,Refund received
+Q12,holdout,Refund received

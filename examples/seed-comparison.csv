@@ -1,0 +1,5 @@
+scope,method,pairs,tp,fp,fn,tn,precision,recall,f1
+holdout_to_seed,nearest_seed,35,7,0,0,28,1.0,1.0,1.0
+holdout_to_seed,clustering_0.30,35,4,0,3,28,1.0,0.5714285714285714,0.7272727272727273
+holdout_to_holdout,nearest_seed,21,3,0,0,18,1.0,1.0,1.0
+holdout_to_holdout,clustering_0.30,21,0,0,3,18,0.0,0.0,0.0
