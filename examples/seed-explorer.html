@@ -45,31 +45,36 @@ table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;bo
       "id": "Q01",
       "question": "Did your order arrive on time?",
       "answer_scale": "Yes / No",
-      "group": "Arrival by promised date"
+      "group": "Arrival by promised date",
+      "baseline_cluster": 1
     },
     {
       "id": "Q04",
       "question": "How many days passed between placing your order and receiving it?",
       "answer_scale": "Whole number of days (0 = same day)",
-      "group": "Elapsed delivery time"
+      "group": "Elapsed delivery time",
+      "baseline_cluster": 3
     },
     {
       "id": "Q05",
       "question": "Was the outer packaging damaged when it arrived?",
       "answer_scale": "Yes / No",
-      "group": "Package condition"
+      "group": "Package condition",
+      "baseline_cluster": 4
     },
     {
       "id": "Q08",
       "question": "Was your refund approved?",
       "answer_scale": "Yes / No",
-      "group": "Refund approval"
+      "group": "Refund approval",
+      "baseline_cluster": 6
     },
     {
       "id": "Q11",
       "question": "Has the refund appeared in your account?",
       "answer_scale": "Yes / No",
-      "group": "Refund received"
+      "group": "Refund received",
+      "baseline_cluster": 8
     }
   ],
   "targets": [
@@ -233,33 +238,48 @@ const view = document.getElementById('view');
 const menu = document.getElementById('step');
 const previous = document.getElementById('previous');
 const next = document.getElementById('next');
+const questions = [...seeds, ...targets].sort((a,b) => a.id.localeCompare(b.id));
 const last = targets.length + 1;
-const names = ['Start · labeled seeds', ...targets.map((q,i) => (i+1)+' · '+q.id), 'Results · precision and recall'];
+const names = ['Start · labeled seeds', ...targets.map((q,i) => (i+1)+' · '+q.id), 'Results · all questions and metrics'];
 names.forEach((label,i) => menu.add(new Option(label,i)));
 function escapeText(value) {
   const span = document.createElement('span');
   span.textContent = value;
   return span.innerHTML;
 }
+function clusterMembers(q) {
+  return questions.filter(other => other.baseline_cluster === q.baseline_cluster);
+}
+function priorGroup(q) {
+  const members = clusterMembers(q);
+  const list = members.length === 1 ? 'singleton' : members.map(other => other.id).join(' + ');
+  return 'Group '+q.baseline_cluster+' · '+list;
+}
+function comparisonTable(items) {
+  const rows = items.map(q => {
+    const label = q.group || q.suggested_group;
+    const role = q.group ? 'Labeled seed' : 'Suggested from '+q.closest_seed;
+    return '<tr data-question="'+q.id+'"><td><b>'+q.id+'</b><span class="question">'+escapeText(q.question)+'</span></td>'+
+      '<td>'+escapeText(label)+'<span class="question">'+role+'</span></td>'+
+      '<td>'+priorGroup(q)+'</td></tr>';
+  }).join('');
+  return '<div class="scroll"><table><thead><tr><th>Question</th><th>Seed method</th><th>Previous clustering · 0.30</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
 function origin() {
-  const rows = seeds.map(s => '<div class="seed"><b>'+s.id+'</b><strong>'+escapeText(s.group)+'</strong><span class="question">'+escapeText(s.question)+'</span></div>').join('');
-  return '<span class="kicker">Starting examples</span><h2>Five questions with known groups</h2><p>MiniLM encodes the original wording. Each new question takes the label of the seed with the highest cosine similarity. These five seeds stay fixed throughout.</p>'+rows;
+  return '<span class="kicker">Starting examples</span><h2>Five questions with known groups</h2><p>MiniLM encodes the original wording. Each new question takes the label of the seed with the highest cosine similarity. These five seeds stay fixed throughout.</p>'+comparisonTable(seeds);
 }
 function decision(q,step) {
   const ranked = seeds.map((seed,i) => ({seed, score:q.scores[i]})).sort((a,b) => b.score-a.score);
-  const bars = ranked.map(({seed,score},i) => '<div class="score '+(i===0?'winner':'')+'"><div><strong>'+seed.id+' · '+escapeText(seed.group)+'</strong><span class="question">'+escapeText(seed.question)+'</span></div><div class="track"><div class="fill" style="width:'+100*score+'%"></div></div><b class="value">'+score.toFixed(3)+'</b></div>').join('');
-  const baseline = q.baseline_seed_ids ? 'Grouped with '+q.baseline_seed_ids : 'Singleton';
+  const bars = ranked.map(({seed,score},i) => '<div class="score '+(i===0?'winner':'')+'"><div><strong>'+seed.id+' · '+escapeText(seed.group)+'</strong><span class="question">'+escapeText(seed.question)+'</span><span class="question">Previous: '+priorGroup(seed)+'</span></div><div class="track"><div class="fill" style="width:'+100*score+'%"></div></div><b class="value">'+score.toFixed(3)+'</b></div>').join('');
+  const peers = clusterMembers(q).filter(other => other.id !== q.id);
+  const peerText = peers.map(other => '<p>'+other.id+' · '+escapeText(other.question)+'</p>').join('');
   return '<span class="kicker">Assignment '+step+' of '+targets.length+' · '+q.id+'</span><h2>'+escapeText(q.question)+'</h2><p>Cosine similarity to the five seeds, highest first.</p>'+bars+
-    '<div class="facts"><div><span>Suggested group</span><b>'+escapeText(q.suggested_group)+'</b></div><div><span>Expected group</span>'+escapeText(q.expected_group)+'</div><div><span>Clustering at 0.30</span>'+baseline+'</div></div>';
+    '<div class="facts"><div><span>Suggested group</span><b>'+escapeText(q.suggested_group)+'</b></div><div><span>Expected group</span>'+escapeText(q.expected_group)+'</div><div class="prior"><span>Previous clustering · 0.30</span><b>'+priorGroup(q)+'</b>'+peerText+'</div></div>';
 }
 function results() {
   const pct = n => (100*n).toLocaleString('en',{maximumFractionDigits:1})+'%';
   const rows = metrics.map(m => '<tr><td>'+(m.method==='nearest_seed'?'Nearest seed':'Clustering at 0.30')+'</td><td>'+m.tp+'</td><td>'+m.fp+'</td><td>'+m.fn+'</td><td>'+pct(m.precision)+'</td><td>'+pct(m.recall)+'</td></tr>').join('');
-  const finalGroups = seeds.map(s=>{
-    const matches=targets.filter(q=>q.closest_seed===s.id).map(q=>q.id);
-    return '<div class="seed"><b>'+s.id+'</b><strong>'+escapeText(s.group)+'</strong><span>'+ (matches.join(', ') || 'No additional questions') +'</span></div>';
-  }).join('');
-  return '<span class="kicker">Results</span><h2>Seven assignments across five groups</h2><p>Each row lists the seed and the questions assigned to it.</p>'+finalGroups+
+  return '<span class="kicker">Results</span><h2>All 12 questions across both methods</h2><p>The five seeds carry human labels. The other seven questions inherit their closest seed’s label. The numbered groups come from the previous clustering run at 0.30.</p>'+comparisonTable(questions)+
     '<h3>Precision and recall</h3><p>Of the 35 possible links between seven questions and five seeds, seven should share a group. These results apply to this split.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Correct links</th><th>Incorrect links</th><th>Missed links</th><th>Precision</th><th>Recall</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function show(step) {
