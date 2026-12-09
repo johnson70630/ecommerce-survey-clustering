@@ -1,0 +1,13 @@
+id,question,answer_scale,starting_model_group,starting_threshold,review_group,group_name,duplicate_of_id
+Q01,Did your order arrive on time?,Yes / No,1,0.3,1,Delivery deadline,
+Q02,Was your delivery late?,Yes / No,2,0.3,2,,
+Q03,Did your order arrive by the promised date?,Yes / No,1,0.3,1,Delivery deadline,
+Q04,How many days passed between placing your order and receiving it?,Whole number of days (0 = same day),3,0.3,3,,
+Q05,Was the outer packaging damaged when it arrived?,Yes / No,4,0.3,4,,
+Q06,Was the shipping box intact when you received it?,Yes / No,4,0.3,4,,
+Q07,How much damage did you see on the shipping box at delivery?,None / Slight / Moderate / Severe,5,0.3,5,,
+Q08,Was your refund approved?,Yes / No,6,0.3,6,,
+Q09,Did the retailer approve your refund request?,Yes / No,6,0.3,6,,
+Q10,Did the money reach your account?,Yes / No,7,0.3,7,,
+Q11,Has the refund appeared in your account?,Yes / No,8,0.3,8,,
+Q12,Can you see the refund credit on your account statement?,Yes / No,8,0.3,8,,
