@@ -1,4 +1,4 @@
-"""Compare threshold suggestions against labeled pairs. Write one CSV row per decision."""
+"""Compare clustering thresholds and report pair decisions or pairwise metrics as CSV."""
 
 import argparse
 import sys
@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import confusion_matrix
 
 from pipeline import cluster_embeddings, embed_questions, load_questions
 
@@ -51,17 +52,43 @@ def evaluate(
     return pd.concat(runs, ignore_index=True)
 
 
+def summarize_thresholds(decisions: pd.DataFrame) -> pd.DataFrame:
+    """Count each labeled pair once per threshold, treating 'group together' as positive."""
+    summaries = []
+    for threshold, pairs in decisions.groupby("threshold", sort=False):
+        tn, fp, fn, tp = confusion_matrix(
+            pairs["expected"], pairs["actual"], labels=[SEPARATE, TOGETHER]
+        ).ravel()
+        summaries.append({
+            "threshold": threshold,
+            "labeled_pairs": len(pairs),
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+            "tn": tn,
+            "precision": tp / (tp + fp) if tp + fp else 0.0,
+            "recall": tp / (tp + fn) if tp + fn else 0.0,
+            "f1": 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else 0.0,
+        })
+    return pd.DataFrame(summaries)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("questions", type=Path)
     parser.add_argument("pairs", type=Path)
     parser.add_argument("--thresholds", nargs="+", type=float, default=THRESHOLDS)
+    parser.add_argument("--report", choices=("pairs", "metrics"), default="pairs",
+                        help="Write individual pair decisions (default) or one metrics row per threshold.")
     args = parser.parse_args()
     questions = load_questions(args.questions)
     ids = questions["id"].tolist()
     pairs = load_pairs(args.pairs, ids)
     vectors = embed_questions(questions["question"].tolist())
-    evaluate(ids, vectors, pairs, args.thresholds).to_csv(sys.stdout, index=False)
+    thresholds = list(dict.fromkeys(args.thresholds))
+    decisions = evaluate(ids, vectors, pairs, thresholds)
+    report = summarize_thresholds(decisions) if args.report == "metrics" else decisions
+    report.to_csv(sys.stdout, index=False)
 
 
 if __name__ == "__main__":
