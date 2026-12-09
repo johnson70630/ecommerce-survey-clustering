@@ -1,0 +1,30 @@
+# Milestone 3 — Choosing a starting threshold
+
+The demo starts at **0.30**. On the 19 labeled pairs, it made zero incorrect merges and missed six matches. The Milestone 2 baseline of 0.40 also got 13 pairs right, with two incorrect merges and four missed matches.
+
+## Expected decisions
+
+[Pair labels](data/labeled_pairs.csv) encode the Milestone 1 judgments for every pair within delivery timing, package condition, and refunds. Ten pairs should group together and nine should stay separate. The labels serve as a reference when scoring suggestions. Cross-topic pairs are outside this evaluation.
+
+## Actual run
+
+From the repository root, run the evaluator in the pipeline's Python environment.
+
+```sh
+python evaluate.py data/questions.csv data/labeled_pairs.csv
+```
+
+The evaluator encodes all 12 questions once. At each threshold it clusters the full set, then checks whether the two IDs in each labeled pair received the same group. The [recorded output](examples/threshold-evaluation.csv) contains the expected decision, actual decision and outcome for every pair at every threshold.
+
+| Tested thresholds (step 0.01) | Incorrect merges | Missed matches | Correct out of 19 |
+| --- | ---: | ---: | ---: |
+| 0.30–0.35 | 0 | 6 | 13 |
+| 0.36–0.38 | 2 | 6 | 11 |
+| 0.39–0.40 | 2 | 4 | 13 |
+| 0.41–0.50 | 6 | 4 | 9 |
+| 0.51–0.52 | 7 | 2 | 10 |
+| 0.53–0.80 | 9 | 0 | 10 |
+
+We chose the fewest total errors, breaking ties by fewer incorrect merges and then the lowest tested threshold. At 0.30 the six missed pairs were Q01/Q02, Q02/Q03, Q05/Q07, Q06/Q07, Q10/Q11 and Q10/Q12. Moving to 0.40 recovered the two Q07 packaging matches, but grouped the day-count question Q04 with both deadline questions Q01 and Q03. At 0.51 the model finally grouped the opposite-worded Q01 and Q02, by which point Q04 was in their group too.
+
+These results explain the initial setting for this 12-question sample. Performance on new survey questions still needs independent evaluation.

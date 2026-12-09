@@ -1,0 +1,20 @@
+left_id,right_id,expected
+Q01,Q02,group together
+Q01,Q03,group together
+Q01,Q04,keep separate
+Q02,Q03,group together
+Q02,Q04,keep separate
+Q03,Q04,keep separate
+Q05,Q06,group together
+Q05,Q07,group together
+Q06,Q07,group together
+Q08,Q09,group together
+Q08,Q10,keep separate
+Q08,Q11,keep separate
+Q08,Q12,keep separate
+Q09,Q10,keep separate
+Q09,Q11,keep separate
+Q09,Q12,keep separate
+Q10,Q11,group together
+Q10,Q12,group together
+Q11,Q12,group together
