@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Survey question merges</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#182f34;font-family:Inter,Arial,sans-serif}main{max-width:1190px;margin:auto;padding:36px 22px}h1{font-size:clamp(1.8rem,4vw,2.65rem);margin:0 0 10px;letter-spacing:-.04em}p{line-height:1.5}.controls,.reader{background:white;border:1px solid #cfdbd9;border-radius:12px;padding:16px;margin:16px 0}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button{font:inherit;background:white;color:#173f38;padding:8px 13px;border:1px solid #aabeba;border-radius:6px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #da8d52}input{flex:1;min-width:110px;accent-color:#087666}.chart{overflow-x:auto;background:white;border-radius:10px}svg{display:block;width:100%;height:auto;min-width:840px}h2{font-size:1.2rem;margin:0 0 6px}.reader p{margin:0}.legend{font-size:.92rem;color:#456067}b{color:#087666}
+</style></head><body><main><h1>How the 12 questions merge</h1>
+<p>Each step joins the two closest remaining groups. Complete linkage uses the farthest pair across those groups to measure their distance.</p>
+<div class="controls"><button id="back">Previous</button><label for="step">Merge step</label><input id="step" type="range" min="0" max="11" value="0"><button id="next">Next</button><button id="cut">Jump to 0.30 cutoff</button></div>
+<div class="reader" aria-live="polite"><h2 id="status">Step 0 of 11 · 12 groups</h2><p id="details">Each question starts in its own group.</p></div>
+<div class="chart"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tree-title tree-desc" viewBox="0 0 1100 520" width="1100" height="520">
+<title id="tree-title">Survey question merge tree</title>
+<desc id="tree-desc">Twelve questions join in eleven numbered steps. Branch position gives cosine distance. The dashed vertical line is the demo cutoff at 0.30.</desc>
+<style>
+text{font-family:Inter,Arial,sans-serif;fill:#273c43} .branch path{fill:none;stroke:#adbcc0;stroke-width:1.8} .branch circle{fill:white;stroke:#9aaeb3} .branch text{fill:#546b71;font-size:10px;font-weight:bold;text-anchor:middle;dominant-baseline:central} .branch.done path{stroke:#087666;stroke-width:3} .branch.done circle{fill:#087666;stroke:#087666} .branch.done text{fill:white} .branch.current circle{stroke:#172f34;stroke-width:2.5}
+</style>
+<rect width="1100" height="520" rx="10" fill="#ffffff"/>
+<text x="16" y="29" font-size="19" font-weight="bold">Survey question merge tree</text>
+<text x="16" y="55" font-size="13">Read left to right. Each numbered join combines two groups.</text>
+<path d="M542 79 V459" stroke="#e1e7e8"/><text x="542" y="480" text-anchor="middle" font-size="12">0.0</text>
+<path d="M650.0 79 V459" stroke="#e1e7e8"/><text x="650.0" y="480" text-anchor="middle" font-size="12">0.2</text>
+<path d="M758.0 79 V459" stroke="#e1e7e8"/><text x="758.0" y="480" text-anchor="middle" font-size="12">0.4</text>
+<path d="M866.0 79 V459" stroke="#e1e7e8"/><text x="866.0" y="480" text-anchor="middle" font-size="12">0.6</text>
+<path d="M974.0 79 V459" stroke="#e1e7e8"/><text x="974.0" y="480" text-anchor="middle" font-size="12">0.8</text>
+<path d="M1082 79 V459" stroke="#e1e7e8"/><text x="1082" y="480" text-anchor="middle" font-size="12">1.0</text>
+<path d="M704.0 77 V459" stroke="#a84923" stroke-width="2" stroke-dasharray="5 4"/><text x="704.0" y="69" text-anchor="middle" style="fill:#983e1e" font-size="12" font-weight="bold">0.30 cutoff</text>
+<text x="16" y="98" font-size="13" font-weight="bold">Q01</text><text x="59" y="98" font-size="13">Did your order arrive on time?</text><circle cx="542" cy="94" r="3" fill="#546b71"/>
+<text x="16" y="130" font-size="13" font-weight="bold">Q03</text><text x="59" y="130" font-size="13">Did your order arrive by the promised date?</text><circle cx="542" cy="126" r="3" fill="#546b71"/>
+<text x="16" y="162" font-size="13" font-weight="bold">Q04</text><text x="59" y="162" font-size="13">How many days passed between placing your order and receiving it?</text><circle cx="542" cy="158" r="3" fill="#546b71"/>
+<text x="16" y="194" font-size="13" font-weight="bold">Q02</text><text x="59" y="194" font-size="13">Was your delivery late?</text><circle cx="542" cy="190" r="3" fill="#546b71"/>
+<text x="16" y="226" font-size="13" font-weight="bold">Q05</text><text x="59" y="226" font-size="13">Was the outer packaging damaged when it arrived?</text><circle cx="542" cy="222" r="3" fill="#546b71"/>
+<text x="16" y="258" font-size="13" font-weight="bold">Q06</text><text x="59" y="258" font-size="13">Was the shipping box intact when you received it?</text><circle cx="542" cy="254" r="3" fill="#546b71"/>
+<text x="16" y="290" font-size="13" font-weight="bold">Q07</text><text x="59" y="290" font-size="13">How much damage did you see on the shipping box at delivery?</text><circle cx="542" cy="286" r="3" fill="#546b71"/>
+<text x="16" y="322" font-size="13" font-weight="bold">Q08</text><text x="59" y="322" font-size="13">Was your refund approved?</text><circle cx="542" cy="318" r="3" fill="#546b71"/>
+<text x="16" y="354" font-size="13" font-weight="bold">Q09</text><text x="59" y="354" font-size="13">Did the retailer approve your refund request?</text><circle cx="542" cy="350" r="3" fill="#546b71"/>
+<text x="16" y="386" font-size="13" font-weight="bold">Q11</text><text x="59" y="386" font-size="13">Has the refund appeared in your account?</text><circle cx="542" cy="382" r="3" fill="#546b71"/>
+<text x="16" y="418" font-size="13" font-weight="bold">Q12</text><text x="59" y="418" font-size="13">Can you see the refund credit on your account statement?</text><circle cx="542" cy="414" r="3" fill="#546b71"/>
+<text x="16" y="450" font-size="13" font-weight="bold">Q10</text><text x="59" y="450" font-size="13">Did the money reach your account?</text><circle cx="542" cy="446" r="3" fill="#546b71"/>
+<g class="branch done" data-step="1"><title>Step 1: Q08 + Q09 at 0.1616</title><path d="M542 318 H629.2511140001277 V350 H542"/></g>
+<g class="branch done" data-step="2"><title>Step 2: Q11 + Q12 at 0.2068</title><path d="M542 382 H653.6775587537501 V414 H542"/></g>
+<g class="branch done" data-step="3"><title>Step 3: Q01 + Q03 at 0.2175</title><path d="M542 94 H659.4476092245436 V126 H542"/></g>
+<g class="branch done" data-step="4"><title>Step 4: Q05 + Q06 at 0.2975</title><path d="M542 222 H702.6580594776868 V254 H542"/></g>
+<g class="branch" data-step="5"><title>Step 5: Q04 + Q01 / Q03 at 0.3571</title><path d="M542 158 H734.8309225910589 V110.0 H659.4476092245436"/></g>
+<g class="branch" data-step="6"><title>Step 6: Q07 + Q05 / Q06 at 0.3844</title><path d="M542 286 H749.5696452767932 V238.0 H702.6580594776868"/></g>
+<g class="branch" data-step="7"><title>Step 7: Q08 / Q09 + Q11 / Q12 at 0.4071</title><path d="M629.2511140001277 334.0 H761.8235436778182 V398.0 H653.6775587537501"/></g>
+<g class="branch" data-step="8"><title>Step 8: Q02 + Q01 / Q03 / Q04 at 0.5063</title><path d="M542 190 H815.4217964364518 V134.0 H734.8309225910589"/></g>
+<g class="branch" data-step="9"><title>Step 9: Q10 + Q08 / Q09 / Q11 / Q12 at 0.5295</title><path d="M542 446 H827.9288603543389 V366.0 H761.8235436778182"/></g>
+<g class="branch" data-step="10"><title>Step 10: Q05 / Q06 / Q07 + Q01 / Q02 / Q03 / Q04 at 0.8265</title><path d="M749.5696452767932 262.0 H988.3181505613175 V162.0 H815.4217964364518"/></g>
+<g class="branch" data-step="11"><title>Step 11: Q08 / Q09 / Q10 / Q11 / Q12 + Q01 / Q02 / Q03 / Q04 / Q05 / Q06 / Q07 at 0.9014</title><path d="M827.9288603543389 406.0 H1028.7657432204524 V212.0 H988.3181505613175"/></g>
+<g class="branch done" data-step="1"><circle cx="629.2511140001277" cy="334.0" r="9"/><text x="629.2511140001277" y="334.0">1</text></g>
+<g class="branch done" data-step="2"><circle cx="653.6775587537501" cy="398.0" r="9"/><text x="653.6775587537501" y="398.0">2</text></g>
+<g class="branch done" data-step="3"><circle cx="659.4476092245436" cy="110.0" r="9"/><text x="659.4476092245436" y="110.0">3</text></g>
+<g class="branch done" data-step="4"><circle cx="702.6580594776868" cy="238.0" r="9"/><text x="702.6580594776868" y="238.0">4</text></g>
+<g class="branch" data-step="5"><circle cx="734.8309225910589" cy="134.0" r="9"/><text x="734.8309225910589" y="134.0">5</text></g>
+<g class="branch" data-step="6"><circle cx="749.5696452767932" cy="262.0" r="9"/><text x="749.5696452767932" y="262.0">6</text></g>
+<g class="branch" data-step="7"><circle cx="761.8235436778182" cy="366.0" r="9"/><text x="761.8235436778182" y="366.0">7</text></g>
+<g class="branch" data-step="8"><circle cx="815.4217964364518" cy="162.0" r="9"/><text x="815.4217964364518" y="162.0">8</text></g>
+<g class="branch" data-step="9"><circle cx="827.9288603543389" cy="406.0" r="9"/><text x="827.9288603543389" y="406.0">9</text></g>
+<g class="branch" data-step="10"><circle cx="988.3181505613175" cy="212.0" r="9"/><text x="988.3181505613175" y="212.0">10</text></g>
+<g class="branch" data-step="11"><circle cx="1028.7657432204524" cy="309.0" r="9"/><text x="1028.7657432204524" y="309.0">11</text></g>
+<text x="810" y="505" text-anchor="middle" font-size="14">Complete-linkage cosine distance</text></svg></div>
+<p class="legend"><b>Green branches</b> show completed merges. Gray branches show later merges. The demo accepts merges strictly below the dashed cutoff. On a narrow screen, scroll the tree sideways.</p>
+</main><script>
+const merges=[{"description": "Q08 + Q09", "height": 0.16157613703727347}, {"description": "Q11 + Q12", "height": 0.20681029398842599}, {"description": "Q01 + Q03", "height": 0.21749557263804375}, {"description": "Q05 + Q06", "height": 0.29751492495867937}, {"description": "Q04 + Q01 / Q03", "height": 0.3570943010945534}, {"description": "Q07 + Q05 / Q06", "height": 0.38438823199406136}, {"description": "Q08 / Q09 + Q11 / Q12", "height": 0.40708063644040404}, {"description": "Q02 + Q01 / Q03 / Q04", "height": 0.5063366600675034}, {"description": "Q10 + Q08 / Q09 / Q11 / Q12", "height": 0.5294978895450722}, {"description": "Q05 / Q06 / Q07 + Q01 / Q02 / Q03 / Q04", "height": 0.8265150936320692}, {"description": "Q08 / Q09 / Q10 / Q11 / Q12 + Q01 / Q02 / Q03 / Q04 / Q05 / Q06 / Q07", "height": 0.9014180430008375}];
+const slider=document.querySelector('#step');
+const back=document.querySelector('#back'), next=document.querySelector('#next');
+function show(step){
+  slider.value=step;
+  back.disabled=step===0; next.disabled=step===merges.length;
+  document.querySelectorAll('.branch').forEach(branch=>{
+    const index=Number(branch.dataset.step);
+    branch.classList.toggle('done',index<=step);
+    branch.classList.toggle('current',index===step);
+  });
+  const groups=12-step;
+  document.querySelector('#status').textContent='Step '+step+' of 11 · '+groups+(groups===1?' group':' groups');
+  const merge=merges[step-1];
+  let message='Each question starts in its own group.';
+  if(merge){
+    message=merge.description+' merge at distance '+merge.height.toFixed(4)+'. ';
+    message+=step===4?'The demo stops here at the 0.30 cutoff.':step>4?'This merge is above the demo cutoff.':'This merge is below the demo cutoff.';
+  }
+  document.querySelector('#details').textContent=message;
+}
+back.onclick=()=>show(Number(slider.value)-1);
+next.onclick=()=>show(Number(slider.value)+1);
+document.querySelector('#cut').onclick=()=>show(4);
+slider.oninput=()=>show(Number(slider.value));
+show(0);
+</script></body></html>
