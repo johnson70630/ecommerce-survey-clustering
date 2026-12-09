@@ -4,6 +4,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 from pathlib import Path
+from typing import BinaryIO
 
 import numpy as np
 import pandas as pd
@@ -15,7 +16,7 @@ DEFAULT_THRESHOLD = 0.30
 COLUMNS = ["id", "question", "answer_scale"]
 
 
-def load_questions(path: Path) -> pd.DataFrame:
+def load_questions(path: Path | BinaryIO) -> pd.DataFrame:
     """Read survey fields as text, preserving the CSV's row order and wording."""
     rows = pd.read_csv(path, dtype=str, keep_default_na=False, usecols=COLUMNS)
     if rows.empty:
