@@ -2,6 +2,8 @@
 
 One labeled example per known measure was enough to recover all seven remaining assignments on this split. The current complete-linkage baseline linked four of those seven questions to their expected seeds.
 
+Open the [step-by-step explorer](examples/seed-explorer.html) in a browser from a local checkout. It shows each question’s five cosine similarities, its suggested group, and the baseline result.
+
 ## Experiment
 
 We selected Q01 for arrival by the promised date, Q04 for elapsed delivery time, Q05 for package condition, Q08 for refund approval, and Q11 for refund receipt. Q11 explicitly mentions both the refund and the account. The assignment function only sees those five labels. The other seven labels from Milestone 1 are available for scoring. [Seed and evaluation split](data/seed-experiment.csv)

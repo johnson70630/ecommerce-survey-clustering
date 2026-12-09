@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How seed questions suggest a group</title>
+<style>
+:root{color-scheme:light;--ink:#192f33;--muted:#415e62;--line:#d3ddda;--paper:#f6f8f5;--teal:#086e60;--light:#e6f4ee}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Inter,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+main{max-width:1050px;margin:auto;padding:34px 24px 48px}
+h1{font-size:clamp(2rem,4.3vw,3.25rem);line-height:1.04;letter-spacing:-.045em;margin:0 0 12px}
+h2{font-size:clamp(1.45rem,2.7vw,2rem);line-height:1.2;letter-spacing:-.025em;margin:8px 0}
+p{margin:8px 0;color:var(--muted)}
+nav{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:24px 0 18px}
+button,select{font:inherit;color:var(--ink);border:1px solid #abc0b9;background:white;border-radius:6px;padding:8px 12px}
+button{cursor:pointer}button.next{background:var(--teal);color:white;border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:default} :focus-visible{outline:3px solid #a15b09;outline-offset:2px}
+section{border:1px solid var(--line);border-radius:12px;background:white;padding:clamp(16px,3vw,30px)}
+.kicker{color:var(--teal);font-size:.85rem;font-weight:700;letter-spacing:.035em}
+.seed,.score{display:grid;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.seed{grid-template-columns:44px minmax(160px,.8fr) 1.5fr}
+.score{grid-template-columns:minmax(230px,1.45fr) minmax(110px,1fr) 52px}
+.score strong,.seed strong{display:block}
+.question{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.track{height:11px;background:#e9eeec;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:#8ca6a2}.winner .fill{background:var(--teal)}
+.winner .value,.winner strong{color:var(--teal)}.value{text-align:right;font-variant-numeric:tabular-nums}
+.facts{display:flex;flex-wrap:wrap;gap:8px 32px;background:var(--light);border-radius:6px;padding:12px 16px;margin-top:18px}
+.facts span{display:block;font-size:.85rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px}th{font-size:.9rem}.scroll{overflow-x:auto}
+@media(max-width:580px){main{padding:22px 12px}.score{grid-template-columns:1fr 52px;gap:6px}.score .track{grid-row:2;grid-column:1/-1}.seed{grid-template-columns:36px 1fr;gap:4px}.seed .question{grid-column:2}nav{gap:6px}button,select{padding:7px}nav label{width:100%}}
+</style>
+</head>
+<body><main>
+<h1>How seed questions suggest a group</h1>
+<p>Follow seven survey questions from their wording to the closest of five labeled examples.</p>
+<nav aria-label="Walkthrough steps"><label for="step">Jump to</label><select id="step"></select><button id="previous">Previous</button><button class="next" id="next">Next</button></nav>
+<section id="view" aria-live="polite" aria-atomic="true"></section>
+<noscript>Enable JavaScript to step through the saved results.</noscript>
+</main>
+<script id="experiment" type="application/json">{
+  "seeds": [
+    {
+      "id": "Q01",
+      "question": "Did your order arrive on time?",
+      "answer_scale": "Yes / No",
+      "group": "Arrival by promised date"
+    },
+    {
+      "id": "Q04",
+      "question": "How many days passed between placing your order and receiving it?",
+      "answer_scale": "Whole number of days (0 = same day)",
+      "group": "Elapsed delivery time"
+    },
+    {
+      "id": "Q05",
+      "question": "Was the outer packaging damaged when it arrived?",
+      "answer_scale": "Yes / No",
+      "group": "Package condition"
+    },
+    {
+      "id": "Q08",
+      "question": "Was your refund approved?",
+      "answer_scale": "Yes / No",
+      "group": "Refund approval"
+    },
+    {
+      "id": "Q11",
+      "question": "Has the refund appeared in your account?",
+      "answer_scale": "Yes / No",
+      "group": "Refund received"
+    }
+  ],
+  "targets": [
+    {
+      "id": "Q02",
+      "question": "Was your delivery late?",
+      "answer_scale": "Yes / No",
+      "closest_seed": "Q01",
+      "suggested_group": "Arrival by promised date",
+      "cosine_similarity": 0.7221588,
+      "baseline_cluster": 2,
+      "baseline_seed_ids": "",
+      "expected_group": "Arrival by promised date",
+      "scores": [
+        0.7221587896347046,
+        0.4936636984348297,
+        0.38173121213912964,
+        0.3966819643974304,
+        0.2610304057598114
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "Did your order arrive by the promised date?",
+      "answer_scale": "Yes / No",
+      "closest_seed": "Q01",
+      "suggested_group": "Arrival by promised date",
+      "cosine_similarity": 0.7825042,
+      "baseline_cluster": 1,
+      "baseline_seed_ids": "Q01",
+      "expected_group": "Arrival by promised date",
+      "scores": [
+        0.7825042009353638,
+        0.6429058313369751,
+        0.3413456976413727,
+        0.39303240180015564,
+        0.37525883316993713
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "Was the shipping box intact when you received it?",
+      "answer_scale": "Yes / No",
+      "closest_seed": "Q05",
+      "suggested_group": "Package condition",
+      "cosine_similarity": 0.7024852,
+      "baseline_cluster": 4,
+      "baseline_seed_ids": "Q05",
+      "expected_group": "Package condition",
+      "scores": [
+        0.5077893733978271,
+        0.35453885793685913,
+        0.702485203742981,
+        0.41667503118515015,
+        0.3268161416053772
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "How much damage did you see on the shipping box at delivery?",
+      "answer_scale": "None / Slight / Moderate / Severe",
+      "closest_seed": "Q05",
+      "suggested_group": "Package condition",
+      "cosine_similarity": 0.630815,
+      "baseline_cluster": 5,
+      "baseline_seed_ids": "",
+      "expected_group": "Package condition",
+      "scores": [
+        0.2967433035373688,
+        0.3234204649925232,
+        0.6308150291442871,
+        0.2665676176548004,
+        0.2119094878435135
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Did the retailer approve your refund request?",
+      "answer_scale": "Yes / No",
+      "closest_seed": "Q08",
+      "suggested_group": "Refund approval",
+      "cosine_similarity": 0.83842385,
+      "baseline_cluster": 6,
+      "baseline_seed_ids": "Q08",
+      "expected_group": "Refund approval",
+      "scores": [
+        0.43341735005378723,
+        0.36006641387939453,
+        0.28551387786865234,
+        0.8384238481521606,
+        0.7411478757858276
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Did the money reach your account?",
+      "answer_scale": "Yes / No",
+      "closest_seed": "Q11",
+      "suggested_group": "Refund received",
+      "cosine_similarity": 0.6961717,
+      "baseline_cluster": 7,
+      "baseline_seed_ids": "",
+      "expected_group": "Refund received",
+      "scores": [
+        0.3867567777633667,
+        0.33518707752227783,
+        0.19308599829673767,
+        0.5276075601577759,
+        0.6961717009544373
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "Can you see the refund credit on your account statement?",
+      "answer_scale": "Yes / No",
+      "closest_seed": "Q11",
+      "suggested_group": "Refund received",
+      "cosine_similarity": 0.79318976,
+      "baseline_cluster": 8,
+      "baseline_seed_ids": "Q11",
+      "expected_group": "Refund received",
+      "scores": [
+        0.17817777395248413,
+        0.16502231359481812,
+        0.10026220232248306,
+        0.5986336469650269,
+        0.7931897640228271
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "scope": "holdout_to_seed",
+      "method": "nearest_seed",
+      "pairs": 35,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 28,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "scope": "holdout_to_seed",
+      "method": "clustering_0.30",
+      "pairs": 35,
+      "tp": 4,
+      "fp": 0,
+      "fn": 3,
+      "tn": 28,
+      "precision": 1.0,
+      "recall": 0.5714285714285714,
+      "f1": 0.7272727272727273
+    }
+  ]
+}</script>
+<script>
+const {seeds, targets, metrics} = JSON.parse(document.getElementById('experiment').textContent);
+const view = document.getElementById('view');
+const menu = document.getElementById('step');
+const previous = document.getElementById('previous');
+const next = document.getElementById('next');
+const last = targets.length + 1;
+const names = ['Start · labeled seeds', ...targets.map((q,i) => (i+1)+' · '+q.id), 'Results · precision and recall'];
+names.forEach((label,i) => menu.add(new Option(label,i)));
+function escapeText(value) {
+  const span = document.createElement('span');
+  span.textContent = value;
+  return span.innerHTML;
+}
+function origin() {
+  const rows = seeds.map(s => '<div class="seed"><b>'+s.id+'</b><strong>'+escapeText(s.group)+'</strong><span class="question">'+escapeText(s.question)+'</span></div>').join('');
+  return '<span class="kicker">Starting examples</span><h2>Five questions with known groups</h2><p>MiniLM encodes the original wording. Each new question takes the label of the seed with the highest cosine similarity. These five seeds stay fixed throughout.</p>'+rows;
+}
+function decision(q,step) {
+  const ranked = seeds.map((seed,i) => ({seed, score:q.scores[i]})).sort((a,b) => b.score-a.score);
+  const bars = ranked.map(({seed,score},i) => '<div class="score '+(i===0?'winner':'')+'"><div><strong>'+seed.id+' · '+escapeText(seed.group)+'</strong><span class="question">'+escapeText(seed.question)+'</span></div><div class="track"><div class="fill" style="width:'+100*score+'%"></div></div><b class="value">'+score.toFixed(3)+'</b></div>').join('');
+  const baseline = q.baseline_seed_ids ? 'Grouped with '+q.baseline_seed_ids : 'Singleton';
+  return '<span class="kicker">Assignment '+step+' of '+targets.length+' · '+q.id+'</span><h2>'+escapeText(q.question)+'</h2><p>Cosine similarity to the five seeds, highest first.</p>'+bars+
+    '<div class="facts"><div><span>Suggested group</span><b>'+escapeText(q.suggested_group)+'</b></div><div><span>Expected group</span>'+escapeText(q.expected_group)+'</div><div><span>Clustering at 0.30</span>'+baseline+'</div></div>';
+}
+function results() {
+  const pct = n => (100*n).toLocaleString('en',{maximumFractionDigits:1})+'%';
+  const rows = metrics.map(m => '<tr><td>'+(m.method==='nearest_seed'?'Nearest seed':'Clustering at 0.30')+'</td><td>'+m.tp+'</td><td>'+m.fp+'</td><td>'+m.fn+'</td><td>'+pct(m.precision)+'</td><td>'+pct(m.recall)+'</td></tr>').join('');
+  const finalGroups = seeds.map(s=>{
+    const matches=targets.filter(q=>q.closest_seed===s.id).map(q=>q.id);
+    return '<div class="seed"><b>'+s.id+'</b><strong>'+escapeText(s.group)+'</strong><span>'+ (matches.join(', ') || 'No additional questions') +'</span></div>';
+  }).join('');
+  return '<span class="kicker">Results</span><h2>Seven assignments across five groups</h2><p>Each row lists the seed and the questions assigned to it.</p>'+finalGroups+
+    '<h3>Precision and recall</h3><p>Of the 35 possible links between seven questions and five seeds, seven should share a group. These results apply to this split.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Correct links</th><th>Incorrect links</th><th>Missed links</th><th>Precision</th><th>Recall</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function show(step) {
+  menu.selectedIndex = step;
+  previous.disabled = step===0;
+  next.disabled = step===last;
+  view.innerHTML = step===0 ? origin() : step===last ? results() : decision(targets[step-1],step);
+}
+menu.addEventListener('change',()=>show(menu.selectedIndex));
+previous.addEventListener('click',()=>show(menu.selectedIndex-1));
+next.addEventListener('click',()=>show(menu.selectedIndex+1));
+show(0);
+</script></body></html>
