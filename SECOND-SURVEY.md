@@ -21,12 +21,28 @@ Clustering made only one merge, so its 100% precision rests on a single pair. Ne
 
 Pairwise scores also mask naming errors. All three refund-processing-time questions were assigned to *Elapsed delivery time*. Those three questions correctly stayed together, yet each received the wrong name. Seeded classification got 14 of 15 known-group names right and zero of three new-group names right. [Assignments](examples/second-survey/assignments.csv) · [Pair decisions](examples/second-survey/pairs.csv) · [Metrics CSV](examples/second-survey/metrics.csv)
 
+## Named groups, seed choice and review workload
+
+The original seed set gave the right group name to 14 of 18 questions. Macro-F1 across all six reference groups was 0.721. Elapsed delivery time had 50% precision and 100% recall. The five available labels covered none of the three refund-processing-time questions.
+
+Across all 54 ways to choose one original example per known group, the number of correct assignments ranged from 11 to 14 out of 18, with a median of 13. The original seed set tied for the highest result. All runs used the same second survey and author reference.
+
+| Minimum seed cosine similarity | Automatically assigned | Correct among assigned | Sent to review | Errors sent to review |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.00 | 18 | 14 | 0 | 0 |
+| 0.50 | 13 | 10 | 5 | 1 |
+| 0.60 | 5 | 4 | 13 | 3 |
+| 0.70 | 0 | 0 | 18 | 4 |
+
+The similarity cutoffs illustrate potential review workloads. Actual reviewer time and agreement require observations from people.
+
 ## Reproduce or score a blind review
 
 From the repo root, run the following in the demo environment.
 
 ```sh
 python evaluate_second_survey.py --labels data/second-survey/author-key.csv --output-dir examples/second-survey
+python evaluate_seed_choices.py examples/second-survey/assignments.csv
 ```
 
 For independent scoring, pass the completed reviewer's CSV to `--labels` and a different directory to `--output-dir`. Every test ID needs one nonblank group. The dedicated refund error count uses the exact names `Refund approval` and `Refund received`. The pairwise scores and adjusted Rand index use group membership, so those metrics are independent of the names chosen.
