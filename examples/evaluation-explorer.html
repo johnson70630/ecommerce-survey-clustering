@@ -78,8 +78,21 @@ function coverageView(){
   }sel.onchange=render;render();
 }
 function pairView(){
+  const clusters=new Map();
+  for(const q of items){
+    const id=q['clustering_0.30'];
+    if(!clusters.has(id))clusters.set(id,[]);
+    clusters.get(id).push(q);
+  }
+  const merged=[...clusters.entries()].filter(([,members])=>members.length>1);
+  const singles=[...clusters.entries()].filter(([,members])=>members.length===1);
+  const clusterRows=entries=>entries.flatMap(([id,members])=>members.map(q=>['Group '+id,q.id,esc(q.question),esc(q.reference_group)]));
+  const headers=['Model cluster','ID','Original question','Author reference'];
+  const clusteringResult='<h3>Agglomerative clustering result · distance cutoff 0.30</h3>'+
+    '<p>'+items.length+' questions formed <b>'+clusters.size+' clusters</b> using complete linkage. '+singles.length+' questions stayed in single-question clusters.</p>'+
+    table(headers,clusterRows(merged))+detail('Show all '+singles.length+' singleton clusters',table(headers,clusterRows(singles)));
   panel.innerHTML='<h2>Do two questions belong together?</h2><p>There are 18 × 17 / 2 = <b>153 unordered pairs</b>. Each of six reference groups contributes 3 × 2 / 2 = 3 same-group pairs, giving 18 positives and 135 negatives. A model predicts a positive when both questions receive the same group.</p>'+
-    '<div class="controls"><label for="method">Method</label><select id="method"><option value="nearest_seed">Nearest seed</option><option value="clustering_0.30">Complete linkage at 0.30</option></select></div><div id="pairout"></div>';
+    '<div id="cluster-result">'+clusteringResult+'</div><div class="controls"><label for="method">Score breakdown</label><select id="method"><option value="nearest_seed">Nearest seed</option><option value="clustering_0.30">Agglomerative clustering at 0.30</option></select></div><div id="pairout"></div>';
   const sel=document.getElementById('method');
   function render(){
     const key=sel.value;
