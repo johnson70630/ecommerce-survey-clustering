@@ -31,3 +31,5 @@ The two files from the verified sample run are available to inspect. [Model sugg
 ## Explore the results
 
 Read the [threshold evaluation](MILESTONE-3.md) for pairwise precision and recall, or the [labeled-seed experiment](SEED-EXPERIMENT.md) for an alternative that assigns questions to known groups.
+
+For the second-survey test, complete the [blind review sheet](data/second-survey/blind-review.csv) before opening the [frozen-model comparison](SECOND-SURVEY.md).
