@@ -10,6 +10,8 @@ The test contains 18 newly authored demo questions, three for each of six intend
 - **Clustering** used complete linkage and cosine distance with the cutoff fixed at 0.30. Only the 18 new questions were clustered together.
 - Both methods were scored on the same 153 unordered pairs. The reference has 18 same-group pairs and 135 different-group pairs. We also counted false merges across the nine approval/receipt pairs.
 
+Open the [interactive evaluation explorer](examples/evaluation-explorer.html) in a browser from the local checkout to inspect the counts and formulas.
+
 ## Results against the author reference
 
 | Method | Correct merges | Incorrect merges | Missed matches | Precision | Recall | F1 | Adjusted Rand index | Approval/receipt pairs merged |
