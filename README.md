@@ -1,6 +1,10 @@
 # eCommerce survey question clustering
 
-Run this standalone Streamlit demo to find survey questions that may measure the same thing. It embeds question wording with MiniLM and uses agglomerative clustering with cosine distance and complete linkage. A reviewer can inspect the original questions and answer scales, name or split groups, and mark duplicates.
+A Python and Streamlit demo for finding survey questions that may measure the same thing. “Did your order arrive on time?” and “Was your delivery late?” both ask about a delivery deadline, even though a **Yes** answer means opposite things. A reviewer can inspect wording and answer scales before naming a group, splitting it, or marking a duplicate.
+
+The app embeds question wording with `all-MiniLM-L6-v2`, then groups questions using cosine distance and complete-linkage agglomerative clustering. In the 12-question sample, a **0.30 distance cutoff** accepts four merges and leaves **eight groups**, including four singletons. The green branches show those four merges.
+
+![Merge tree for the 12 sample questions, with four merges below the dashed 0.30 cutoff](examples/merge-tree.svg)
 
 ## Set up and run
 
@@ -28,8 +32,21 @@ The app opens with 12 sample questions. To try your own, upload a CSV with colum
 
 The two files from the verified sample run are available to inspect. [Model suggestions](examples/worked-review/model-suggestions.csv) · [Human review](examples/worked-review/human-review.csv)
 
-## Explore the results
+## Explore the experiments
 
-Read the [threshold evaluation](MILESTONE-3.md) for pairwise precision and recall, or the [labeled-seed experiment](SEED-EXPERIMENT.md) for an alternative that assigns questions to known groups.
+The Streamlit app discovers groups from wording. A separate experiment starts with five named example questions (seeds) and assigns each new question the label of its closest seed. The saved HTML explorers open directly in a browser after cloning the repository.
 
-For the second-survey test, complete the [blind review sheet](data/second-survey/blind-review.csv) before opening the [frozen-model comparison](SECOND-SURVEY.md).
+| Question | Walkthrough | Evidence |
+| --- | --- | --- |
+| Which questions merge when the cutoff changes? | [Step through the merge tree](examples/merge-explorer.html) | [Threshold evaluation](MILESTONE-3.md) |
+| Which labeled example wins for each new question? | [Inspect all five seed similarities](examples/seed-explorer.html) | [Seven held-out assignments](SEED-EXPERIMENT.md) |
+| How do both methods perform on a second survey? | [Explore the metric calculations](examples/evaluation-explorer.html) | [Second-survey comparison](SECOND-SURVEY.md) |
+
+To contribute an independent judgment, fill in a copy of the [blind review sheet](data/second-survey/blind-review.csv) before opening the second-survey results.
+
+<details>
+<summary>What changed on the second survey?</summary>
+
+Nearest seed assigned the expected group name to **7 of 7** held-out questions in the first survey and **14 of 18** newly worded questions in the second. The second survey included three refund-processing-time questions, a measure with no seed. All three received the label *Elapsed delivery time*. These figures measure exact group-name accuracy on small demo datasets using the author's reference groups. The comparison also reports pairwise precision and recall for both methods.
+
+</details>
