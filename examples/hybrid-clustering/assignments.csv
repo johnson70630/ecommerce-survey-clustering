@@ -1,0 +1,19 @@
+id,question,reference_group,keyword_0.00,keyword_0.10,keyword_0.20,keyword_0.30,keyword_0.50,keyword_1.00
+S01,"When you unpacked the purchase, did the carton have any crushed corners or tears?",Package condition,1,1,1,1,1,1
+S02,How long did you wait from the moment the shop authorized repayment until the credit posted?,Refund processing time,2,2,2,2,2,2
+S03,"By the end of the delivery window shown at checkout, was the parcel already in your hands?",Arrival by promised date,3,3,3,3,3,3
+S04,What decision did the merchant communicate about your request for reimbursement?,Refund approval,4,4,4,4,2,4
+S05,"Counting the day you bought the item as day zero, on which day did you take possession?",Elapsed delivery time,5,5,5,5,4,5
+S06,Can you now spend the returned amount from your original payment balance?,Refund received,6,6,6,6,5,6
+S07,For how many nights after submitting the purchase did you still have to wait for the parcel?,Elapsed delivery time,7,7,7,7,6,7
+S08,"After subtracting the reimbursement from your card balance, does the statement show the adjustment?",Refund received,6,6,6,6,5,8
+S09,Did the seller turn down your claim for your money back?,Refund approval,8,8,8,8,7,9
+S10,How would you rate the physical state of the shipping carton at handover?,Package condition,9,9,9,9,8,10
+S11,"After the seller gave the go-ahead, how many business days elapsed before the money was available to spend?",Refund processing time,7,7,7,7,6,11
+S12,Did the courier miss the latest arrival date listed in your confirmation email?,Arrival by promised date,3,3,3,3,3,12
+S13,"Did taking possession happen earlier than, on, or later than the last date the shop committed to?",Arrival by promised date,5,5,5,5,4,13
+S14,Is the reimbursement transaction listed as posted by your payment provider?,Refund received,4,4,4,4,2,14
+S15,"Between the purchase confirmation and the courier handing you the goods, what was the total wait?",Elapsed delivery time,7,7,7,7,6,15
+S16,"When the shop finished assessing your return, did it agree to give the purchase price back?",Refund approval,8,8,8,8,7,16
+S17,"Once reimbursement was authorized, which time range best describes the wait for the credit to clear?",Refund processing time,2,2,2,2,2,17
+S18,"At your doorstep, did the outside of the shipping container show visible dents?",Package condition,1,1,1,1,1,18

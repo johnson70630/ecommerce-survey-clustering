@@ -1,0 +1,55 @@
+id,seed_id,embedding,keyword,hybrid,rank,group,reranker,seed_question
+S01,Q05,0.53798074,0.0,0.4303846061229706,1,Package condition,0.20936903,Was the outer packaging damaged when it arrived?
+S01,Q01,0.22414353,0.5233582502695435,0.2839864869136118,2,Arrival by promised date,0.07976495,Did your order arrive on time?
+S01,Q08,0.18038002,0.0,0.14430402219295502,3,Refund approval,0.13024011,Was your refund approved?
+S02,Q01,0.45609114,0.5233582502695435,0.46954455268566836,1,Arrival by promised date,0.19982445,Did your order arrive on time?
+S02,Q04,0.5401566,0.0,0.4321253001689911,2,Elapsed delivery time,0.45551795,How many days passed between placing your order and receiving it?
+S02,Q08,0.4777719,0.0,0.38221752643585205,3,Refund approval,0.3384546,Was your refund approved?
+S03,Q01,0.54408705,0.0,0.43526965379714966,1,Arrival by promised date,0.19129449,Did your order arrive on time?
+S03,Q05,0.5015404,0.0,0.4012323319911957,2,Package condition,0.34319976,Was the outer packaging damaged when it arrived?
+S03,Q04,0.49353936,0.0,0.39483150839805603,3,Elapsed delivery time,0.25708294,How many days passed between placing your order and receiving it?
+S04,Q08,0.49758357,0.0,0.39806684851646423,1,Refund approval,0.34966624,Was your refund approved?
+S04,Q01,0.30538902,0.5233582502695435,0.3489828635472559,2,Arrival by promised date,0.24271528,Did your order arrive on time?
+S04,Q04,0.40255132,0.0,0.3220410645008087,3,Elapsed delivery time,0.3249119,How many days passed between placing your order and receiving it?
+S05,Q01,0.42825386,0.5233582502695435,0.44727473747914065,1,Arrival by promised date,0.13216567,Did your order arrive on time?
+S05,Q04,0.5315771,0.0,0.4252617061138153,2,Elapsed delivery time,0.15763566,How many days passed between placing your order and receiving it?
+S05,Q11,0.31378236,0.0,0.25102588534355164,3,Refund received,0.18006188,Has the refund appeared in your account?
+S06,Q11,0.5054175,0.0,0.40433403849601746,1,Refund received,0.28376797,Has the refund appeared in your account?
+S06,Q08,0.43357435,0.0,0.34685948491096497,2,Refund approval,0.19429065,Was your refund approved?
+S06,Q04,0.20928456,0.0,0.1674276441335678,3,Elapsed delivery time,0.3037464,How many days passed between placing your order and receiving it?
+S07,Q01,0.59150183,0.5233582502695435,0.5778731335419915,1,Arrival by promised date,0.17018433,Did your order arrive on time?
+S07,Q04,0.6924984,0.0,0.5539987087249756,2,Elapsed delivery time,0.29970992,How many days passed between placing your order and receiving it?
+S07,Q08,0.39884135,0.0,0.3190730810165405,3,Refund approval,0.16809264,Was your refund approved?
+S08,Q11,0.42919707,0.0,0.343357652425766,1,Refund received,0.49589878,Has the refund appeared in your account?
+S08,Q08,0.38876474,0.0,0.31101179122924805,2,Refund approval,0.31688228,Was your refund approved?
+S08,Q04,0.25579843,0.0,0.2046387493610382,3,Elapsed delivery time,0.23937242,How many days passed between placing your order and receiving it?
+S09,Q11,0.618354,0.0,0.49468323588371277,1,Refund received,0.29911092,Has the refund appeared in your account?
+S09,Q08,0.6172247,0.0,0.4937797486782074,2,Refund approval,0.20155632,Was your refund approved?
+S09,Q01,0.37692434,0.5233582502695435,0.40621113074009646,3,Arrival by promised date,0.13637358,Did your order arrive on time?
+S10,Q05,0.27833542,0.0,0.2226683348417282,1,Package condition,0.05462039,Was the outer packaging damaged when it arrived?
+S10,Q04,0.2733538,0.0,0.21868303418159485,2,Elapsed delivery time,0.089799844,How many days passed between placing your order and receiving it?
+S10,Q01,0.21352012,0.0,0.170816108584404,3,Arrival by promised date,0.051522244,Did your order arrive on time?
+S11,Q04,0.5750687,0.4636932227319093,0.552793608373515,1,Elapsed delivery time,0.3807284,How many days passed between placing your order and receiving it?
+S11,Q01,0.39538345,0.0,0.3163067698478699,2,Arrival by promised date,0.08159723,Did your order arrive on time?
+S11,Q11,0.29602978,0.0,0.23682382702827454,3,Refund received,0.197582,Has the refund appeared in your account?
+S12,Q01,0.6135418,0.5233582502695435,0.5955050815362237,1,Arrival by promised date,0.23495649,Did your order arrive on time?
+S12,Q04,0.5338748,0.0,0.4270998537540436,2,Elapsed delivery time,0.15927544,How many days passed between placing your order and receiving it?
+S12,Q05,0.37151062,0.0,0.2972085177898407,3,Package condition,0.07170111,Was the outer packaging damaged when it arrived?
+S13,Q01,0.43924248,0.5233582502695435,0.4560656477231287,1,Arrival by promised date,0.2722753,Did your order arrive on time?
+S13,Q04,0.39548737,0.0,0.31638988852500916,2,Elapsed delivery time,0.26648372,How many days passed between placing your order and receiving it?
+S13,Q05,0.2888016,0.0,0.2310412973165512,3,Package condition,0.22917615,Was the outer packaging damaged when it arrived?
+S14,Q11,0.52706397,0.0,0.4216511845588684,1,Refund received,0.66499674,Has the refund appeared in your account?
+S14,Q08,0.5175452,0.0,0.41403618454933167,2,Refund approval,0.293255,Was your refund approved?
+S14,Q04,0.3796244,0.0,0.3036995232105255,3,Elapsed delivery time,0.18583898,How many days passed between placing your order and receiving it?
+S15,Q04,0.64068085,0.0,0.5125446915626526,1,Elapsed delivery time,0.3487611,How many days passed between placing your order and receiving it?
+S15,Q01,0.5671957,0.0,0.45375657081604004,2,Arrival by promised date,0.19910857,Did your order arrive on time?
+S15,Q08,0.2725606,0.0,0.21804848313331604,3,Refund approval,0.42940584,Was your refund approved?
+S16,Q08,0.607403,0.0,0.4859223961830139,1,Refund approval,0.209321,Was your refund approved?
+S16,Q01,0.39566088,0.5233582502695435,0.42120035779659976,2,Arrival by promised date,0.17240338,Did your order arrive on time?
+S16,Q11,0.5234512,0.0,0.4187609851360321,3,Refund received,0.27536145,Has the refund appeared in your account?
+S17,Q04,0.4926205,0.0,0.39409640431404114,1,Elapsed delivery time,0.22680436,How many days passed between placing your order and receiving it?
+S17,Q01,0.3340404,0.5233582502695435,0.3719039787072443,2,Arrival by promised date,0.1575038,Did your order arrive on time?
+S17,Q08,0.3693879,0.0,0.29551032185554504,3,Refund approval,0.4627206,Was your refund approved?
+S18,Q05,0.5953647,0.0,0.4762917459011078,1,Package condition,0.37774143,Was the outer packaging damaged when it arrived?
+S18,Q01,0.338245,0.5233582502695435,0.3752676476258539,2,Arrival by promised date,0.15712008,Did your order arrive on time?
+S18,Q11,0.24012032,0.0,0.1920962631702423,3,Refund received,0.28139624,Has the refund appeared in your account?

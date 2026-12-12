@@ -1,0 +1,59 @@
+# Hybrid clustering and seed reranking
+
+Does adding keyword overlap help identify questions that measure the same event? These two command-line experiments use the same 18 questions and provisional [author labels](data/second-survey/author-key.csv). Both score all 153 unordered pairs, of which 18 should share a group. Each experiment uses the hybrid score for a different decision.
+
+Run either command from the repository root after [setting up the Python environment](README.md#set-up-and-run).
+
+```sh
+python evaluate_hybrid.py
+python evaluate_reranking.py
+```
+
+Both scripts use MiniLM on the CPU and write the CSVs linked below. The second script downloads an additional [TinyBERT cross-encoder](https://huggingface.co/cross-encoder/stsb-TinyBERT-L4) on first use.
+
+## Hybrid clustering
+
+[The clustering script](evaluate_hybrid.py) compares questions with one another. It fits TF-IDF on the wording within each survey, removing common English stop words. It combines the two cosine scores for each pair.
+
+```text
+similarity = (1 − keyword weight) × MiniLM cosine + keyword weight × TF-IDF cosine
+distance   = 1 − similarity
+```
+
+Complete-linkage clustering uses the largest distance across two proposed groups. Each keyword weight changes the distance scale, so the script chooses a cutoff separately for each weight. It tries 0.01 through 1.00 in steps of 0.01 on all 66 first-survey pairs. It maximizes pairwise F1, breaking ties by fewer incorrect merges and then the lower cutoff. The resulting cutoffs are fixed before scoring the second survey.
+
+| Keyword weight | Distance cutoff | Correct pairs found | Incorrect merges | Pairwise F1 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0% | 0.53 | 6 | 4 | 0.429 |
+| 10% | 0.57 | 6 | 4 | 0.429 |
+| 20% | 0.61 | 6 | 4 | 0.429 |
+| 30% | 0.66 | 6 | 4 | 0.429 |
+| 50% | 0.76 | 6 | 8 | 0.375 |
+| 100% | 0.59 | 0 | 0 | 0.000 |
+
+Adding up to 30% keyword weight tied the embedding-only F1. The 100% keyword run made zero merges, so precision is undefined and the CSV records zero. The Streamlit demo uses a separate default of 0.30 chosen to limit incorrect merges. [Cluster assignments](examples/hybrid-clustering/assignments.csv) · [Full metrics](examples/hybrid-clustering/metrics.csv)
+
+## Hybrid retrieval and reranking
+
+[The retrieval script](evaluate_reranking.py) compares each question with five labeled examples from the first survey. It fits TF-IDF on those five seed questions, combines 80% MiniLM cosine with 20% TF-IDF cosine, and keeps the three highest scores. TinyBERT reads each shortlisted question and seed together. The highest cross-encoder score wins.
+
+For example, S09 asks “Did the seller turn down your claim for your money back?” The reference label is *Refund approval*. The table shows the three candidates in retrieval order.
+
+| Seed | Group | Hybrid similarity | Cross-encoder score |
+| --- | --- | ---: | ---: |
+| Q11 | Refund received | 0.495 | 0.299 |
+| Q08 | Refund approval | 0.494 | 0.202 |
+| Q01 | Arrival by promised date | 0.406 | 0.136 |
+
+Both stages picked receipt. A seller can decline the claim before any money moves. This example shows how a shortlist can contain the correct group even when the final selection is wrong.
+
+| Method | Correct names | Pairwise precision | Pairwise recall | Pairwise F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Nearest MiniLM seed | 14/18 | 57.1% | 88.9% | 0.696 |
+| Hybrid top choice | 12/18 | 42.9% | 66.7% | 0.522 |
+| Hybrid shortlist + TinyBERT | 8/18 | 18.5% | 27.8% | 0.222 |
+| Agglomerative clustering at 0.30 | Numbered groups | 100% | 5.6% | 0.105 |
+
+**Recall@3 was 15/15** among questions with a matching seed category. Three questions about refund processing time had no available seed, so they count toward the 18-question naming score and fall outside the Recall@3 denominator. The nearest MiniLM seed had the highest pairwise F1 in this comparison. This exploratory run covers one small survey and one pretrained reranker.
+
+[All 54 candidates](examples/reranking/candidates.csv) · [Predictions by question](examples/reranking/assignments.csv) · [Full metrics](examples/reranking/metrics.csv)

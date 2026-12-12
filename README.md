@@ -41,6 +41,8 @@ The Streamlit app discovers groups from wording. A separate experiment starts wi
 | Which questions merge when the cutoff changes? | [Step through the merge tree](examples/merge-explorer.html) | [Threshold evaluation](MILESTONE-3.md) |
 | Which labeled example wins for each new question? | [Inspect all five seed similarities](examples/seed-explorer.html) | [Seven held-out assignments](SEED-EXPERIMENT.md) |
 | How do both methods perform on a second survey? | [Explore the metric calculations](examples/evaluation-explorer.html) | [Second-survey comparison](SECOND-SURVEY.md) |
+| Does keyword overlap improve clustering? | [Compare six keyword weights](HYBRID.md#hybrid-clustering) | [Clustering scores](examples/hybrid-clustering/metrics.csv) |
+| Can a second model pick the right seed? | [Follow a refund question through retrieval and reranking](HYBRID.md#hybrid-retrieval-and-reranking) | [Candidate scores](examples/reranking/candidates.csv) |
 
 To contribute an independent judgment, fill in a copy of the [blind review sheet](data/second-survey/blind-review.csv) before opening the second-survey results.
 
@@ -48,5 +50,7 @@ To contribute an independent judgment, fill in a copy of the [blind review sheet
 <summary>What changed on the second survey?</summary>
 
 Nearest seed assigned the expected group name to **7 of 7** held-out questions in the first survey and **14 of 18** newly worded questions in the second. The second survey included three refund-processing-time questions, a measure with no seed. All three received the label *Elapsed delivery time*. These figures measure exact group-name accuracy on small demo datasets using the author's reference groups. The comparison also reports pairwise precision and recall for both methods.
+
+On the second survey, hybrid retrieval selected **12 of 18** correct names. Its top three candidates included the right label for all 15 questions with a known group. TinyBERT reranking selected **8 of 18** correct names. [Reproduce both experiments](HYBRID.md)
 
 </details>
