@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a reranking decision · Survey question clustering</title>
+<style>
+:root{--ink:#162f33;--sub:#455f63;--line:#d3dfda;--teal:#096759;--red:#983e25;--mist:#edf3ef;--blue:#325a86}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:30px 25px 56px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,4vw,2.85rem);line-height:1.12;letter-spacing:-.045em}
+h2{font-size:clamp(1.25rem,2.6vw,1.65rem);letter-spacing:-.024em;line-height:1.26}
+h3{font-size:1.1rem;margin:12px 0 5px}
+p,small{color:var(--sub)}p{margin-top:7px}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #a4b9b5;border-radius:6px;cursor:pointer;padding:7px 12px}
+button:hover,select:hover{background:var(--mist)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #497eca;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}button.primary,button[aria-current=step]{background:var(--ink);color:#fff;border-color:var(--ink)}
+header p{max-width:940px}
+.outcomes{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 21px}
+.bucket{display:flex;flex-direction:column;gap:5px}.bucket b,.label{font-size:.84rem;font-weight:650;color:var(--sub)}
+.bucket div{display:flex;gap:4px;flex-wrap:wrap}.bucket button{font-size:.85rem;font-weight:600;padding:5px 8px;border:1px solid transparent;background:#e2e9e6}
+.bucket button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}
+.bucket.lost button,.lostText{background:#f8e2d9;color:var(--red)}
+.bucket.fixed button,.fixedText{background:#d4eee3;color:var(--teal)}
+.bucket.kept button{background:#e0eaf4;color:var(--blue)}
+.bucket button:hover{border-color:currentColor}
+article{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+nav{display:flex;background:#f8faf8;border-bottom:1px solid var(--line);padding:12px 18px;gap:8px;flex-wrap:wrap}nav button{flex:1;font-weight:600;white-space:nowrap}
+#query{padding:20px 24px 0}#query .label{display:flex;gap:12px;align-items:center;margin-bottom:7px}
+.tag{padding:2px 7px;border-radius:4px;font-weight:600}
+#panel{padding:14px 24px 20px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.93rem;text-align:left}th,td{padding:9px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:.82rem;color:var(--sub)}td small{display:block;font-size:.84rem}td button{font-size:.84rem;padding:4px 8px}
+.scorebar{min-width:95px;background:#e8efed;height:7px;margin-top:4px;border-radius:3px;overflow:hidden;display:flex}
+.scorebar span{background:var(--teal)}.scorebar i{background:#ca822d}
+.callout{padding:11px 15px;background:#f0f5f2;border-left:3px solid var(--teal);margin:12px 0 0}
+.callout p{margin:0}.callout strong{color:var(--ink)}
+#controls{border-top:1px solid var(--line);padding:13px 24px;display:flex;gap:8px;justify-content:space-between}
+#controls button{font-size:.92rem}
+.ranks{display:grid;grid-template-columns:minmax(0,1fr) 19% minmax(0,1fr);margin:13px 0 7px;align-items:stretch}
+.rankheading{font-weight:bold;color:var(--sub);font-size:.9rem}
+.rankrow{height:85px;display:flex;align-items:center;gap:10px;line-height:1.27;border-bottom:1px solid var(--line)}
+.rankrow div{flex:1;font-size:.92rem}.rankrow small{display:block;font-size:.8rem;margin-top:3px}
+.rankrow .number{font-size:.85rem;color:#607477}.rankrow .score{font-size:1rem}
+.ref{color:var(--teal)}.error{color:var(--red)}.neutral{color:var(--blue)}
+.ranks canvas{width:100%;height:255px;display:block}
+.explain{font-size:.91rem}summary{cursor:pointer;color:var(--teal);font-weight:600;margin:12px 0 4px}
+footer{font-size:.86rem;color:var(--sub);margin-top:16px}
+@media(max-width:790px){.rankrow{height:112px;gap:5px}.ranks canvas{height:336px}.rankrow small{font-size:.74rem}.rankrow div{font-size:.85rem}.ranks{grid-template-columns:1fr 12% 1fr}.rankrow .score{font-size:.85rem}.bucket button{padding:5px 7px}.outcomes{gap:9px 14px}}
+@media(max-width:600px){main{padding:20px 12px 36px}nav{padding:9px;gap:4px}nav button{font-size:.83rem;padding:8px 6px}#query{padding:16px 13px 0}#panel,#controls{padding:13px}.rankrow{height:114px;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:5px}.rankrow small{display:none}.rankrow .score{grid-column:2}.ranks canvas{height:342px}.rankheading{font-size:.78rem}.rankrow div{overflow-wrap:anywhere}.rankrow .number{font-size:.75rem}.bucket div{gap:5px}.ranks{grid-template-columns:minmax(0,1fr) 11% minmax(0,1fr)}th,td{padding:7px}.seedcol{min-width:190px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Why reranking lost four correct answers</h1>
+<p>Hybrid retrieval picked the right label for <b>12 of 18</b> questions. TinyBERT overturned five correct choices and fixed one mistake, leaving <b>8 of 18</b>. Select a question to trace its scores.</p>
+</header>
+<div id="outcomes" class="outcomes" aria-label="Questions by change in correctness"></div>
+<article>
+<nav aria-label="Walkthrough">
+<button>1 · Retrieve</button><button>2 · Rerank</button><button>3 · Check results</button>
+</nav>
+<div id="query"></div>
+<div id="panel" aria-live="polite"></div>
+<div id="controls"><button id="back">Previous</button><button class="primary" id="next">Next</button></div>
+</article>
+<footer>Second survey · 18 questions · five original seed labels · author reference, pending independent review. All calculations use the recorded run. Scores are rounded for display.</footer>
+</main>
+<script id="experiment" type="application/json">{
+  "seeds": {
+    "Q01": {
+      "question": "Did your order arrive on time?",
+      "group": "Arrival by promised date"
+    },
+    "Q04": {
+      "question": "How many days passed between placing your order and receiving it?",
+      "group": "Elapsed delivery time"
+    },
+    "Q05": {
+      "question": "Was the outer packaging damaged when it arrived?",
+      "group": "Package condition"
+    },
+    "Q08": {
+      "question": "Was your refund approved?",
+      "group": "Refund approval"
+    },
+    "Q11": {
+      "question": "Has the refund appeared in your account?",
+      "group": "Refund received"
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "question": "When you unpacked the purchase, did the carton have any crushed corners or tears?",
+      "reference": "Package condition",
+      "scores": [
+        {
+          "seed": "Q05",
+          "embedding": 0.5379807353019714,
+          "keyword": 0.0,
+          "hybrid": 0.4303846061229706,
+          "reranker": 0.20936903
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.22414353489875793,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.2839864869136118,
+          "reranker": 0.07976495
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.18038001656532288,
+          "keyword": 0.0,
+          "hybrid": 0.14430402219295502,
+          "reranker": 0.13024011
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.15417467057704926,
+          "keyword": 0.0,
+          "hybrid": 0.12333973497152328,
+          "reranker": null
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.11017569899559021,
+          "keyword": 0.0,
+          "hybrid": 0.0881405621767044,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "question": "How long did you wait from the moment the shop authorized repayment until the credit posted?",
+      "reference": "Refund processing time",
+      "scores": [
+        {
+          "seed": "Q01",
+          "embedding": 0.45609113574028015,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.46954455268566836,
+          "reranker": 0.19982445
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.5401566028594971,
+          "keyword": 0.0,
+          "hybrid": 0.4321253001689911,
+          "reranker": 0.45551795
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.47777190804481506,
+          "keyword": 0.0,
+          "hybrid": 0.38221752643585205,
+          "reranker": 0.3384546
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.40713125467300415,
+          "keyword": 0.0,
+          "hybrid": 0.32570502161979675,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.1839672178030014,
+          "keyword": 0.0,
+          "hybrid": 0.14717377722263336,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "question": "By the end of the delivery window shown at checkout, was the parcel already in your hands?",
+      "reference": "Arrival by promised date",
+      "scores": [
+        {
+          "seed": "Q01",
+          "embedding": 0.5440870523452759,
+          "keyword": 0.0,
+          "hybrid": 0.43526965379714966,
+          "reranker": 0.19129449
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.5015404224395752,
+          "keyword": 0.0,
+          "hybrid": 0.4012323319911957,
+          "reranker": 0.34319976
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.49353936314582825,
+          "keyword": 0.0,
+          "hybrid": 0.39483150839805603,
+          "reranker": 0.25708294
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.34060728549957275,
+          "keyword": 0.0,
+          "hybrid": 0.2724858224391937,
+          "reranker": null
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.3104650378227234,
+          "keyword": 0.0,
+          "hybrid": 0.24837203323841095,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "question": "What decision did the merchant communicate about your request for reimbursement?",
+      "reference": "Refund approval",
+      "scores": [
+        {
+          "seed": "Q08",
+          "embedding": 0.4975835680961609,
+          "keyword": 0.0,
+          "hybrid": 0.39806684851646423,
+          "reranker": 0.34966624
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.30538901686668396,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.3489828635472559,
+          "reranker": 0.24271528
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.4025513231754303,
+          "keyword": 0.0,
+          "hybrid": 0.3220410645008087,
+          "reranker": 0.3249119
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.37266990542411804,
+          "keyword": 0.0,
+          "hybrid": 0.2981359362602234,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.29376769065856934,
+          "keyword": 0.0,
+          "hybrid": 0.2350141555070877,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "question": "Counting the day you bought the item as day zero, on which day did you take possession?",
+      "reference": "Elapsed delivery time",
+      "scores": [
+        {
+          "seed": "Q01",
+          "embedding": 0.4282538592815399,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.44727473747914065,
+          "reranker": 0.13216567
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.5315771102905273,
+          "keyword": 0.0,
+          "hybrid": 0.4252617061138153,
+          "reranker": 0.15763566
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.31378236413002014,
+          "keyword": 0.0,
+          "hybrid": 0.25102588534355164,
+          "reranker": 0.18006188
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.2416938692331314,
+          "keyword": 0.0,
+          "hybrid": 0.19335509836673737,
+          "reranker": null
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.2191545069217682,
+          "keyword": 0.0,
+          "hybrid": 0.17532360553741455,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "question": "Can you now spend the returned amount from your original payment balance?",
+      "reference": "Refund received",
+      "scores": [
+        {
+          "seed": "Q11",
+          "embedding": 0.50541752576828,
+          "keyword": 0.0,
+          "hybrid": 0.40433403849601746,
+          "reranker": 0.28376797
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.4335743486881256,
+          "keyword": 0.0,
+          "hybrid": 0.34685948491096497,
+          "reranker": 0.19429065
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.20928455889225006,
+          "keyword": 0.0,
+          "hybrid": 0.1674276441335678,
+          "reranker": 0.3037464
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.15452642738819122,
+          "keyword": 0.0,
+          "hybrid": 0.1236211434006691,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.05203346535563469,
+          "keyword": 0.0,
+          "hybrid": 0.04162677377462387,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "question": "For how many nights after submitting the purchase did you still have to wait for the parcel?",
+      "reference": "Elapsed delivery time",
+      "scores": [
+        {
+          "seed": "Q01",
+          "embedding": 0.5915018320083618,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.5778731335419915,
+          "reranker": 0.17018433
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.6924983859062195,
+          "keyword": 0.0,
+          "hybrid": 0.5539987087249756,
+          "reranker": 0.29970992
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.39884135127067566,
+          "keyword": 0.0,
+          "hybrid": 0.3190730810165405,
+          "reranker": 0.16809264
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.3406503200531006,
+          "keyword": 0.0,
+          "hybrid": 0.2725202739238739,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.2775978744029999,
+          "keyword": 0.0,
+          "hybrid": 0.22207830846309662,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "question": "After subtracting the reimbursement from your card balance, does the statement show the adjustment?",
+      "reference": "Refund received",
+      "scores": [
+        {
+          "seed": "Q11",
+          "embedding": 0.4291970729827881,
+          "keyword": 0.0,
+          "hybrid": 0.343357652425766,
+          "reranker": 0.49589878
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.38876473903656006,
+          "keyword": 0.0,
+          "hybrid": 0.31101179122924805,
+          "reranker": 0.31688228
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.25579842925071716,
+          "keyword": 0.0,
+          "hybrid": 0.2046387493610382,
+          "reranker": 0.23937242
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.1685526967048645,
+          "keyword": 0.0,
+          "hybrid": 0.1348421573638916,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.04343961924314499,
+          "keyword": 0.0,
+          "hybrid": 0.03475169464945793,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "question": "Did the seller turn down your claim for your money back?",
+      "reference": "Refund approval",
+      "scores": [
+        {
+          "seed": "Q11",
+          "embedding": 0.6183540225028992,
+          "keyword": 0.0,
+          "hybrid": 0.49468323588371277,
+          "reranker": 0.29911092
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.6172246932983398,
+          "keyword": 0.0,
+          "hybrid": 0.4937797486782074,
+          "reranker": 0.20155632
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.3769243359565735,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.40621113074009646,
+          "reranker": 0.13637358
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.2952619194984436,
+          "keyword": 0.0,
+          "hybrid": 0.23620954155921936,
+          "reranker": null
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.2902093529701233,
+          "keyword": 0.0,
+          "hybrid": 0.23216748237609863,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "question": "How would you rate the physical state of the shipping carton at handover?",
+      "reference": "Package condition",
+      "scores": [
+        {
+          "seed": "Q05",
+          "embedding": 0.27833542227745056,
+          "keyword": 0.0,
+          "hybrid": 0.2226683348417282,
+          "reranker": 0.05462039
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.27335378527641296,
+          "keyword": 0.0,
+          "hybrid": 0.21868303418159485,
+          "reranker": 0.089799844
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.2135201245546341,
+          "keyword": 0.0,
+          "hybrid": 0.170816108584404,
+          "reranker": 0.051522244
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.11132963746786118,
+          "keyword": 0.0,
+          "hybrid": 0.08906371146440506,
+          "reranker": null
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.0630517303943634,
+          "keyword": 0.0,
+          "hybrid": 0.05044138431549072,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "question": "After the seller gave the go-ahead, how many business days elapsed before the money was available to spend?",
+      "reference": "Refund processing time",
+      "scores": [
+        {
+          "seed": "Q04",
+          "embedding": 0.5750687122344971,
+          "keyword": 0.4636932227319093,
+          "hybrid": 0.552793608373515,
+          "reranker": 0.3807284
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.39538344740867615,
+          "keyword": 0.0,
+          "hybrid": 0.3163067698478699,
+          "reranker": 0.08159723
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.2960297763347626,
+          "keyword": 0.0,
+          "hybrid": 0.23682382702827454,
+          "reranker": 0.197582
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.260556161403656,
+          "keyword": 0.0,
+          "hybrid": 0.20844493806362152,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.1083965077996254,
+          "keyword": 0.0,
+          "hybrid": 0.08671721071004868,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "question": "Did the courier miss the latest arrival date listed in your confirmation email?",
+      "reference": "Arrival by promised date",
+      "scores": [
+        {
+          "seed": "Q01",
+          "embedding": 0.6135417819023132,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.5955050815362237,
+          "reranker": 0.23495649
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.5338748097419739,
+          "keyword": 0.0,
+          "hybrid": 0.4270998537540436,
+          "reranker": 0.15927544
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.3715106248855591,
+          "keyword": 0.0,
+          "hybrid": 0.2972085177898407,
+          "reranker": 0.07170111
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.274964839220047,
+          "keyword": 0.0,
+          "hybrid": 0.21997188031673431,
+          "reranker": null
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.2696673274040222,
+          "keyword": 0.0,
+          "hybrid": 0.2157338708639145,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "question": "Did taking possession happen earlier than, on, or later than the last date the shop committed to?",
+      "reference": "Arrival by promised date",
+      "scores": [
+        {
+          "seed": "Q01",
+          "embedding": 0.43924248218536377,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.4560656477231287,
+          "reranker": 0.2722753
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.39548736810684204,
+          "keyword": 0.0,
+          "hybrid": 0.31638988852500916,
+          "reranker": 0.26648372
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.2888016104698181,
+          "keyword": 0.0,
+          "hybrid": 0.2310412973165512,
+          "reranker": 0.22917615
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.223962664604187,
+          "keyword": 0.0,
+          "hybrid": 0.1791701316833496,
+          "reranker": null
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.21983030438423157,
+          "keyword": 0.0,
+          "hybrid": 0.17586424946784973,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "question": "Is the reimbursement transaction listed as posted by your payment provider?",
+      "reference": "Refund received",
+      "scores": [
+        {
+          "seed": "Q11",
+          "embedding": 0.5270639657974243,
+          "keyword": 0.0,
+          "hybrid": 0.4216511845588684,
+          "reranker": 0.66499674
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.517545223236084,
+          "keyword": 0.0,
+          "hybrid": 0.41403618454933167,
+          "reranker": 0.293255
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.3796243965625763,
+          "keyword": 0.0,
+          "hybrid": 0.3036995232105255,
+          "reranker": 0.18583898
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.31318503618240356,
+          "keyword": 0.0,
+          "hybrid": 0.25054803490638733,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.22952835261821747,
+          "keyword": 0.0,
+          "hybrid": 0.18362268805503845,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "question": "Between the purchase confirmation and the courier handing you the goods, what was the total wait?",
+      "reference": "Elapsed delivery time",
+      "scores": [
+        {
+          "seed": "Q04",
+          "embedding": 0.6406808495521545,
+          "keyword": 0.0,
+          "hybrid": 0.5125446915626526,
+          "reranker": 0.3487611
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.56719571352005,
+          "keyword": 0.0,
+          "hybrid": 0.45375657081604004,
+          "reranker": 0.19910857
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.27256059646606445,
+          "keyword": 0.0,
+          "hybrid": 0.21804848313331604,
+          "reranker": 0.42940584
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.24789971113204956,
+          "keyword": 0.0,
+          "hybrid": 0.19831977784633636,
+          "reranker": null
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.2248041331768036,
+          "keyword": 0.0,
+          "hybrid": 0.17984330654144287,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "question": "When the shop finished assessing your return, did it agree to give the purchase price back?",
+      "reference": "Refund approval",
+      "scores": [
+        {
+          "seed": "Q08",
+          "embedding": 0.6074029803276062,
+          "keyword": 0.0,
+          "hybrid": 0.4859223961830139,
+          "reranker": 0.209321
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.3956608772277832,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.42120035779659976,
+          "reranker": 0.17240338
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.5234512090682983,
+          "keyword": 0.0,
+          "hybrid": 0.4187609851360321,
+          "reranker": 0.27536145
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.32236823439598083,
+          "keyword": 0.0,
+          "hybrid": 0.2578946053981781,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 0.2978430390357971,
+          "keyword": 0.0,
+          "hybrid": 0.2382744401693344,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "question": "Once reimbursement was authorized, which time range best describes the wait for the credit to clear?",
+      "reference": "Refund processing time",
+      "scores": [
+        {
+          "seed": "Q04",
+          "embedding": 0.4926204979419708,
+          "keyword": 0.0,
+          "hybrid": 0.39409640431404114,
+          "reranker": 0.22680436
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.33404040336608887,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.3719039787072443,
+          "reranker": 0.1575038
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.3693878948688507,
+          "keyword": 0.0,
+          "hybrid": 0.29551032185554504,
+          "reranker": 0.4627206
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.3431876301765442,
+          "keyword": 0.0,
+          "hybrid": 0.27455011010169983,
+          "reranker": null
+        },
+        {
+          "seed": "Q05",
+          "embedding": 3.84848281100858e-05,
+          "keyword": 0.0,
+          "hybrid": 3.078786176047288e-05,
+          "reranker": null
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "question": "At your doorstep, did the outside of the shipping container show visible dents?",
+      "reference": "Package condition",
+      "scores": [
+        {
+          "seed": "Q05",
+          "embedding": 0.5953646898269653,
+          "keyword": 0.0,
+          "hybrid": 0.4762917459011078,
+          "reranker": 0.37774143
+        },
+        {
+          "seed": "Q01",
+          "embedding": 0.3382450044155121,
+          "keyword": 0.5233582502695435,
+          "hybrid": 0.3752676476258539,
+          "reranker": 0.15712008
+        },
+        {
+          "seed": "Q11",
+          "embedding": 0.2401203215122223,
+          "keyword": 0.0,
+          "hybrid": 0.1920962631702423,
+          "reranker": 0.28139624
+        },
+        {
+          "seed": "Q08",
+          "embedding": 0.23113785684108734,
+          "keyword": 0.0,
+          "hybrid": 0.18491028249263763,
+          "reranker": null
+        },
+        {
+          "seed": "Q04",
+          "embedding": 0.2085174173116684,
+          "keyword": 0.0,
+          "hybrid": 0.1668139398097992,
+          "reranker": null
+        }
+      ]
+    }
+  ]
+}</script>
+<script>
+'use strict';
+const {seeds,rows}=JSON.parse(document.querySelector('#experiment').textContent);
+const panel=document.querySelector('#panel');
+const query=document.querySelector('#query');
+const back=document.querySelector('#back');
+const next=document.querySelector('#next');
+const tabs=[...document.querySelectorAll('nav button')];
+const format=n=>n.toFixed(3);
+const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const group=s=>seeds[s.seed].group;
+const shortlist=q=>q.scores.slice(0,3);
+const reranked=q=>shortlist(q).sort((a,b)=>b.reranker-a.reranker);
+const known=q=>Object.values(seeds).some(s=>s.group===q.reference);
+const outcomeNames={lost:'Correct → wrong',fixed:'Wrong → correct',kept:'Stayed correct',wrong:'Stayed wrong'};
+function outcome(q){
+  const before=group(q.scores[0])===q.reference;
+  const after=group(reranked(q)[0])===q.reference;
+  if(before) return after?'kept':'lost';
+  return after?'fixed':'wrong';
+}
+const notes={
+  S03:'“By the end of the delivery window” asks whether a deadline was met. The parcel is mentioned, but the question never asks about its condition.',
+  S06:'Being able to spend the returned amount indicates that money has arrived. The question asks for a yes or no answer about receipt.',
+  S07:'“How many nights” asks for the duration of a wait. A delivery could take several nights and still meet the promised date.',
+  S09:'A seller can decline a claim before any money moves. Both stages chose receipt even though approval was on the shortlist.',
+  S10:'“Physical state” is about the carton’s condition. “At handover” describes when to check it. The customer supplies no duration.',
+  S15:'The wait starts at purchase and ends at handover. Those events define a delivery duration. The wording never mentions a refund.',
+  S16:'“Did it agree” asks about the shop’s decision. The customer can answer before the money reaches their account.'
+};
+let current=rows.find(q=>q.id==='S03');
+let step=0;
+const table=(heads,body)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const buckets=document.getElementById('outcomes');
+for(const [name,label] of Object.entries(outcomeNames)){
+  const subset=rows.filter(q=>outcome(q)===name);
+  const bucket=document.createElement('div');
+  bucket.className='bucket '+name;
+  bucket.innerHTML='<b>'+label+' ('+subset.length+')</b><div></div>';
+  for(const q of subset){
+    const b=document.createElement('button');
+    b.textContent=q.id;
+    b.title=q.question;
+    b.dataset.id=q.id;
+    b.onclick=()=>{current=q;show(step===2?1:step)};
+    bucket.lastElementChild.append(b);
+  }
+  buckets.append(bucket);
+}
+function retrieve(q){
+  const records=q.scores.map((s,i)=>[
+    '<div class="seedcol"><b>'+s.seed+' · '+group(s)+'</b><small>'+escapeText(seeds[s.seed].question)+'</small></div>',
+    format(s.embedding),format(s.keyword),
+    '<b>'+format(s.hybrid)+'</b><div class="scorebar"><span style="width:'+80*s.embedding+'%"></span><i style="width:'+20*s.keyword+'%"></i></div>',
+    i<3?'<b class="ref">Keep #'+(i+1)+'</b>':'Drop #'+(i+1)
+  ]);
+  const top=q.scores[0];
+  panel.innerHTML='<p class="explain">Compare the question with each seed. Combine <b class="ref">80% MiniLM similarity</b> and <b style="color:#925817">20% TF-IDF keyword similarity</b>. The three highest totals advance.</p>'+
+    table(['Seed question','MiniLM','TF-IDF','Hybrid','Shortlist'],records)+
+    '<div class="callout"><b>First choice · '+group(top)+'</b><p>0.8 × '+format(top.embedding)+' + 0.2 × '+format(top.keyword)+' ≈ '+format(top.hybrid)+'. '+
+    (known(q)?'The expected label ranks #'+(q.scores.findIndex(s=>group(s)===q.reference)+1)+' of five.':'There is no seed for this reference group. Neither stage can select its name.')+'</p></div>';
+}
+function rankRow(s,index,q,field){
+  const color=group(s)===q.reference?'ref':index===0?'error':'neutral';
+  return '<div class="rankrow '+color+'"><span class="number">#'+(index+1)+'</span><div><b>'+s.seed+' · '+group(s)+'</b><small>'+escapeText(seeds[s.seed].question)+'</small></div><b class="score">'+format(s[field])+'</b></div>';
+}
+function drawLines(){
+  const canvas=document.getElementById('lines');
+  if(!canvas)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const scale=window.devicePixelRatio||1;
+  canvas.width=Math.round(w*scale);
+  canvas.height=Math.round(h*scale);
+  const ctx=canvas.getContext('2d');
+  ctx.scale(scale,scale);
+  const end=reranked(current);
+  shortlist(current).forEach((s,i)=>{
+    const j=end.indexOf(s);
+    const y1=h*(i+.5)/3,y2=h*(j+.5)/3;
+    ctx.strokeStyle=group(s)===current.reference?'#096759':j===0?'#983e25':'#7392aa';
+    ctx.lineWidth=group(s)===current.reference||j===0?3.4:2;
+    ctx.beginPath();ctx.moveTo(5,y1);ctx.bezierCurveTo(w*.42,y1,w*.58,y2,w-5,y2);ctx.stroke();
+    ctx.fillStyle=ctx.strokeStyle;
+    for(const [x,y] of [[5,y1],[w-5,y2]]){
+      ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill();
+    }
+  });
+}
+function rerank(q){
+  const before=shortlist(q), after=reranked(q);
+  const oldRank=before.indexOf(after[0])+1;
+  const refRank=after.findIndex(s=>group(s)===q.reference)+1;
+  const explanation=refRank?'The reference label finished #'+refRank+'.':'The expected group had no seed. All three candidates belong to other groups.';
+  panel.innerHTML='<p class="explain">TinyBERT reads each question and seed together, then sorts the three candidates by its own score. Follow the lines to compare ranks. The two score scales differ.</p>'+
+    '<div class="ranks"><div class="rankheading">Hybrid order</div><div></div><div class="rankheading">TinyBERT order</div>'+
+    '<div>'+before.map((s,i)=>rankRow(s,i,q,'hybrid')).join('')+'</div><canvas id="lines" aria-hidden="true"></canvas><div>'+after.map((s,i)=>rankRow(s,i,q,'reranker')).join('')+'</div></div>'+
+    '<div class="callout"><b>'+after[0].seed+' '+(oldRank===1?'stayed first':'rose from #'+oldRank+' to #1')+'. '+explanation+'</b><p>'+escapeText(notes[q.id]||'The reference group is used only to evaluate these choices. The two models score the question wording.')+'</p></div>'+
+    '<details><summary>Inspect the exact text pairs</summary>'+table(['Survey question','Seed question','TinyBERT score'],after.map(s=>[escapeText(q.question),s.seed+' · '+escapeText(seeds[s.seed].question),format(s.reranker)]))+'</details>'+
+    '<p class="explain">The scores show what changed. They cannot tell us which words caused TinyBERT to choose a seed.</p>';
+  drawLines();
+}
+function audit(){
+  const sets=Object.keys(outcomeNames).flatMap(name=>rows.filter(q=>outcome(q)===name));
+  const counted=sets.map(q=>[
+    '<button data-open="'+q.id+'">'+q.id+'</button>',q.reference,group(q.scores[0]),group(reranked(q)[0]),
+    '<span class="tag '+outcome(q)+'Text">'+outcomeNames[outcome(q)]+'</span>']);
+  panel.innerHTML='<h2>12 correct − 5 lost + 1 recovered = 8 correct</h2>'+
+    '<p>Correct names fell from 66.7% to 44.4%. The correct seed reached the shortlist for all 15 questions with a known group. The three refund-processing-time questions had no matching seed and were already wrong before reranking.</p>'+
+    '<p>Choose an ID to replay its ranking. The author reference is used for scoring only.</p>'+table(['Replay','Reference','Hybrid winner','TinyBERT winner','Outcome'],counted)+
+    '<h3>Why did pairwise F1 drop too?</h3><p>Across 153 pairs, hybrid retrieval found 12 correct pairs and made 16 incorrect merges. Reranking found 5 correct pairs and made 22 incorrect merges. Pairwise F1 fell from 0.522 to 0.222.</p>';
+  panel.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+    current=rows.find(q=>q.id===b.dataset.open);show(1);
+    document.querySelector('article').scrollIntoView({block:'start'});
+  });
+}
+function show(index){
+  step=index;
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-current',i===index?'step':'false'));
+  document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(index!==2&&b.dataset.id===current.id)));
+  query.hidden=index===2;
+  query.innerHTML='<div class="label">'+current.id+' · Reference group · '+current.reference+'</div><h2>'+escapeText(current.question)+'</h2>';
+  back.disabled=index===0;
+  back.textContent=index===2?'Back to reranking':'Back to retrieval';
+  next.textContent=['Rerank top three →','Check all 18 →','Restart walkthrough'][index];
+  [retrieve,rerank,audit][index](current);
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+back.onclick=()=>show(step-1);
+next.onclick=()=>{
+  if(step===2)current=rows.find(q=>q.id==='S03');
+  show((step+1)%3);
+  document.querySelector('article').scrollIntoView({block:'nearest'});
+};
+window.addEventListener('resize',drawLines);
+show(0);
+</script></body></html>

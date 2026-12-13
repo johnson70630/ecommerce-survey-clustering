@@ -35,6 +35,12 @@ Adding up to 30% keyword weight tied the embedding-only F1. The 100% keyword run
 
 ## Hybrid retrieval and reranking
 
+Open the [interactive walkthrough](examples/reranking-explorer.html) in a local browser. Select **S03** and **Rerank** to see how a correct deadline match fell from first to third. Switch to **S07** to see the one error TinyBERT fixed. **Check results** shows every assignment.
+
+![S03 rank changes. TinyBERT moved package condition to first place and the correct delivery deadline seed to third.](examples/reranking/s03-ranking.png)
+
+The drop from 12 to 8 correct names came from five losses (S03, S06, S10, S15 and S16) and one recovery (S07). The five remaining errors were already wrong at retrieval, including the three questions with no matching seed category. The recorded scores show the rank changes. They cannot identify which words caused them.
+
 [The retrieval script](evaluate_reranking.py) compares each question with five labeled examples from the first survey. It fits TF-IDF on those five seed questions, combines 80% MiniLM cosine with 20% TF-IDF cosine, and keeps the three highest scores. TinyBERT reads each shortlisted question and seed together. The highest cross-encoder score wins.
 
 For example, S09 asks “Did the seller turn down your claim for your money back?” The reference label is *Refund approval*. The table shows the three candidates in retrieval order.
