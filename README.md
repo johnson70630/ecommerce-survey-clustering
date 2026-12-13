@@ -211,3 +211,7 @@ python -m experiments.evaluate_third_survey
 python -m experiments.reports.comparison
 python -m unittest discover -v
 ```
+
+## To do
+
+- [ ] **Test intent definitions in hybrid centroid classification.** Embed each intent’s definition and combine its similarity to the question with the existing seed and keyword scores. Compare against the current baseline on fresh questions, especially those that distinguish refund approval, receipt and processing time.
