@@ -215,3 +215,5 @@ python -m unittest discover -v
 ## To do
 
 - [ ] **Test intent definitions in hybrid centroid classification.** Embed each intent’s definition and combine its similarity to the question with the existing seed and keyword scores. Compare against the current baseline on fresh questions, especially those that distinguish refund approval, receipt and processing time.
+- [ ] **Add hard negative examples for each intent.** Choose questions that sound similar but measure different events. For example, “Was your refund approved?” is a hard negative for *Refund received*. Test whether these examples reduce confusion between related intents.
+- [ ] **Create a fourth survey for validation.** Write fresh questions across all six intents and freeze the reference labels before scoring. Keep this survey out of example selection and tuning. Measure accuracy, macro F1 and pair F1 for the baseline, the baseline with intent definitions and the version with both definitions and hard negatives.
