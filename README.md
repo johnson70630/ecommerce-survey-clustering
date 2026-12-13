@@ -42,6 +42,7 @@ The Streamlit app discovers groups from wording. A separate experiment starts wi
 | Which labeled example wins for each new question? | [Inspect all five seed similarities](examples/seed-explorer.html) | [Seven held-out assignments](SEED-EXPERIMENT.md) |
 | How do both methods perform on a second survey? | [Explore the metric calculations](examples/evaluation-explorer.html) | [Second-survey comparison](SECOND-SURVEY.md) |
 | Does keyword overlap improve clustering? | [Compare six keyword weights](HYBRID.md#hybrid-clustering) | [Clustering scores](examples/hybrid-clustering/metrics.csv) |
+| How do keyword matches and embeddings combine? | [Adjust the weights and inspect TinyBERT](examples/hybrid-mechanics.html) | [Follow one question through both models](HYBRID.md#how-the-scores-work) |
 | When does the reranker change a correct answer? | [Replay retrieval and reranking](examples/reranking-explorer.html) | [Worked example and results](HYBRID.md#hybrid-retrieval-and-reranking) |
 
 To contribute an independent judgment, fill in a copy of the [blind review sheet](data/second-survey/blind-review.csv) before opening the second-survey results.

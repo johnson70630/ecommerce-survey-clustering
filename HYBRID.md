@@ -33,6 +33,18 @@ Complete-linkage clustering uses the largest distance across two proposed groups
 
 Adding up to 30% keyword weight tied the embedding-only F1. The 100% keyword run made zero merges, so precision is undefined and the CSV records zero. The Streamlit demo uses a separate default of 0.30 chosen to limit incorrect merges. [Cluster assignments](examples/hybrid-clustering/assignments.csv) · [Full metrics](examples/hybrid-clustering/metrics.csv)
 
+## How the scores work
+
+Open the [interactive scoring walkthrough](examples/hybrid-mechanics.html) locally. Start with S07, which asks how many nights the customer waited for the parcel.
+
+1. **Compare** S07 with Q01 and Q04. MiniLM encodes each question separately. Its cosine similarity favors Q04, which asks how many days passed. The only word from S07 that survives the five-seed TF-IDF vocabulary is “did.” Q01 shares that word.
+2. **Combine** the scores. Move the keyword slider from 0% to 20%. The extra 0.105 from “did” puts Q01 ahead of Q04, 0.578 to 0.554. The three highest scores advance.
+3. **Rerank** the three pairs. TinyBERT reads both texts together and gives Q04 a higher score than Q01, 0.300 to 0.170. This corrects the label. The scores rank the pairs independently of the hybrid scores. No clustering threshold applies here.
+
+![S07 paired with Q04. The reranker shows the two texts, the four attention layers, the raw score and the sigmoid conversion.](examples/reranking/s07-tinybert.png)
+
+The walkthrough stores model outputs for all 90 possible pairs so you can change the shortlist offline. The [recorded evaluation](examples/reranking/candidates.csv) used only the 54 pairs shortlisted at 80% meaning and 20% keywords. The heatmap shows attention from the first token averaged across 12 heads. Attention alone cannot tell us what caused a particular decision.
+
 ## Hybrid retrieval and reranking
 
 Open the [interactive walkthrough](examples/reranking-explorer.html) in a local browser. Select **S03** and **Rerank** to see how a correct deadline match fell from first to third. Switch to **S07** to see the one error TinyBERT fixed. **Check results** shows every assignment.
