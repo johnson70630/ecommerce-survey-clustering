@@ -1,0 +1,14 @@
+id,group,question,answer_scale
+F01,Arrival by promised date,Did the shipment arrive within the time the store guaranteed?,Yes / No
+F02,Arrival by promised date,Was your package overdue when it arrived?,Yes / No
+F03,Elapsed delivery time,How long did you wait for delivery after ordering?,Number of days
+F04,Elapsed delivery time,What was the total time from checkout to arrival?,Number of hours
+F05,Elapsed delivery time,How many days did it take to get your package after you paid?,Number of days
+F06,Elapsed delivery time,Did you receive your items within a week of ordering?,Yes / No
+F07,Package condition,Was the packaging torn or wet on arrival?,Yes / No
+F08,Package condition,What condition was the outer box in when it reached you?,Undamaged / Slight damage / Severe damage
+F09,Refund approval,Was your application for a refund denied?,Yes / No / Pending
+F10,Refund approval,Did the store agree to return your money?,Yes / No / Pending
+F11,Refund approval,Has the retailer accepted your refund claim?,Yes / No / Pending
+F12,Refund received,Have the funds been credited back to your card?,Yes / No
+F13,Refund received,Have you actually gotten your money back?,Yes / No

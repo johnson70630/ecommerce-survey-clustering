@@ -1,0 +1,6 @@
+id,group,question,answer_scale
+T01,Refund processing time,How many days did the refund take to arrive after approval?,Whole number of days
+T02,Refund processing time,How much time passed between the refund decision and getting your money back?,Hours or days
+T03,Refund processing time,Was your card credited within a week of the refund being approved?,Yes / No
+T04,Refund processing time,How quickly did the bank complete the refund after the store issued it?,Same day / 1–3 days / 4–7 days / Longer
+T05,Refund processing time,How many days did you wait for the funds after your refund was granted?,Whole number of days

@@ -1,0 +1,1293 @@
+{
+  "runs": {
+    "5": [
+      {
+        "id": "S01",
+        "question": "When you unpacked the purchase, did the carton have any crushed corners or tears?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.43284091353416443,
+          "Refund": 0.2207137793302536
+        },
+        "scores": {
+          "Arrival by promised date": 0.3258051872253418,
+          "Elapsed delivery time": 0.24831397831439972,
+          "Package condition": 0.5646713972091675,
+          "Refund approval": 0.24541278183460236,
+          "Refund received": 0.16808678209781647
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: When you unpacked the purchase, did the carton have any crushed corners or tears?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.06777717173099518,
+          "Elapsed delivery time": 0.1556423008441925,
+          "Package condition": 0.7765805125236511
+        },
+        "flat": "Package condition",
+        "routed_centroid": "Package condition",
+        "routed_llm": "Package condition",
+        "reference": "Package condition",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S02",
+        "question": "How long did you wait from the moment the shop authorized repayment until the credit posted?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.5524681806564331,
+          "Refund": 0.554405152797699
+        },
+        "scores": {
+          "Arrival by promised date": 0.5030816793441772,
+          "Elapsed delivery time": 0.6604101657867432,
+          "Package condition": 0.27946072816848755,
+          "Refund approval": 0.53792804479599,
+          "Refund received": 0.5052847862243652
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nSurvey question: How long did you wait from the moment the shop authorized repayment until the credit posted?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.4230673909187317,
+          "Refund received": 0.5769326090812683
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Refund approval",
+        "routed_llm": "Refund received",
+        "reference": "Refund processing time",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S03",
+        "question": "By the end of the delivery window shown at checkout, was the parcel already in your hands?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.7127722501754761,
+          "Refund": 0.3895055055618286
+        },
+        "scores": {
+          "Arrival by promised date": 0.6639289259910583,
+          "Elapsed delivery time": 0.6020731329917908,
+          "Package condition": 0.600693941116333,
+          "Refund approval": 0.4054500460624695,
+          "Refund received": 0.32587873935699463
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: By the end of the delivery window shown at checkout, was the parcel already in your hands?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.13705629110336304,
+          "Elapsed delivery time": 0.7420195937156677,
+          "Package condition": 0.12092407792806625
+        },
+        "flat": "Arrival by promised date",
+        "routed_centroid": "Arrival by promised date",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Arrival by promised date",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S04",
+        "question": "What decision did the merchant communicate about your request for reimbursement?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.48398908972740173,
+          "Refund": 0.5520686507225037
+        },
+        "scores": {
+          "Arrival by promised date": 0.4187617301940918,
+          "Elapsed delivery time": 0.46052637696266174,
+          "Package condition": 0.3881720304489136,
+          "Refund approval": 0.5792319178581238,
+          "Refund received": 0.45705747604370117
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nSurvey question: What decision did the merchant communicate about your request for reimbursement?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.8823257684707642,
+          "Refund received": 0.11767428368330002
+        },
+        "flat": "Refund approval",
+        "routed_centroid": "Refund approval",
+        "routed_llm": "Refund approval",
+        "reference": "Refund approval",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S05",
+        "question": "Counting the day you bought the item as day zero, on which day did you take possession?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.5194123387336731,
+          "Refund": 0.32548800110816956
+        },
+        "scores": {
+          "Arrival by promised date": 0.46622234582901,
+          "Elapsed delivery time": 0.5381288528442383,
+          "Package condition": 0.3543323576450348,
+          "Refund approval": 0.2789387106895447,
+          "Refund received": 0.33566465973854065
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: Counting the day you bought the item as day zero, on which day did you take possession?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.03212020918726921,
+          "Elapsed delivery time": 0.9488515853881836,
+          "Package condition": 0.01902827061712742
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Elapsed delivery time",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Elapsed delivery time",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S06",
+        "question": "Can you now spend the returned amount from your original payment balance?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.1754865199327469,
+          "Refund": 0.6015679836273193
+        },
+        "scores": {
+          "Arrival by promised date": 0.16482475399971008,
+          "Elapsed delivery time": 0.24156956374645233,
+          "Package condition": 0.05107062682509422,
+          "Refund approval": 0.5001508593559265,
+          "Refund received": 0.6366533041000366
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nSurvey question: Can you now spend the returned amount from your original payment balance?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.21300092339515686,
+          "Refund received": 0.7869990468025208
+        },
+        "flat": "Refund received",
+        "routed_centroid": "Refund received",
+        "routed_llm": "Refund received",
+        "reference": "Refund received",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S07",
+        "question": "For how many nights after submitting the purchase did you still have to wait for the parcel?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.705739438533783,
+          "Refund": 0.4427485764026642
+        },
+        "scores": {
+          "Arrival by promised date": 0.661760687828064,
+          "Elapsed delivery time": 0.7705597877502441,
+          "Package condition": 0.41193097829818726,
+          "Refund approval": 0.45556434988975525,
+          "Refund received": 0.3760402202606201
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: For how many nights after submitting the purchase did you still have to wait for the parcel?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.03139320760965347,
+          "Elapsed delivery time": 0.9454625248908997,
+          "Package condition": 0.023144280537962914
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Elapsed delivery time",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Elapsed delivery time",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S08",
+        "question": "After subtracting the reimbursement from your card balance, does the statement show the adjustment?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.19871090352535248,
+          "Refund": 0.49670928716659546
+        },
+        "scores": {
+          "Arrival by promised date": 0.20395562052726746,
+          "Elapsed delivery time": 0.2326033115386963,
+          "Package condition": 0.0817745253443718,
+          "Refund approval": 0.42990660667419434,
+          "Refund received": 0.5077601671218872
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nSurvey question: After subtracting the reimbursement from your card balance, does the statement show the adjustment?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.18478646874427795,
+          "Refund received": 0.8152135014533997
+        },
+        "flat": "Refund received",
+        "routed_centroid": "Refund received",
+        "routed_llm": "Refund received",
+        "reference": "Refund received",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S09",
+        "question": "Did the seller turn down your claim for your money back?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.45269060134887695,
+          "Refund": 0.7169122695922852
+        },
+        "scores": {
+          "Arrival by promised date": 0.4362899363040924,
+          "Elapsed delivery time": 0.391617089509964,
+          "Package condition": 0.35695716738700867,
+          "Refund approval": 0.7147972583770752,
+          "Refund received": 0.633089542388916
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nSurvey question: Did the seller turn down your claim for your money back?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.9260660409927368,
+          "Refund received": 0.07393398135900497
+        },
+        "flat": "Refund approval",
+        "routed_centroid": "Refund approval",
+        "routed_llm": "Refund approval",
+        "reference": "Refund approval",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S10",
+        "question": "How would you rate the physical state of the shipping carton at handover?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.38834187388420105,
+          "Refund": 0.09888797253370285
+        },
+        "scores": {
+          "Arrival by promised date": 0.27127838134765625,
+          "Elapsed delivery time": 0.3293747901916504,
+          "Package condition": 0.4194009006023407,
+          "Refund approval": 0.12444639205932617,
+          "Refund received": 0.05997588112950325
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: How would you rate the physical state of the shipping carton at handover?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.006680784747004509,
+          "Elapsed delivery time": 0.08355852961540222,
+          "Package condition": 0.9097607135772705
+        },
+        "flat": "Package condition",
+        "routed_centroid": "Package condition",
+        "routed_llm": "Package condition",
+        "reference": "Package condition",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S11",
+        "question": "After the seller gave the go-ahead, how many business days elapsed before the money was available to spend?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.48977017402648926,
+          "Refund": 0.36845701932907104
+        },
+        "scores": {
+          "Arrival by promised date": 0.42809566855430603,
+          "Elapsed delivery time": 0.6301939487457275,
+          "Package condition": 0.22051456570625305,
+          "Refund approval": 0.33240562677383423,
+          "Refund received": 0.36236873269081116
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: After the seller gave the go-ahead, how many business days elapsed before the money was available to spend?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.020794900134205818,
+          "Elapsed delivery time": 0.9626039266586304,
+          "Package condition": 0.01660122722387314
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Elapsed delivery time",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Refund processing time",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S12",
+        "question": "Did the courier miss the latest arrival date listed in your confirmation email?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.659972071647644,
+          "Refund": 0.31305694580078125
+        },
+        "scores": {
+          "Arrival by promised date": 0.7102025747299194,
+          "Elapsed delivery time": 0.5730937123298645,
+          "Package condition": 0.4415574371814728,
+          "Refund approval": 0.32276996970176697,
+          "Refund received": 0.2651998698711395
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: Did the courier miss the latest arrival date listed in your confirmation email?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.38587531447410583,
+          "Elapsed delivery time": 0.45386385917663574,
+          "Package condition": 0.16026081144809723
+        },
+        "flat": "Arrival by promised date",
+        "routed_centroid": "Arrival by promised date",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Arrival by promised date",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S13",
+        "question": "Did taking possession happen earlier than, on, or later than the last date the shop committed to?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.47486305236816406,
+          "Refund": 0.32363417744636536
+        },
+        "scores": {
+          "Arrival by promised date": 0.48762404918670654,
+          "Elapsed delivery time": 0.4317825138568878,
+          "Package condition": 0.3220157325267792,
+          "Refund approval": 0.32228967547416687,
+          "Refund received": 0.2862063944339752
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: Did taking possession happen earlier than, on, or later than the last date the shop committed to?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.04658828675746918,
+          "Elapsed delivery time": 0.8694202303886414,
+          "Package condition": 0.08399153500795364
+        },
+        "flat": "Arrival by promised date",
+        "routed_centroid": "Arrival by promised date",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Arrival by promised date",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S14",
+        "question": "Is the reimbursement transaction listed as posted by your payment provider?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.3972402513027191,
+          "Refund": 0.5907207131385803
+        },
+        "scores": {
+          "Arrival by promised date": 0.37625205516815186,
+          "Elapsed delivery time": 0.3834041953086853,
+          "Package condition": 0.27941104769706726,
+          "Refund approval": 0.5425711870193481,
+          "Refund received": 0.5707510709762573
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nSurvey question: Is the reimbursement transaction listed as posted by your payment provider?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.2298332005739212,
+          "Refund received": 0.7701668739318848
+        },
+        "flat": "Refund received",
+        "routed_centroid": "Refund received",
+        "routed_llm": "Refund received",
+        "reference": "Refund received",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S15",
+        "question": "Between the purchase confirmation and the courier handing you the goods, what was the total wait?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.6820810437202454,
+          "Refund": 0.2980250120162964
+        },
+        "scores": {
+          "Arrival by promised date": 0.6289949417114258,
+          "Elapsed delivery time": 0.7491716742515564,
+          "Package condition": 0.4045173227787018,
+          "Refund approval": 0.31224486231803894,
+          "Refund received": 0.24720466136932373
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: Between the purchase confirmation and the courier handing you the goods, what was the total wait?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.014750497415661812,
+          "Elapsed delivery time": 0.97757488489151,
+          "Package condition": 0.007674631662666798
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Elapsed delivery time",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Elapsed delivery time",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S16",
+        "question": "When the shop finished assessing your return, did it agree to give the purchase price back?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.4851602017879486,
+          "Refund": 0.6911587119102478
+        },
+        "scores": {
+          "Arrival by promised date": 0.4743484556674957,
+          "Elapsed delivery time": 0.45460209250450134,
+          "Package condition": 0.3398956060409546,
+          "Refund approval": 0.7469277381896973,
+          "Refund received": 0.5491850972175598
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nSurvey question: When the shop finished assessing your return, did it agree to give the purchase price back?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.7262967228889465,
+          "Refund received": 0.27370327711105347
+        },
+        "flat": "Refund approval",
+        "routed_centroid": "Refund approval",
+        "routed_llm": "Refund approval",
+        "reference": "Refund approval",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S17",
+        "question": "Once reimbursement was authorized, which time range best describes the wait for the credit to clear?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.34953469038009644,
+          "Refund": 0.43201297521591187
+        },
+        "scores": {
+          "Arrival by promised date": 0.33027592301368713,
+          "Elapsed delivery time": 0.48833975195884705,
+          "Package condition": 0.09233775734901428,
+          "Refund approval": 0.38533124327659607,
+          "Refund received": 0.42954209446907043
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nSurvey question: Once reimbursement was authorized, which time range best describes the wait for the credit to clear?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.25450244545936584,
+          "Refund received": 0.7454975247383118
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Refund received",
+        "routed_llm": "Refund received",
+        "reference": "Refund processing time",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S18",
+        "question": "At your doorstep, did the outside of the shipping container show visible dents?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.5155549049377441,
+          "Refund": 0.30311399698257446
+        },
+        "scores": {
+          "Arrival by promised date": 0.40692734718322754,
+          "Elapsed delivery time": 0.32480865716934204,
+          "Package condition": 0.6233918070793152,
+          "Refund approval": 0.29723694920539856,
+          "Refund received": 0.27294498682022095
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: At your doorstep, did the outside of the shipping container show visible dents?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.19761069118976593,
+          "Elapsed delivery time": 0.20794284343719482,
+          "Package condition": 0.5944464206695557
+        },
+        "flat": "Package condition",
+        "routed_centroid": "Package condition",
+        "routed_llm": "Package condition",
+        "reference": "Package condition",
+        "expected_topic": "Delivery"
+      }
+    ],
+    "6": [
+      {
+        "id": "S01",
+        "question": "When you unpacked the purchase, did the carton have any crushed corners or tears?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.43284091353416443,
+          "Refund": 0.20717914402484894
+        },
+        "scores": {
+          "Arrival by promised date": 0.3258051872253418,
+          "Elapsed delivery time": 0.24831397831439972,
+          "Package condition": 0.5646713972091675,
+          "Refund approval": 0.24541278183460236,
+          "Refund received": 0.16808678209781647,
+          "Refund processing time": 0.15441517531871796
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: When you unpacked the purchase, did the carton have any crushed corners or tears?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.06777717173099518,
+          "Elapsed delivery time": 0.1556423008441925,
+          "Package condition": 0.7765805125236511
+        },
+        "flat": "Package condition",
+        "routed_centroid": "Package condition",
+        "routed_llm": "Package condition",
+        "reference": "Package condition",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S02",
+        "question": "How long did you wait from the moment the shop authorized repayment until the credit posted?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.5524681806564331,
+          "Refund": 0.629309356212616
+        },
+        "scores": {
+          "Arrival by promised date": 0.5030816793441772,
+          "Elapsed delivery time": 0.6604101657867432,
+          "Package condition": 0.27946072816848755,
+          "Refund approval": 0.53792804479599,
+          "Refund received": 0.5052847862243652,
+          "Refund processing time": 0.6835249662399292
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nC. Refund processing time — Duration from approval or issuance to the money being returned.\n- How many days did the refund take to arrive after approval?\n- How much time passed between the refund decision and getting your money back?\n- Was your card credited within a week of the refund being approved?\n- How quickly did the bank complete the refund after the store issued it?\n- How many days did you wait for the funds after your refund was granted?\n\nSurvey question: How long did you wait from the moment the shop authorized repayment until the credit posted?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.07045421004295349,
+          "Refund received": 0.9140511155128479,
+          "Refund processing time": 0.015494754537940025
+        },
+        "flat": "Refund processing time",
+        "routed_centroid": "Refund processing time",
+        "routed_llm": "Refund received",
+        "reference": "Refund processing time",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S03",
+        "question": "By the end of the delivery window shown at checkout, was the parcel already in your hands?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.7127722501754761,
+          "Refund": 0.3864794075489044
+        },
+        "scores": {
+          "Arrival by promised date": 0.6639289259910583,
+          "Elapsed delivery time": 0.6020731329917908,
+          "Package condition": 0.600693941116333,
+          "Refund approval": 0.4054500460624695,
+          "Refund received": 0.32587873935699463,
+          "Refund processing time": 0.32913437485694885
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: By the end of the delivery window shown at checkout, was the parcel already in your hands?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.13705629110336304,
+          "Elapsed delivery time": 0.7420195937156677,
+          "Package condition": 0.12092407792806625
+        },
+        "flat": "Arrival by promised date",
+        "routed_centroid": "Arrival by promised date",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Arrival by promised date",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S04",
+        "question": "What decision did the merchant communicate about your request for reimbursement?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.48398908972740173,
+          "Refund": 0.5559550523757935
+        },
+        "scores": {
+          "Arrival by promised date": 0.4187617301940918,
+          "Elapsed delivery time": 0.46052637696266174,
+          "Package condition": 0.3881720304489136,
+          "Refund approval": 0.5792319178581238,
+          "Refund received": 0.45705747604370117,
+          "Refund processing time": 0.48869645595550537
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nC. Refund processing time — Duration from approval or issuance to the money being returned.\n- How many days did the refund take to arrive after approval?\n- How much time passed between the refund decision and getting your money back?\n- Was your card credited within a week of the refund being approved?\n- How quickly did the bank complete the refund after the store issued it?\n- How many days did you wait for the funds after your refund was granted?\n\nSurvey question: What decision did the merchant communicate about your request for reimbursement?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.7429697513580322,
+          "Refund received": 0.2502994239330292,
+          "Refund processing time": 0.006730767898261547
+        },
+        "flat": "Refund approval",
+        "routed_centroid": "Refund approval",
+        "routed_llm": "Refund approval",
+        "reference": "Refund approval",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S05",
+        "question": "Counting the day you bought the item as day zero, on which day did you take possession?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.5194123387336731,
+          "Refund": 0.37219130992889404
+        },
+        "scores": {
+          "Arrival by promised date": 0.46622234582901,
+          "Elapsed delivery time": 0.5381288528442383,
+          "Package condition": 0.3543323576450348,
+          "Refund approval": 0.2789387106895447,
+          "Refund received": 0.33566465973854065,
+          "Refund processing time": 0.4086982011795044
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: Counting the day you bought the item as day zero, on which day did you take possession?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.03212020918726921,
+          "Elapsed delivery time": 0.9488515853881836,
+          "Package condition": 0.01902827061712742
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Elapsed delivery time",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Elapsed delivery time",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S06",
+        "question": "Can you now spend the returned amount from your original payment balance?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.1754865199327469,
+          "Refund": 0.5799713730812073
+        },
+        "scores": {
+          "Arrival by promised date": 0.16482475399971008,
+          "Elapsed delivery time": 0.24156956374645233,
+          "Package condition": 0.05107062682509422,
+          "Refund approval": 0.5001508593559265,
+          "Refund received": 0.6366533041000366,
+          "Refund processing time": 0.46238628029823303
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nC. Refund processing time — Duration from approval or issuance to the money being returned.\n- How many days did the refund take to arrive after approval?\n- How much time passed between the refund decision and getting your money back?\n- Was your card credited within a week of the refund being approved?\n- How quickly did the bank complete the refund after the store issued it?\n- How many days did you wait for the funds after your refund was granted?\n\nSurvey question: Can you now spend the returned amount from your original payment balance?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.04749298840761185,
+          "Refund received": 0.9502557516098022,
+          "Refund processing time": 0.0022511756978929043
+        },
+        "flat": "Refund received",
+        "routed_centroid": "Refund received",
+        "routed_llm": "Refund received",
+        "reference": "Refund received",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S07",
+        "question": "For how many nights after submitting the purchase did you still have to wait for the parcel?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.705739438533783,
+          "Refund": 0.5176166892051697
+        },
+        "scores": {
+          "Arrival by promised date": 0.661760687828064,
+          "Elapsed delivery time": 0.7705597877502441,
+          "Package condition": 0.41193097829818726,
+          "Refund approval": 0.45556434988975525,
+          "Refund received": 0.3760402202606201,
+          "Refund processing time": 0.5867215394973755
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: For how many nights after submitting the purchase did you still have to wait for the parcel?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.03139320760965347,
+          "Elapsed delivery time": 0.9454625248908997,
+          "Package condition": 0.023144280537962914
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Elapsed delivery time",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Elapsed delivery time",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S08",
+        "question": "After subtracting the reimbursement from your card balance, does the statement show the adjustment?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.19871090352535248,
+          "Refund": 0.4855921268463135
+        },
+        "scores": {
+          "Arrival by promised date": 0.20395562052726746,
+          "Elapsed delivery time": 0.2326033115386963,
+          "Package condition": 0.0817745253443718,
+          "Refund approval": 0.42990660667419434,
+          "Refund received": 0.5077601671218872,
+          "Refund processing time": 0.40001747012138367
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nC. Refund processing time — Duration from approval or issuance to the money being returned.\n- How many days did the refund take to arrive after approval?\n- How much time passed between the refund decision and getting your money back?\n- Was your card credited within a week of the refund being approved?\n- How quickly did the bank complete the refund after the store issued it?\n- How many days did you wait for the funds after your refund was granted?\n\nSurvey question: After subtracting the reimbursement from your card balance, does the statement show the adjustment?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.05350574478507042,
+          "Refund received": 0.944865882396698,
+          "Refund processing time": 0.0016284027369692922
+        },
+        "flat": "Refund received",
+        "routed_centroid": "Refund received",
+        "routed_llm": "Refund received",
+        "reference": "Refund received",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S09",
+        "question": "Did the seller turn down your claim for your money back?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.45269060134887695,
+          "Refund": 0.6838259100914001
+        },
+        "scores": {
+          "Arrival by promised date": 0.4362899363040924,
+          "Elapsed delivery time": 0.391617089509964,
+          "Package condition": 0.35695716738700867,
+          "Refund approval": 0.7147972583770752,
+          "Refund received": 0.633089542388916,
+          "Refund processing time": 0.5310915112495422
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nC. Refund processing time — Duration from approval or issuance to the money being returned.\n- How many days did the refund take to arrive after approval?\n- How much time passed between the refund decision and getting your money back?\n- Was your card credited within a week of the refund being approved?\n- How quickly did the bank complete the refund after the store issued it?\n- How many days did you wait for the funds after your refund was granted?\n\nSurvey question: Did the seller turn down your claim for your money back?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.7570251226425171,
+          "Refund received": 0.23327523469924927,
+          "Refund processing time": 0.009699678979814053
+        },
+        "flat": "Refund approval",
+        "routed_centroid": "Refund approval",
+        "routed_llm": "Refund approval",
+        "reference": "Refund approval",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S10",
+        "question": "How would you rate the physical state of the shipping carton at handover?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.38834187388420105,
+          "Refund": 0.13357272744178772
+        },
+        "scores": {
+          "Arrival by promised date": 0.27127838134765625,
+          "Elapsed delivery time": 0.3293747901916504,
+          "Package condition": 0.4194009006023407,
+          "Refund approval": 0.12444639205932617,
+          "Refund received": 0.05997588112950325,
+          "Refund processing time": 0.17981132864952087
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: How would you rate the physical state of the shipping carton at handover?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.006680784747004509,
+          "Elapsed delivery time": 0.08355852961540222,
+          "Package condition": 0.9097607135772705
+        },
+        "flat": "Package condition",
+        "routed_centroid": "Package condition",
+        "routed_llm": "Package condition",
+        "reference": "Package condition",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S11",
+        "question": "After the seller gave the go-ahead, how many business days elapsed before the money was available to spend?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.48977017402648926,
+          "Refund": 0.47295650839805603
+        },
+        "scores": {
+          "Arrival by promised date": 0.42809566855430603,
+          "Elapsed delivery time": 0.6301939487457275,
+          "Package condition": 0.22051456570625305,
+          "Refund approval": 0.33240562677383423,
+          "Refund received": 0.36236873269081116,
+          "Refund processing time": 0.602822482585907
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: After the seller gave the go-ahead, how many business days elapsed before the money was available to spend?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.020794900134205818,
+          "Elapsed delivery time": 0.9626039266586304,
+          "Package condition": 0.01660122722387314
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Elapsed delivery time",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Refund processing time",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S12",
+        "question": "Did the courier miss the latest arrival date listed in your confirmation email?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.659972071647644,
+          "Refund": 0.33574041724205017
+        },
+        "scores": {
+          "Arrival by promised date": 0.7102025747299194,
+          "Elapsed delivery time": 0.5730937123298645,
+          "Package condition": 0.4415574371814728,
+          "Refund approval": 0.32276996970176697,
+          "Refund received": 0.2651998698711395,
+          "Refund processing time": 0.3327207863330841
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: Did the courier miss the latest arrival date listed in your confirmation email?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.38587531447410583,
+          "Elapsed delivery time": 0.45386385917663574,
+          "Package condition": 0.16026081144809723
+        },
+        "flat": "Arrival by promised date",
+        "routed_centroid": "Arrival by promised date",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Arrival by promised date",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S13",
+        "question": "Did taking possession happen earlier than, on, or later than the last date the shop committed to?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.47486305236816406,
+          "Refund": 0.3531956076622009
+        },
+        "scores": {
+          "Arrival by promised date": 0.48762404918670654,
+          "Elapsed delivery time": 0.4317825138568878,
+          "Package condition": 0.3220157325267792,
+          "Refund approval": 0.32228967547416687,
+          "Refund received": 0.2862063944339752,
+          "Refund processing time": 0.36055466532707214
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: Did taking possession happen earlier than, on, or later than the last date the shop committed to?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.04658828675746918,
+          "Elapsed delivery time": 0.8694202303886414,
+          "Package condition": 0.08399153500795364
+        },
+        "flat": "Arrival by promised date",
+        "routed_centroid": "Arrival by promised date",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Arrival by promised date",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S14",
+        "question": "Is the reimbursement transaction listed as posted by your payment provider?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.3972402513027191,
+          "Refund": 0.5637285709381104
+        },
+        "scores": {
+          "Arrival by promised date": 0.37625205516815186,
+          "Elapsed delivery time": 0.3834041953086853,
+          "Package condition": 0.27941104769706726,
+          "Refund approval": 0.5425711870193481,
+          "Refund received": 0.5707510709762573,
+          "Refund processing time": 0.43834179639816284
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nC. Refund processing time — Duration from approval or issuance to the money being returned.\n- How many days did the refund take to arrive after approval?\n- How much time passed between the refund decision and getting your money back?\n- Was your card credited within a week of the refund being approved?\n- How quickly did the bank complete the refund after the store issued it?\n- How many days did you wait for the funds after your refund was granted?\n\nSurvey question: Is the reimbursement transaction listed as posted by your payment provider?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.05738797411322594,
+          "Refund received": 0.9400736689567566,
+          "Refund processing time": 0.0025384370237588882
+        },
+        "flat": "Refund received",
+        "routed_centroid": "Refund received",
+        "routed_llm": "Refund received",
+        "reference": "Refund received",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S15",
+        "question": "Between the purchase confirmation and the courier handing you the goods, what was the total wait?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.6820810437202454,
+          "Refund": 0.37905099987983704
+        },
+        "scores": {
+          "Arrival by promised date": 0.6289949417114258,
+          "Elapsed delivery time": 0.7491716742515564,
+          "Package condition": 0.4045173227787018,
+          "Refund approval": 0.31224486231803894,
+          "Refund received": 0.24720466136932373,
+          "Refund processing time": 0.4780934751033783
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: Between the purchase confirmation and the courier handing you the goods, what was the total wait?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.014750497415661812,
+          "Elapsed delivery time": 0.97757488489151,
+          "Package condition": 0.007674631662666798
+        },
+        "flat": "Elapsed delivery time",
+        "routed_centroid": "Elapsed delivery time",
+        "routed_llm": "Elapsed delivery time",
+        "reference": "Elapsed delivery time",
+        "expected_topic": "Delivery"
+      },
+      {
+        "id": "S16",
+        "question": "When the shop finished assessing your return, did it agree to give the purchase price back?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.4851602017879486,
+          "Refund": 0.6884011626243591
+        },
+        "scores": {
+          "Arrival by promised date": 0.4743484556674957,
+          "Elapsed delivery time": 0.45460209250450134,
+          "Package condition": 0.3398956060409546,
+          "Refund approval": 0.7469277381896973,
+          "Refund received": 0.5491850972175598,
+          "Refund processing time": 0.5911266207695007
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nC. Refund processing time — Duration from approval or issuance to the money being returned.\n- How many days did the refund take to arrive after approval?\n- How much time passed between the refund decision and getting your money back?\n- Was your card credited within a week of the refund being approved?\n- How quickly did the bank complete the refund after the store issued it?\n- How many days did you wait for the funds after your refund was granted?\n\nSurvey question: When the shop finished assessing your return, did it agree to give the purchase price back?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.486263245344162,
+          "Refund received": 0.501328706741333,
+          "Refund processing time": 0.012407992035150528
+        },
+        "flat": "Refund approval",
+        "routed_centroid": "Refund approval",
+        "routed_llm": "Refund received",
+        "reference": "Refund approval",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S17",
+        "question": "Once reimbursement was authorized, which time range best describes the wait for the credit to clear?",
+        "route": "Refund",
+        "topics": {
+          "Delivery": 0.34953469038009644,
+          "Refund": 0.5328449010848999
+        },
+        "scores": {
+          "Arrival by promised date": 0.33027592301368713,
+          "Elapsed delivery time": 0.48833975195884705,
+          "Package condition": 0.09233775734901428,
+          "Refund approval": 0.38533124327659607,
+          "Refund received": 0.42954209446907043,
+          "Refund processing time": 0.6479109525680542
+        },
+        "prompt": "A. Refund approval — The decision to accept or reject a refund request.\n- Was your refund approved?\n- Did the retailer approve your refund request?\n- Was your application for a refund denied?\n- Did the store agree to return your money?\n- Has the retailer accepted your refund claim?\n\nB. Refund received — Whether the money was returned or credited to the customer.\n- Has the refund appeared in your account?\n- Did the money reach your account?\n- Can you see the refund credit on your account statement?\n- Have the funds been credited back to your card?\n- Have you actually gotten your money back?\n\nC. Refund processing time — Duration from approval or issuance to the money being returned.\n- How many days did the refund take to arrive after approval?\n- How much time passed between the refund decision and getting your money back?\n- Was your card credited within a week of the refund being approved?\n- How quickly did the bank complete the refund after the store issued it?\n- How many days did you wait for the funds after your refund was granted?\n\nSurvey question: Once reimbursement was authorized, which time range best describes the wait for the credit to clear?\nAnswer with one letter.",
+        "choices": {
+          "Refund approval": 0.03497138246893883,
+          "Refund received": 0.9575034379959106,
+          "Refund processing time": 0.007525291293859482
+        },
+        "flat": "Refund processing time",
+        "routed_centroid": "Refund processing time",
+        "routed_llm": "Refund received",
+        "reference": "Refund processing time",
+        "expected_topic": "Refund"
+      },
+      {
+        "id": "S18",
+        "question": "At your doorstep, did the outside of the shipping container show visible dents?",
+        "route": "Delivery",
+        "topics": {
+          "Delivery": 0.5155549049377441,
+          "Refund": 0.2668415904045105
+        },
+        "scores": {
+          "Arrival by promised date": 0.40692734718322754,
+          "Elapsed delivery time": 0.32480865716934204,
+          "Package condition": 0.6233918070793152,
+          "Refund approval": 0.29723694920539856,
+          "Refund received": 0.27294498682022095,
+          "Refund processing time": 0.16405217349529266
+        },
+        "prompt": "A. Arrival by promised date — Whether the order arrived by the promised deadline.\n- Did your order arrive on time?\n- Was your delivery late?\n- Did your order arrive by the promised date?\n- Did the shipment arrive within the time the store guaranteed?\n- Was your package overdue when it arrived?\n\nB. Elapsed delivery time — Duration from placing an order to receiving the goods.\n- How many days passed between placing your order and receiving it?\n- How long did you wait for delivery after ordering?\n- What was the total time from checkout to arrival?\n- How many days did it take to get your package after you paid?\n- Did you receive your items within a week of ordering?\n\nC. Package condition — Physical state of the outer packaging when delivered.\n- Was the outer packaging damaged when it arrived?\n- Was the shipping box intact when you received it?\n- How much damage did you see on the shipping box at delivery?\n- Was the packaging torn or wet on arrival?\n- What condition was the outer box in when it reached you?\n\nSurvey question: At your doorstep, did the outside of the shipping container show visible dents?\nAnswer with one letter.",
+        "choices": {
+          "Arrival by promised date": 0.19761069118976593,
+          "Elapsed delivery time": 0.20794284343719482,
+          "Package condition": 0.5944464206695557
+        },
+        "flat": "Package condition",
+        "routed_centroid": "Package condition",
+        "routed_llm": "Package condition",
+        "reference": "Package condition",
+        "expected_topic": "Delivery"
+      }
+    ]
+  },
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "system": "You classify eCommerce survey questions by the measurement they ask about. Select the best matching intent. Reply with only its letter.",
+  "topics": {
+    "Arrival by promised date": "Delivery",
+    "Elapsed delivery time": "Delivery",
+    "Package condition": "Delivery",
+    "Refund approval": "Refund",
+    "Refund received": "Refund",
+    "Refund processing time": "Refund"
+  },
+  "metrics": [
+    {
+      "intents": 5,
+      "method": "flat",
+      "questions": 18,
+      "topic_correct": 15,
+      "topic_accuracy": 0.8333333333333334,
+      "intent_correct": 15,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.7777777777777777,
+      "missing_label": 3,
+      "wrong_topic_available": 0,
+      "wrong_intent_in_topic": 0,
+      "eligible": 15,
+      "conditional_accuracy": 1.0,
+      "pairs": 153,
+      "tp": 18,
+      "fp": 9,
+      "fn": 0,
+      "tn": 126,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    {
+      "intents": 5,
+      "method": "routed_centroid",
+      "questions": 18,
+      "topic_correct": 17,
+      "topic_accuracy": 0.9444444444444444,
+      "intent_correct": 15,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.7619047619047619,
+      "missing_label": 3,
+      "wrong_topic_available": 0,
+      "wrong_intent_in_topic": 0,
+      "eligible": 15,
+      "conditional_accuracy": 1.0,
+      "pairs": 153,
+      "tp": 15,
+      "fp": 9,
+      "fn": 3,
+      "tn": 126,
+      "precision": 0.625,
+      "recall": 0.8333333333333334,
+      "f1": 0.7142857142857143
+    },
+    {
+      "intents": 5,
+      "method": "routed_llm",
+      "questions": 18,
+      "topic_correct": 17,
+      "topic_accuracy": 0.9444444444444444,
+      "intent_correct": 12,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.5583333333333333,
+      "missing_label": 3,
+      "wrong_topic_available": 0,
+      "wrong_intent_in_topic": 3,
+      "eligible": 15,
+      "conditional_accuracy": 0.8,
+      "pairs": 153,
+      "tp": 16,
+      "fp": 21,
+      "fn": 2,
+      "tn": 114,
+      "precision": 0.43243243243243246,
+      "recall": 0.8888888888888888,
+      "f1": 0.5818181818181818
+    },
+    {
+      "intents": 6,
+      "method": "flat",
+      "questions": 18,
+      "topic_correct": 17,
+      "topic_accuracy": 0.9444444444444444,
+      "intent_correct": 17,
+      "accuracy": 0.9444444444444444,
+      "macro_f1": 0.942857142857143,
+      "missing_label": 0,
+      "wrong_topic_available": 1,
+      "wrong_intent_in_topic": 0,
+      "eligible": 17,
+      "conditional_accuracy": 1.0,
+      "pairs": 153,
+      "tp": 16,
+      "fp": 3,
+      "fn": 2,
+      "tn": 132,
+      "precision": 0.8421052631578947,
+      "recall": 0.8888888888888888,
+      "f1": 0.8648648648648649
+    },
+    {
+      "intents": 6,
+      "method": "routed_centroid",
+      "questions": 18,
+      "topic_correct": 17,
+      "topic_accuracy": 0.9444444444444444,
+      "intent_correct": 17,
+      "accuracy": 0.9444444444444444,
+      "macro_f1": 0.942857142857143,
+      "missing_label": 0,
+      "wrong_topic_available": 1,
+      "wrong_intent_in_topic": 0,
+      "eligible": 17,
+      "conditional_accuracy": 1.0,
+      "pairs": 153,
+      "tp": 16,
+      "fp": 3,
+      "fn": 2,
+      "tn": 132,
+      "precision": 0.8421052631578947,
+      "recall": 0.8888888888888888,
+      "f1": 0.8648648648648649
+    },
+    {
+      "intents": 6,
+      "method": "routed_llm",
+      "questions": 18,
+      "topic_correct": 17,
+      "topic_accuracy": 0.9444444444444444,
+      "intent_correct": 11,
+      "accuracy": 0.6111111111111112,
+      "macro_f1": 0.5111111111111112,
+      "missing_label": 0,
+      "wrong_topic_available": 1,
+      "wrong_intent_in_topic": 6,
+      "eligible": 17,
+      "conditional_accuracy": 0.6470588235294118,
+      "pairs": 153,
+      "tp": 14,
+      "fp": 26,
+      "fn": 4,
+      "tn": 109,
+      "precision": 0.35,
+      "recall": 0.7777777777777778,
+      "f1": 0.4827586206896552
+    }
+  ],
+  "seeds": [
+    {
+      "id": "Q01",
+      "question": "Did your order arrive on time?",
+      "group": "Arrival by promised date"
+    },
+    {
+      "id": "Q04",
+      "question": "How many days passed between placing your order and receiving it?",
+      "group": "Elapsed delivery time"
+    },
+    {
+      "id": "Q05",
+      "question": "Was the outer packaging damaged when it arrived?",
+      "group": "Package condition"
+    },
+    {
+      "id": "Q08",
+      "question": "Was your refund approved?",
+      "group": "Refund approval"
+    },
+    {
+      "id": "Q11",
+      "question": "Has the refund appeared in your account?",
+      "group": "Refund received"
+    },
+    {
+      "id": "Q02",
+      "question": "Was your delivery late?",
+      "group": "Arrival by promised date"
+    },
+    {
+      "id": "Q03",
+      "question": "Did your order arrive by the promised date?",
+      "group": "Arrival by promised date"
+    },
+    {
+      "id": "Q06",
+      "question": "Was the shipping box intact when you received it?",
+      "group": "Package condition"
+    },
+    {
+      "id": "Q07",
+      "question": "How much damage did you see on the shipping box at delivery?",
+      "group": "Package condition"
+    },
+    {
+      "id": "Q09",
+      "question": "Did the retailer approve your refund request?",
+      "group": "Refund approval"
+    },
+    {
+      "id": "Q10",
+      "question": "Did the money reach your account?",
+      "group": "Refund received"
+    },
+    {
+      "id": "Q12",
+      "question": "Can you see the refund credit on your account statement?",
+      "group": "Refund received"
+    },
+    {
+      "id": "F01",
+      "question": "Did the shipment arrive within the time the store guaranteed?",
+      "group": "Arrival by promised date"
+    },
+    {
+      "id": "F02",
+      "question": "Was your package overdue when it arrived?",
+      "group": "Arrival by promised date"
+    },
+    {
+      "id": "F03",
+      "question": "How long did you wait for delivery after ordering?",
+      "group": "Elapsed delivery time"
+    },
+    {
+      "id": "F04",
+      "question": "What was the total time from checkout to arrival?",
+      "group": "Elapsed delivery time"
+    },
+    {
+      "id": "F05",
+      "question": "How many days did it take to get your package after you paid?",
+      "group": "Elapsed delivery time"
+    },
+    {
+      "id": "F06",
+      "question": "Did you receive your items within a week of ordering?",
+      "group": "Elapsed delivery time"
+    },
+    {
+      "id": "F07",
+      "question": "Was the packaging torn or wet on arrival?",
+      "group": "Package condition"
+    },
+    {
+      "id": "F08",
+      "question": "What condition was the outer box in when it reached you?",
+      "group": "Package condition"
+    },
+    {
+      "id": "F09",
+      "question": "Was your application for a refund denied?",
+      "group": "Refund approval"
+    },
+    {
+      "id": "F10",
+      "question": "Did the store agree to return your money?",
+      "group": "Refund approval"
+    },
+    {
+      "id": "F11",
+      "question": "Has the retailer accepted your refund claim?",
+      "group": "Refund approval"
+    },
+    {
+      "id": "F12",
+      "question": "Have the funds been credited back to your card?",
+      "group": "Refund received"
+    },
+    {
+      "id": "F13",
+      "question": "Have you actually gotten your money back?",
+      "group": "Refund received"
+    },
+    {
+      "id": "T01",
+      "question": "How many days did the refund take to arrive after approval?",
+      "group": "Refund processing time"
+    },
+    {
+      "id": "T02",
+      "question": "How much time passed between the refund decision and getting your money back?",
+      "group": "Refund processing time"
+    },
+    {
+      "id": "T03",
+      "question": "Was your card credited within a week of the refund being approved?",
+      "group": "Refund processing time"
+    },
+    {
+      "id": "T04",
+      "question": "How quickly did the bank complete the refund after the store issued it?",
+      "group": "Refund processing time"
+    },
+    {
+      "id": "T05",
+      "question": "How many days did you wait for the funds after your refund was granted?",
+      "group": "Refund processing time"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ The app embeds question wording with `all-MiniLM-L6-v2`, then groups questions u
 
 ![Merge tree for the 12 sample questions, with four merges below the dashed 0.30 cutoff](examples/merge-tree.svg)
 
+[Compare evaluation results](#second-survey-results) · [Explore the experiments](#explore-the-experiments)
+
 ## Set up and run
 
 These commands use Python 3.12 and a macOS or Linux terminal.
@@ -34,7 +36,7 @@ The two files from the verified sample run are available to inspect. [Model sugg
 
 ## Explore the experiments
 
-The Streamlit app discovers groups from wording. A separate experiment starts with five named example questions (seeds) and assigns each new question the label of its closest seed. The saved HTML explorers open directly in a browser after cloning the repository.
+The Streamlit app discovers groups from wording. The classification experiments use labeled example questions (seeds) to assign an existing group name. After cloning the repository, open the HTML files in a browser to replay the saved runs offline.
 
 | Question | Walkthrough | Evidence |
 | --- | --- | --- |
@@ -44,14 +46,65 @@ The Streamlit app discovers groups from wording. A separate experiment starts wi
 | Does keyword overlap improve clustering? | [Compare six keyword weights](HYBRID.md#hybrid-clustering) | [Clustering scores](examples/hybrid-clustering/metrics.csv) |
 | How do keyword matches and embeddings combine? | [Adjust the weights and inspect TinyBERT](examples/hybrid-mechanics.html) | [Follow one question through both models](HYBRID.md#how-the-scores-work) |
 | When does the reranker change a correct answer? | [Replay retrieval and reranking](examples/reranking-explorer.html) | [Worked example and results](HYBRID.md#hybrid-retrieval-and-reranking) |
+| Do more labeled examples help? | [Compare all five methods with 1, 3 and 5 examples](examples/few-shot/compare.html) | [Five methods and their results](FEW-SHOT.md) |
+| Does choosing a topic first help? | [Trace three classification paths](examples/hierarchy/index.html) | [Routing and intent errors](HIERARCHY.md) |
 
 To contribute an independent judgment, fill in a copy of the [blind review sheet](data/second-survey/blind-review.csv) before opening the second-survey results.
 
-<details>
-<summary>What changed on the second survey?</summary>
+## Second survey results
 
-Nearest seed assigned the expected group name to **7 of 7** held-out questions in the first survey and **14 of 18** newly worded questions in the second. The second survey included three refund-processing-time questions, a measure with no seed. All three received the label *Elapsed delivery time*. These figures measure exact group-name accuracy on small demo datasets using the author's reference groups. The comparison also reports pairwise precision and recall for both methods.
+**Flat and routed centroids both matched 17 of 18 labels with six intents.** Both matched 15 with the original five. Adding five synthetic examples for the missing *Refund processing time* intent fixed S02 and S17. Both methods still classified S11 as *Elapsed delivery time*. Routing made no difference to the final predictions with six intents.
 
-On the second survey, hybrid retrieval selected **12 of 18** correct names. Its top three candidates included the right label for all 15 questions with a known group. TinyBERT reranking selected **8 of 18** correct names. [Reproduce both experiments](HYBRID.md)
+All rows use the same [18 questions](data/second-survey/blind-review.csv) and [author labels](data/second-survey/author-key.csv). The earlier [7/7 nearest-seed result](SEED-EXPERIMENT.md) used a different test set from survey one. We had already studied survey two before writing the extra examples, so these results need validation on fresh questions.
 
-</details>
+- **Exact accuracy** counts correct intent names. **Macro F1** gives each of the six reference intents equal weight. With five available intents, three questions have no matching label and the accuracy ceiling is 15/18.
+- **Pair precision, recall and F1** measure which questions belong together across all 153 pairs. The reference groups contain 18 matching pairs. At the default cutoff of 0.30, clustering found just one of those pairs and made no incorrect merges.
+- **Dashes** mark inapplicable or undefined values. Clustering produces numbered groups. The keywords-only run grouped no pairs, so precision is undefined.
+
+| Method | Intents | Seeds per intent | Exact accuracy | Macro F1 | Pair precision | Pair recall | Pair F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Agglomerative · 0.30 default | — | — | — | — | 1.000 | 0.056 | 0.105 |
+| Agglomerative · 0% keywords · 0.53 | — | — | — | — | 0.600 | 0.333 | 0.429 |
+| Agglomerative · 10% keywords · 0.57 | — | — | — | — | 0.600 | 0.333 | 0.429 |
+| Agglomerative · 20% keywords · 0.61 | — | — | — | — | 0.600 | 0.333 | 0.429 |
+| Agglomerative · 30% keywords · 0.66 | — | — | — | — | 0.600 | 0.333 | 0.429 |
+| Agglomerative · 50% keywords · 0.76 | — | — | — | — | 0.429 | 0.333 | 0.375 |
+| Agglomerative · 100% keywords · 0.59 | — | — | — | — | — | 0.000 | 0.000 |
+| Nearest seed | 5 | 1 | 14/18 (77.8%) | 0.721 | 0.571 | 0.889 | 0.696 |
+| Hybrid | 5 | 1 | 12/18 (66.7%) | 0.610 | 0.429 | 0.667 | 0.522 |
+| Hybrid + TinyBERT · top 3 overall | 5 | 1 | 8/18 (44.4%) | 0.425 | 0.185 | 0.278 | 0.222 |
+| Hybrid + TinyBERT · per intent | 5 | 1 | 6/18 (33.3%) | 0.319 | 0.125 | 0.278 | 0.172 |
+| Nearest seed | 5 | 3 | 13/18 (72.2%) | 0.663 | 0.483 | 0.778 | 0.596 |
+| Flat centroid | 5 | 3 | 14/18 (77.8%) | 0.721 | 0.571 | 0.889 | 0.696 |
+| Top-2 cosine average | 5 | 3 | 13/18 (72.2%) | 0.663 | 0.483 | 0.778 | 0.596 |
+| Top-2 hybrid average | 5 | 3 | 11/18 (61.1%) | 0.574 | 0.370 | 0.556 | 0.444 |
+| Hybrid + TinyBERT · per intent | 5 | 3 | 11/18 (61.1%) | 0.554 | 0.321 | 0.500 | 0.391 |
+| Nearest seed | 5 | 5 | 13/18 (72.2%) | 0.663 | 0.483 | 0.778 | 0.596 |
+| Flat centroid | 5 | 5 | 15/18 (83.3%) | 0.778 | 0.667 | 1.000 | 0.800 |
+| Top-2 cosine average | 5 | 5 | 14/18 (77.8%) | 0.721 | 0.571 | 0.889 | 0.696 |
+| Top-2 hybrid average | 5 | 5 | 14/18 (77.8%) | 0.721 | 0.571 | 0.889 | 0.696 |
+| Hybrid + TinyBERT · per intent | 5 | 5 | 12/18 (66.7%) | 0.600 | 0.423 | 0.611 | 0.500 |
+| Routed centroid | 5 | 5 | 15/18 (83.3%) | 0.762 | 0.625 | 0.833 | 0.714 |
+| Routed Qwen 1.5B | 5 | 5 | 12/18 (66.7%) | 0.558 | 0.432 | 0.889 | 0.582 |
+| Flat centroid | 6 | 5 | 17/18 (94.4%) | 0.943 | 0.842 | 0.889 | 0.865 |
+| Routed centroid | 6 | 5 | 17/18 (94.4%) | 0.943 | 0.842 | 0.889 | 0.865 |
+| Routed Qwen 1.5B | 6 | 5 | 11/18 (61.1%) | 0.511 | 0.350 | 0.778 | 0.483 |
+
+### How to read the comparison
+
+- **Clustering.** The number after each keyword weight is the distance cutoff selected on survey one. The app keeps its separate 0.30 default. [Clustering metrics](examples/hybrid-clustering/metrics.csv)
+- **Retrieval.** Hybrid scores blend 80% MiniLM cosine with 20% TF-IDF cosine. The first TinyBERT run reranked the top three seeds overall. The later runs averaged TinyBERT scores for up to two hybrid matches per intent. With one seed per intent, the later setup scored all five seeds. [Retrieval predictions](examples/reranking/assignments.csv)
+- **Few-shot classification.** A centroid averages normalized seed vectors before computing cosine similarity. Top-2 averages the two highest scores within each intent. With one seed, both cosine methods reduce to nearest seed. The table shows fixed seed sets. [Few-shot metrics](examples/few-shot/metrics.csv) · [Alternate seed sets](examples/few-shot/seed-choices.csv)
+- **Routing.** A topic centroid chooses Delivery or Refund. Only intents within that topic reach the second stage. With six intents, the router sent S11 to Delivery. Of the 17 correctly routed questions, the centroid matched all 17 labels and Qwen2.5-1.5B-Instruct matched 11. [Routing metrics](examples/hierarchy/metrics.csv) · [Per-question decisions](examples/hierarchy/assignments.csv)
+
+### Reproduce the comparison
+
+From the activated Python environment, run the scripts below to regenerate the reports. The first runs download MiniLM, TinyBERT and about 3 GB of Qwen weights. To check the saved results without downloading model weights, run only the final command.
+
+```sh
+python evaluate_hybrid.py
+python evaluate_reranking.py
+python evaluate_few_shot.py
+python evaluate_hierarchy.py
+python -m unittest discover -v
+```

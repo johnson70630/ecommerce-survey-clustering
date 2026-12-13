@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does routing help? · Survey two</title>
+<style>
+:root{--ink:#152f39;--muted:#49616a;--green:#066b58;--light:#def2ea;--blue:#355ca0;--amber:#944219;--line:#d5dfdd}
+*{box-sizing:border-box}body{background:#f5f6f2;color:var(--ink);font:16px/1.45 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:26px 24px 48px}header,.line,.controls,nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,.actions{justify-content:space-between}header{margin-bottom:18px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4vw,2.65rem);letter-spacing:-.05em;line-height:1.14}
+h2{font-size:1.27rem;letter-spacing:-.02em}h3{font-size:1.03rem}
+p,small,.hint,summary{color:var(--muted);font-size:.92rem}small{font-size:.82rem;display:block}
+a,summary{color:var(--green);font-weight:600}
+.eyebrow{color:var(--green);font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+button,select,summary{cursor:pointer}button,select{font:inherit;padding:7px 12px;color:var(--ink);border:1px solid #afbfbe;border-radius:7px;background:white;font-weight:550}
+button:hover,select:hover{background:#ecf6f0;border-color:#648a82}button[aria-pressed=true],button[aria-current=step],#next{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #4974ce;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}.controls label,.controls span{font-size:.82rem;display:block;margin-bottom:4px}
+#query{background:#e2eeea;border-radius:10px;padding:15px 18px}#query h2{margin:2px 0 6px}
+nav{margin:15px 0;gap:8px}nav button{flex:1;padding:10px 5px}
+.panel,article{background:white;border:1px solid var(--line);border-radius:10px;padding:17px;min-width:0}
+.panel>p,article>p{margin-top:5px}.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0}
+article{border-top:4px solid var(--tone);--tone:var(--green)}article:nth-child(2){--tone:var(--blue)}article:nth-child(3){--tone:#805392}
+article h3{color:var(--tone)}.band{background:#eff3f4;border-radius:6px;text-align:center;padding:10px 5px;font-weight:600;font-size:.92rem}
+.arrow{text-align:center;color:#647b7d;font-size:1.25rem;line-height:1.45}
+.each{margin:10px 0}.each .line{font-size:.875rem;gap:3px}.track{background:#edf1f2;height:8px;border-radius:4px;overflow:hidden;margin:3px 0}
+.track i{display:block;height:100%;background:#a5b9bb}.each.winner .track i{background:var(--tone)}.winner .line{font-weight:700;color:var(--tone)}
+.outcome,.callout{padding:11px;border-radius:7px;font-size:.93rem;margin-top:12px;background:#edf3f5}
+.hit{background:var(--light);color:#075948}.miss{background:#fcece0;color:#883c16}
+.callout{border-left:4px solid var(--green);border-radius:3px}.callout p{margin:5px 0 0}
+.actions{margin:13px 0}.actions p{flex:1;text-align:center}
+details{margin:12px 0}summary{padding:7px 0}pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.table{overflow:auto;margin:10px 0}table{width:100%;border-collapse:collapse;text-align:right;font-size:.88rem}
+td,th{border-bottom:1px solid var(--line);padding:9px 7px}th{font-size:.8rem;color:var(--muted)}td:first-child,th:first-child{text-align:left}
+tbody tr.active{background:#eff7f4}#matrix{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin-top:12px}
+#matrix button{padding:6px 1px;font-size:.78rem;min-width:0}#matrix button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+#matrix span{display:block;padding:4px 0;margin:3px;border-radius:3px;font-weight:700}
+#matrix button[aria-pressed=true] span{color:var(--ink)}
+#matrix span.hit{background:#cdece0}#matrix span.miss{background:#ffd7bd}
+footer{margin-top:16px}.context{margin:12px 0;font-size:.92rem}
+@media(max-width:850px){.lanes{grid-template-columns:1fr}#matrix{grid-template-columns:repeat(9,1fr)}main{padding:15px 12px}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}nav button{font-size:.9rem}.actions p{display:none}.panel,article{padding:13px}.controls button,select{padding:6px 8px}.controls{gap:7px}.table table{min-width:700px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">Survey two · Intent classification</div><h1>Does routing help?</h1></div>
+<div class="controls"><div><label for="qid">Question</label><select id="qid"></select></div>
+<div><span id="pool">Available intents</span><div role="group" aria-labelledby="pool">
+<button data-size="5">Original 5</button> <button data-size="6">Expanded 6</button>
+</div></div></div></header>
+<section id="query"><small id="reference"></small><h2 id="text"></h2><p id="scope"></p></section>
+<nav aria-label="Walkthrough"><button>1 · Inputs</button><button>2 · Route</button><button>3 · Pick intent</button><button>4 · Evaluate</button></nav>
+<div id="stage" aria-live="polite"></div>
+<div class="actions"><button id="back">Previous</button><p>Try S02 for a missing category, S11 for a routing error and S14 for two refund events.</p><button id="next">Next</button></div>
+<section class="panel"><h2>Explore all 18 questions</h2>
+<p>Each column is a question. Read down for flat centroid, routed centroid and routed LLM. ✓ matches the reference. × means a different intent won.</p>
+<div id="matrix"></div></section>
+<footer><small>Five examples per intent · Original demo questions plus synthetic seeds · Author reference labels · Local inference
+ · <a href="metrics.csv">Metrics CSV</a> · <a href="assignments.csv">Predictions CSV</a> · <a href="traces.json">Full traces</a></small></footer>
+</main>
+<script type="application/json" id="payload">{{DATA}}</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('payload').textContent);
+const names={flat:'Flat centroid',routed_centroid:'Routed centroid',routed_llm:'Routed LLM'};
+const methods=Object.keys(names), steps=[...document.querySelectorAll('nav button')];
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const dec=n=>n.toFixed(3);
+let count=6, id='S11', step=0;
+const lanes=draw=>'<div class="lanes">'+methods.map((m,i)=>'<article><h3>'+names[m]+'</h3>'+draw(m,i)+'</article>').join('')+'</div>';
+const path=parts=>'<div style="margin-top:12px">'+parts.map(s=>'<div class="band">'+s+'</div>').join('<div class="arrow">↓</div>')+'</div>';
+const panel=(title,copy)=>'<section class="panel"><h2>'+title+'</h2><p>'+copy+'</p></section>';
+const note=(title,copy)=>'<div class="callout"><b>'+title+'</b><p>'+copy+'</p></div>';
+function bars(scores,letters=false){
+ return Object.entries(scores).map(([k,v],i)=>[k,v,letters?String.fromCharCode(65+i)+' · ':'']).sort((a,b)=>b[1]-a[1])
+ .map(([k,v,prefix],i)=>'<div class="each '+(i===0?'winner':'')+'"><div class="line"><span>'+prefix+esc(k)+'</span><b>'+dec(v)+'</b></div><div class="track"><i style="width:'+Math.max(0,v*100)+'%"></i></div></div>').join('');
+}
+const result=(name,right)=>'<div class="outcome '+(right?'hit':'miss')+'"><b>'+(right?'✓ ':'× ')+esc(name)+'</b></div>';
+function inputs(q){
+ const seeds=data.seeds.filter(s=>s.group in q.scores);
+ return panel('One question, three paths','All methods get the same wording and five labeled examples for each available intent. The reference is used only for evaluation. The LLM also gets a definition for each eligible intent.')+
+ lanes((m,i)=>path(i===0?['MiniLM embedding','Compare all '+count+' intent centroids','Highest cosine wins']:['MiniLM embedding','Choose Delivery or Refund',i===1?'Compare intent centroids in that topic':'Qwen reads definitions and examples in that topic']))+
+ note('What is a centroid?','MiniLM converts a question to a normalized 384-dimensional vector. Average the examples in one group to make its centroid. A topic centroid averages every seed under that topic.')+
+ '<details class="panel"><summary>Inspect all '+seeds.length+' seed questions by topic and intent</summary>'+Object.keys(q.scores).map(g=>'<h3>'+data.topics[g]+' → '+esc(g)+'</h3><ul>'+seeds.filter(s=>s.group===g).map(s=>'<li>'+s.id+' · '+esc(s.question)+'</li>').join('')+'</ul>').join('')+'</details>';
+}
+function route(q){
+ const options=Object.keys(q.choices), right=q.route===q.expected_topic;
+ return panel('Which intents can still win?','The two routed methods use the same MiniLM topic scores. Only the winning topic advances. Both compare the same survey question with the same topic centroids.')+
+ lanes((m,i)=>i===0?'<p>No topic filter. All available intents stay in the running.</p><ul>'+Object.keys(q.scores).map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':
+ '<p>Topic cosine similarity</p>'+bars(q.topics)+result(q.route,right)+'<div class="arrow">↓</div><div class="band">'+options.map(esc).join('<br>')+'</div>')+
+ note(!(q.reference in q.scores)?'The reference intent is missing':right?'The correct branch remains open':'The first decision rules out the correct intent',
+ !(q.reference in q.scores)?'None of the five labels covers refund processing time. Switch to Expanded 6 to add that intent and recompute the Refund centroid.':right?'The router selected '+q.route+'. The second stage can still make a mistake within this topic.':'The expected topic is '+q.expected_topic+'. Both routed models must choose from '+q.route+', so neither can recover the reference label.');
+}
+function choose(q){
+ const local=Object.fromEntries(Object.keys(q.choices).map(k=>[k,q.scores[k]]));
+ return panel('How does each method choose?','Centroid methods use MiniLM cosine similarity. Qwen scores the possible answer letters in its prompt. The LLM bars show weights normalized across those letters. Compare ranks within each column.')+
+ lanes((m,i)=>'<p>'+(i===0?'All intent cosines':i===1?q.route+' intent cosines':'Qwen · allowed letter weights')+'</p>'+bars([q.scores,local,q.choices][i],i===2)+result(q[m],q[m]===q.reference))+
+ note('What changed after routing?',q.flat===q.routed_centroid?'The flat winner stayed in the chosen branch. Its cosine score stayed the same.':'The router excluded the flat winner, '+esc(q.flat)+'. The remaining cosine scores stayed the same.')+
+ '<details class="panel"><summary>Read the actual LLM instructions and examples for '+q.id+'</summary><pre>'+esc(data.system+'\n\n'+q.prompt)+'</pre><small>'+esc(data.model)+' · We apply softmax only to the allowed next-token logits. The weights do not estimate the probability of a correct label.</small></details>';
+}
+function evaluate(q){
+ const summaries=data.metrics.filter(s=>s.intents===count);
+ const table=(cols,rows)=>'<div class="table"><table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.intents===count?'active':'')+'">'+r.values.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const results=data.metrics.map(s=>({intents:s.intents,values:[names[s.method],s.intents,s.topic_correct+'/18',s.intent_correct+'/18',(100*s.accuracy).toFixed(1)+'%',dec(s.macro_f1),dec(s.precision),dec(s.recall),dec(s.f1)]}));
+ const mistakes=summaries.map(s=>({values:[names[s.method],s.missing_label,s.wrong_topic_available,s.wrong_intent_in_topic,s.intent_correct+'/'+s.eligible]}));
+ return panel('What happened to '+q.id+'?', 'Reference · '+q.expected_topic+' → '+q.reference)+
+ lanes((m,i)=>result(q[m],q[m]===q.reference)+'<p>'+(!(q.reference in q.scores)?'No matching label available.':q[m]===q.reference?'Correct intent.':data.topics[q[m]]!==q.expected_topic?(i===0?'Winning intent belongs to another topic.':'Wrong first-stage route.'):'Right topic, wrong intent.')+'</p>')+
+ '<div class="panel"><h2>All 18 questions</h2><p>Highlighted rows use the selected intent set. Topic for the flat model comes from its final prediction. Intent accuracy requires an exact match across the full path.</p>'+
+ table(['Method','Intents','Topic','Intent','Accuracy','Macro F1','Pair P','Pair R','Pair F1'],results)+
+ '<small>Macro F1 averages six intent F1 scores. Pair precision and recall check which of 153 question pairs share a label. These compare grouping regardless of the name.</small>'+
+ '<h3 style="margin-top:18px">Where mistakes occurred · '+count+' intents</h3>'+
+ table(['Method','Missing label','Wrong topic¹','Wrong intent in topic','Correct within eligible'],mistakes)+
+ '<small>¹ Count each error once. Missing reference labels come first, followed by topic errors and then intent errors. Eligible means a represented reference in the correct topic. The flat method has no separate routing stage.</small></div>';
+}
+function render(){
+ const items=data.runs[count], q=items.find(r=>r.id===id);
+ $('qid').value=id;
+ $('reference').textContent='Reference · '+q.expected_topic+' → '+q.reference;
+ $('text').textContent=id+' · '+q.question;
+ $('scope').textContent=count===5?'Original set · 25 seeds. Refund processing time is missing.':'Expanded set · 30 seeds. Five synthetic examples add Refund processing time.';
+ document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.size)===count));
+ steps.forEach((b,i)=>b.setAttribute('aria-current',i===step?'step':'false'));
+ $('stage').innerHTML=[inputs,route,choose,evaluate][step](q);
+ $('back').disabled=step===0;
+ $('next').textContent=['Compare routes →','Pick intents →','Evaluate results →','Start again'][step];
+ $('matrix').replaceChildren(...items.map(row=>{
+  const b=document.createElement('button');b.textContent=row.id;
+  b.setAttribute('aria-pressed',row.id===id);
+  b.title=row.question+'\n'+methods.map(m=>names[m]+' → '+row[m]).join('\n');
+  b.setAttribute('aria-label',row.id+' '+b.title);
+  for(const m of methods){
+   const status=document.createElement('span'),ok=row.reference===row[m];
+   status.className=ok?'hit':'miss';status.textContent=ok?'✓':'×';b.append(status);
+  }
+  b.onclick=()=>{id=row.id;render();$('query').scrollIntoView({block:'start'})};
+  return b;
+ }));
+}
+Object.keys(data.runs[6]).forEach(i=>{const key=data.runs[6][i].id;$('qid').add(new Option(key,key))});
+$('qid').onchange=()=>{id=$('qid').value;render()};
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{count=Number(b.dataset.size);render()});
+function go(n){step=n;render();$('query').scrollIntoView({block:'nearest'})}
+steps.forEach((b,i)=>b.onclick=()=>go(i));
+$('next').onclick=()=>go((step+1)%4);
+$('back').onclick=()=>go(step-1);
+render();
+</script>
+</body></html>

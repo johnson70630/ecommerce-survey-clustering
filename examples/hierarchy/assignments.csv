@@ -1,0 +1,37 @@
+intents,id,question,reference,expected_topic,route,flat,routed_centroid,routed_llm
+5,S01,"When you unpacked the purchase, did the carton have any crushed corners or tears?",Package condition,Delivery,Delivery,Package condition,Package condition,Package condition
+5,S02,How long did you wait from the moment the shop authorized repayment until the credit posted?,Refund processing time,Refund,Refund,Elapsed delivery time,Refund approval,Refund received
+5,S03,"By the end of the delivery window shown at checkout, was the parcel already in your hands?",Arrival by promised date,Delivery,Delivery,Arrival by promised date,Arrival by promised date,Elapsed delivery time
+5,S04,What decision did the merchant communicate about your request for reimbursement?,Refund approval,Refund,Refund,Refund approval,Refund approval,Refund approval
+5,S05,"Counting the day you bought the item as day zero, on which day did you take possession?",Elapsed delivery time,Delivery,Delivery,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time
+5,S06,Can you now spend the returned amount from your original payment balance?,Refund received,Refund,Refund,Refund received,Refund received,Refund received
+5,S07,For how many nights after submitting the purchase did you still have to wait for the parcel?,Elapsed delivery time,Delivery,Delivery,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time
+5,S08,"After subtracting the reimbursement from your card balance, does the statement show the adjustment?",Refund received,Refund,Refund,Refund received,Refund received,Refund received
+5,S09,Did the seller turn down your claim for your money back?,Refund approval,Refund,Refund,Refund approval,Refund approval,Refund approval
+5,S10,How would you rate the physical state of the shipping carton at handover?,Package condition,Delivery,Delivery,Package condition,Package condition,Package condition
+5,S11,"After the seller gave the go-ahead, how many business days elapsed before the money was available to spend?",Refund processing time,Refund,Delivery,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time
+5,S12,Did the courier miss the latest arrival date listed in your confirmation email?,Arrival by promised date,Delivery,Delivery,Arrival by promised date,Arrival by promised date,Elapsed delivery time
+5,S13,"Did taking possession happen earlier than, on, or later than the last date the shop committed to?",Arrival by promised date,Delivery,Delivery,Arrival by promised date,Arrival by promised date,Elapsed delivery time
+5,S14,Is the reimbursement transaction listed as posted by your payment provider?,Refund received,Refund,Refund,Refund received,Refund received,Refund received
+5,S15,"Between the purchase confirmation and the courier handing you the goods, what was the total wait?",Elapsed delivery time,Delivery,Delivery,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time
+5,S16,"When the shop finished assessing your return, did it agree to give the purchase price back?",Refund approval,Refund,Refund,Refund approval,Refund approval,Refund approval
+5,S17,"Once reimbursement was authorized, which time range best describes the wait for the credit to clear?",Refund processing time,Refund,Refund,Elapsed delivery time,Refund received,Refund received
+5,S18,"At your doorstep, did the outside of the shipping container show visible dents?",Package condition,Delivery,Delivery,Package condition,Package condition,Package condition
+6,S01,"When you unpacked the purchase, did the carton have any crushed corners or tears?",Package condition,Delivery,Delivery,Package condition,Package condition,Package condition
+6,S02,How long did you wait from the moment the shop authorized repayment until the credit posted?,Refund processing time,Refund,Refund,Refund processing time,Refund processing time,Refund received
+6,S03,"By the end of the delivery window shown at checkout, was the parcel already in your hands?",Arrival by promised date,Delivery,Delivery,Arrival by promised date,Arrival by promised date,Elapsed delivery time
+6,S04,What decision did the merchant communicate about your request for reimbursement?,Refund approval,Refund,Refund,Refund approval,Refund approval,Refund approval
+6,S05,"Counting the day you bought the item as day zero, on which day did you take possession?",Elapsed delivery time,Delivery,Delivery,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time
+6,S06,Can you now spend the returned amount from your original payment balance?,Refund received,Refund,Refund,Refund received,Refund received,Refund received
+6,S07,For how many nights after submitting the purchase did you still have to wait for the parcel?,Elapsed delivery time,Delivery,Delivery,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time
+6,S08,"After subtracting the reimbursement from your card balance, does the statement show the adjustment?",Refund received,Refund,Refund,Refund received,Refund received,Refund received
+6,S09,Did the seller turn down your claim for your money back?,Refund approval,Refund,Refund,Refund approval,Refund approval,Refund approval
+6,S10,How would you rate the physical state of the shipping carton at handover?,Package condition,Delivery,Delivery,Package condition,Package condition,Package condition
+6,S11,"After the seller gave the go-ahead, how many business days elapsed before the money was available to spend?",Refund processing time,Refund,Delivery,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time
+6,S12,Did the courier miss the latest arrival date listed in your confirmation email?,Arrival by promised date,Delivery,Delivery,Arrival by promised date,Arrival by promised date,Elapsed delivery time
+6,S13,"Did taking possession happen earlier than, on, or later than the last date the shop committed to?",Arrival by promised date,Delivery,Delivery,Arrival by promised date,Arrival by promised date,Elapsed delivery time
+6,S14,Is the reimbursement transaction listed as posted by your payment provider?,Refund received,Refund,Refund,Refund received,Refund received,Refund received
+6,S15,"Between the purchase confirmation and the courier handing you the goods, what was the total wait?",Elapsed delivery time,Delivery,Delivery,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time
+6,S16,"When the shop finished assessing your return, did it agree to give the purchase price back?",Refund approval,Refund,Refund,Refund approval,Refund approval,Refund received
+6,S17,"Once reimbursement was authorized, which time range best describes the wait for the credit to clear?",Refund processing time,Refund,Refund,Refund processing time,Refund processing time,Refund received
+6,S18,"At your doorstep, did the outside of the shipping container show visible dents?",Package condition,Delivery,Delivery,Package condition,Package condition,Package condition
