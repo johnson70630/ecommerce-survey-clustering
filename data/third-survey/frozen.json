@@ -1,0 +1,22 @@
+{
+  "baseline": "46b309c965c041ea58032bdfeb0194a50e50bb00",
+  "primary": [
+    "routed_centroid",
+    "hybrid_route_only"
+  ],
+  "keyword_weight": 0.2,
+  "shots": 5,
+  "intents": 6,
+  "weights": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "comparison": "Replay all fixed configurations from survey two. Report exact intent and pair metrics. No tuning with survey three.",
+  "sha256": {
+    "author-key.csv": "74efa079c949297afb5d7f380e2fa333386f1b416581326d92b730aba67f5234",
+    "blind-review.csv": "743f4bcce26271bd71d495333ccd4534879abe13a9b88d8eaf5a328aecba9f86"
+  }
+}
