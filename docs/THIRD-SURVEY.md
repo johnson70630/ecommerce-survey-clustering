@@ -17,7 +17,7 @@ The [test plan and file hashes](../data/third-survey/frozen.json) were committed
 | Hybrid topic → hybrid centroid | 6 | 18/18 (100%) | 32/36 (88.9%) | .890 | .761 |
 | Hybrid topic → MiniLM centroid | 6 | 18/18 (100%) | 32/36 (88.9%) | .890 | .761 |
 | Flat hybrid centroid | 6 | 16/18 (88.9%) | 32/36 (88.9%) | .890 | .761 |
-| Flat or routed MiniLM centroid | 6 | 17/18 (94.4%) | 31/36 (86.1%) | .860 | .714 |
+| Flat or routed MiniLM centroid | 6 | 17/18 (94.4%) | 31/36 (86.1%) | .859 | .714 |
 | Flat or routed hybrid top-2 | 6 | 17/18 (94.4%) | 31/36 (86.1%) | .864 | .707 |
 | MiniLM topic → Qwen | 6 | 11/18 (61.1%) | 24/36 (66.7%) | .612 | .545 |
 | TinyBERT per intent, five examples | 5 | 12/18 (66.7%) | 28/36 (77.8%) | .713 | .689 |

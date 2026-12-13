@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 365" width="1000" height="365" font-family="Arial, Helvetica, sans-serif">
+<title>Routed Qwen</title><desc>Give Qwen the three definitions and examples in the chosen topic. It favors receipt even though S02 asks how long the wait was.</desc>
+<rect x="0" y="0" width="1000.00" height="365" fill="#ffffff" rx="12"/>
+<rect x="0" y="0" width="8.00" height="94" fill="#087666" rx="0"/>
+<text x="30" y="26" font-size="15" fill="#087666" text-anchor="start" font-weight="700">S02    /    SIX INTENTS    /    FIVE SEEDS EACH</text>
+<text x="30" y="55" font-size="21" fill="#193940" text-anchor="start" font-weight="700">How long did you wait from the moment the shop authorized repayment until the</text>
+<text x="30" y="80" font-size="21" fill="#193940" text-anchor="start" font-weight="700">credit posted?</text>
+<path d="M26 96 L974 96" stroke="#dae5e6" stroke-width="1" stroke-dasharray="none"/>
+<rect x="30" y="108" width="28.00" height="28" fill="#416da1" rx="14"/>
+<text x="44" y="128" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<text x="68" y="128" font-size="18" fill="#46636c" text-anchor="start" font-weight="700">Topic by MiniLM cosine</text>
+<rect x="472" y="108" width="28.00" height="28" fill="#416da1" rx="14"/>
+<text x="486" y="128" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<text x="510" y="128" font-size="18" fill="#46636c" text-anchor="start" font-weight="700">Qwen weights for the three answer letters</text>
+<text x="30" y="186" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Delivery</text>
+<rect x="127" y="174" width="162.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="127" y="174" width="89.50" height="13" fill="#a5b7bc" rx="3"/>
+<text x="356" y="186" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.552</text>
+<text x="30" y="261" font-size="18" fill="#416da1" text-anchor="start" font-weight="700">Refund</text>
+<rect x="127" y="249" width="162.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="127" y="249" width="101.95" height="13" fill="#416da1" rx="3"/>
+<text x="356" y="261" font-size="18" fill="#416da1" text-anchor="end" font-weight="700">0.629</text>
+<path d="M372 255 L416 255" stroke="#416da1" stroke-width="3" stroke-dasharray="none"/>
+<path d="M416 162 L416 262" stroke="#416da1" stroke-width="2" stroke-dasharray="none"/>
+<path d="M416 162 L451 162" stroke="#416da1" stroke-width="2" stroke-dasharray="none"/>
+<rect x="447" y="158" width="8.00" height="8" fill="#416da1" rx="4"/>
+<text x="472" y="168" font-size="17" fill="#ae481d" text-anchor="start" font-weight="700">Refund received</text>
+<rect x="713" y="156" width="174.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="713" y="156" width="159.04" height="13" fill="#ae481d" rx="3"/>
+<text x="966" y="168" font-size="18" fill="#ae481d" text-anchor="end" font-weight="700">0.914</text>
+<path d="M416 212 L451 212" stroke="#416da1" stroke-width="2" stroke-dasharray="none"/>
+<rect x="447" y="208" width="8.00" height="8" fill="#416da1" rx="4"/>
+<text x="472" y="218" font-size="17" fill="#46636c" text-anchor="start" font-weight="400">Refund approval</text>
+<rect x="713" y="206" width="174.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="713" y="206" width="12.26" height="13" fill="#90a9b0" rx="3"/>
+<text x="966" y="218" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.070</text>
+<path d="M416 262 L451 262" stroke="#416da1" stroke-width="2" stroke-dasharray="none"/>
+<rect x="447" y="258" width="8.00" height="8" fill="#416da1" rx="4"/>
+<text x="472" y="268" font-size="17" fill="#46636c" text-anchor="start" font-weight="400">Refund processing time</text>
+<rect x="713" y="256" width="174.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="713" y="256" width="2.70" height="13" fill="#90a9b0" rx="3"/>
+<text x="966" y="268" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.015</text>
+<text x="472" y="299" font-size="16" fill="#46636c" text-anchor="start" font-weight="400">Only the three Refund intents remain eligible.</text>
+<rect x="15" y="317" width="970.00" height="38" fill="#fff2e9" rx="6"/>
+<text x="30" y="342" font-size="17" fill="#ae481d" text-anchor="start" font-weight="700">Miss   ·   Selected Refund received   /   Reference label   ·   Refund processing time</text>
+</svg>

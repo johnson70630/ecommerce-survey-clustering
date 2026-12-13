@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 428" width="1000" height="428" font-family="Arial, Helvetica, sans-serif">
+<title>Hybrid centroid</title><desc>Build a semantic center and a keyword center for each intent. Comparing all six blended scores gives delivery time a narrow lead.</desc>
+<rect x="0" y="0" width="1000.00" height="428" fill="#ffffff" rx="12"/>
+<rect x="0" y="0" width="8.00" height="94" fill="#087666" rx="0"/>
+<text x="30" y="26" font-size="15" fill="#087666" text-anchor="start" font-weight="700">S11    /    ALL SIX INTENTS</text>
+<text x="30" y="55" font-size="21" fill="#193940" text-anchor="start" font-weight="700">After the seller gave the go-ahead, how many business days elapsed before the</text>
+<text x="30" y="80" font-size="21" fill="#193940" text-anchor="start" font-weight="700">money was available to spend?</text>
+<path d="M26 96 L974 96" stroke="#dae5e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="30" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Intent</text>
+<text x="286" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">80% MiniLM center + 20% TF-IDF center</text>
+<text x="673" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Final score</text>
+<text x="914" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Value</text>
+<rect x="18" y="136" width="960.00" height="34" fill="#f1f6f6" rx="5"/>
+<text x="30" y="160" font-size="18" fill="#ae481d" text-anchor="start" font-weight="700">Elapsed delivery time</text>
+<text x="286" y="160" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.8 × 0.630   +   0.2 × 0.240</text>
+<rect x="673" y="148" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="148" width="114.83" height="13" fill="#ae481d" rx="3"/>
+<text x="959" y="160" font-size="18" fill="#ae481d" text-anchor="end" font-weight="700">0.552</text>
+<text x="30" y="197" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Refund processing time</text>
+<text x="286" y="197" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.8 × 0.603   +   0.2 × 0.323</text>
+<rect x="673" y="185" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="185" width="113.75" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="197" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.547</text>
+<text x="30" y="234" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Arrival by promised date</text>
+<text x="286" y="234" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.8 × 0.428   +   0.2 × 0.000</text>
+<rect x="673" y="222" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="222" width="71.24" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="234" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.342</text>
+<text x="30" y="271" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Refund received</text>
+<text x="286" y="271" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.8 × 0.362   +   0.2 × 0.248</text>
+<rect x="673" y="259" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="259" width="70.63" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="271" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.340</text>
+<text x="30" y="308" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Refund approval</text>
+<text x="286" y="308" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.8 × 0.332   +   0.2 × 0.107</text>
+<rect x="673" y="296" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="296" width="59.78" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="308" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.287</text>
+<text x="30" y="345" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Package condition</text>
+<text x="286" y="345" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.8 × 0.221   +   0.2 × 0.000</text>
+<rect x="673" y="333" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="333" width="36.69" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="345" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.176</text>
+<rect x="15" y="380" width="970.00" height="38" fill="#fff2e9" rx="6"/>
+<text x="30" y="405" font-size="17" fill="#ae481d" text-anchor="start" font-weight="700">Miss   ·   Selected Elapsed delivery time   /   Reference label   ·   Refund processing time</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 317" width="1000" height="317" font-family="Arial, Helvetica, sans-serif">
+<title>Hybrid retrieval</title><desc>Rank seeds by a weighted sum. On S07 the word “did” helps Q01 overtake Q04, changing a correct answer to a miss.</desc>
+<rect x="0" y="0" width="1000.00" height="317" fill="#ffffff" rx="12"/>
+<rect x="0" y="0" width="8.00" height="94" fill="#087666" rx="0"/>
+<text x="30" y="26" font-size="15" fill="#087666" text-anchor="start" font-weight="700">S07    /    TOP THREE OF FIVE SEEDS</text>
+<text x="30" y="55" font-size="21" fill="#193940" text-anchor="start" font-weight="700">For how many nights after submitting the purchase did you still have to wait for</text>
+<text x="30" y="80" font-size="21" fill="#193940" text-anchor="start" font-weight="700">the parcel?</text>
+<path d="M26 96 L974 96" stroke="#dae5e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="30" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Intent</text>
+<text x="286" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">80% MiniLM + 20% TF-IDF</text>
+<text x="673" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Final score</text>
+<text x="914" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Value</text>
+<rect x="18" y="136" width="960.00" height="34" fill="#f1f6f6" rx="5"/>
+<text x="30" y="160" font-size="18" fill="#ae481d" text-anchor="start" font-weight="700">Arrival by promised date</text>
+<text x="286" y="160" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q01   ·   0.8 × 0.592  +  0.2 × 0.523</text>
+<rect x="673" y="148" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="148" width="120.20" height="13" fill="#ae481d" rx="3"/>
+<text x="959" y="160" font-size="18" fill="#ae481d" text-anchor="end" font-weight="700">0.578</text>
+<text x="30" y="197" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Elapsed delivery time</text>
+<text x="286" y="197" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q04   ·   0.8 × 0.692  +  0.2 × 0.000</text>
+<rect x="673" y="185" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="185" width="115.23" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="197" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.554</text>
+<text x="30" y="234" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Refund approval</text>
+<text x="286" y="234" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q08   ·   0.8 × 0.399  +  0.2 × 0.000</text>
+<rect x="673" y="222" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="222" width="66.37" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="234" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.319</text>
+<rect x="15" y="269" width="970.00" height="38" fill="#fff2e9" rx="6"/>
+<text x="30" y="294" font-size="17" fill="#ae481d" text-anchor="start" font-weight="700">Miss   ·   Selected Arrival by promised date   /   Reference label   ·   Elapsed delivery time</text>
+</svg>

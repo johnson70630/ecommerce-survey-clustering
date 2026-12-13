@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 340" width="1000" height="340" font-family="Arial, Helvetica, sans-serif">
+<title>Global reranking</title><desc>TinyBERT reads the question alongside each of the three best hybrid matches. On S03 it moves package condition above the correct deadline question.</desc>
+<rect x="0" y="0" width="1000.00" height="340" fill="#ffffff" rx="12"/>
+<rect x="0" y="0" width="8.00" height="94" fill="#087666" rx="0"/>
+<text x="30" y="26" font-size="15" fill="#087666" text-anchor="start" font-weight="700">S03    /    ONE SEED PER INTENT</text>
+<text x="30" y="55" font-size="21" fill="#193940" text-anchor="start" font-weight="700">By the end of the delivery window shown at checkout, was the parcel already in</text>
+<text x="30" y="80" font-size="21" fill="#193940" text-anchor="start" font-weight="700">your hands?</text>
+<path d="M26 96 L974 96" stroke="#dae5e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="30" y="128" font-size="18" fill="#46636c" text-anchor="start" font-weight="700">Step 1   ·   Hybrid shortlist</text>
+<text x="604" y="128" font-size="18" fill="#46636c" text-anchor="start" font-weight="700">Step 2   ·   TinyBERT scores each pair</text>
+<text x="30" y="167" font-size="17" fill="#087666" text-anchor="start" font-weight="700">Q01   Arrival by promised date</text>
+<text x="376" y="167" font-size="18" fill="#087666" text-anchor="end" font-weight="400">0.435</text>
+<path d="M392 161 L580 253" stroke="#087666" stroke-width="3" stroke-dasharray="none"/>
+<text x="604" y="259" font-size="17" fill="#087666" text-anchor="start" font-weight="700">Q01   Arrival by promised date</text>
+<text x="966" y="259" font-size="18" fill="#087666" text-anchor="end" font-weight="400">0.191</text>
+<text x="30" y="213" font-size="17" fill="#ae481d" text-anchor="start" font-weight="700">Q05   Package condition</text>
+<text x="376" y="213" font-size="18" fill="#ae481d" text-anchor="end" font-weight="400">0.401</text>
+<path d="M392 207 L580 161" stroke="#ae481d" stroke-width="3" stroke-dasharray="none"/>
+<text x="604" y="167" font-size="17" fill="#ae481d" text-anchor="start" font-weight="700">Q05   Package condition</text>
+<text x="966" y="167" font-size="18" fill="#ae481d" text-anchor="end" font-weight="400">0.343</text>
+<text x="30" y="259" font-size="17" fill="#46636c" text-anchor="start" font-weight="700">Q04   Elapsed delivery time</text>
+<text x="376" y="259" font-size="18" fill="#46636c" text-anchor="end" font-weight="400">0.395</text>
+<path d="M392 253 L580 207" stroke="#46636c" stroke-width="3" stroke-dasharray="none"/>
+<text x="604" y="213" font-size="17" fill="#46636c" text-anchor="start" font-weight="700">Q04   Elapsed delivery time</text>
+<text x="966" y="213" font-size="18" fill="#46636c" text-anchor="end" font-weight="400">0.257</text>
+<rect x="15" y="292" width="970.00" height="38" fill="#fff2e9" rx="6"/>
+<text x="30" y="317" font-size="17" fill="#ae481d" text-anchor="start" font-weight="700">Miss   ·   Selected Package condition   /   Reference label   ·   Arrival by promised date</text>
+</svg>

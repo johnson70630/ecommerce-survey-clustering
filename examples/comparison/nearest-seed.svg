@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 391" width="1000" height="391" font-family="Arial, Helvetica, sans-serif">
+<title>Nearest seed</title><desc>Compare the question with each seed and copy the closest seed’s label. Q04 asks how many days delivery took.</desc>
+<rect x="0" y="0" width="1000.00" height="391" fill="#ffffff" rx="12"/>
+<rect x="0" y="0" width="8.00" height="94" fill="#087666" rx="0"/>
+<text x="30" y="26" font-size="15" fill="#087666" text-anchor="start" font-weight="700">S07    /    ONE SEED PER INTENT</text>
+<text x="30" y="55" font-size="21" fill="#193940" text-anchor="start" font-weight="700">For how many nights after submitting the purchase did you still have to wait for</text>
+<text x="30" y="80" font-size="21" fill="#193940" text-anchor="start" font-weight="700">the parcel?</text>
+<path d="M26 96 L974 96" stroke="#dae5e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="30" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Intent</text>
+<text x="286" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Seed wording  ·  MiniLM cosine</text>
+<text x="673" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Final score</text>
+<text x="914" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Value</text>
+<rect x="18" y="136" width="960.00" height="34" fill="#f1f6f6" rx="5"/>
+<text x="30" y="160" font-size="18" fill="#087666" text-anchor="start" font-weight="700">Elapsed delivery time</text>
+<text x="286" y="160" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q04   How many days passed between…</text>
+<rect x="673" y="148" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="148" width="144.04" height="13" fill="#087666" rx="3"/>
+<text x="959" y="160" font-size="18" fill="#087666" text-anchor="end" font-weight="700">0.692</text>
+<text x="30" y="197" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Arrival by promised date</text>
+<text x="286" y="197" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q01   Did your order arrive on time?</text>
+<rect x="673" y="185" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="185" width="123.03" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="197" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.592</text>
+<text x="30" y="234" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Refund approval</text>
+<text x="286" y="234" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q08   Was your refund approved?</text>
+<rect x="673" y="222" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="222" width="82.96" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="234" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.399</text>
+<text x="30" y="271" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Refund received</text>
+<text x="286" y="271" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q11   Has the refund appeared in your…</text>
+<rect x="673" y="259" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="259" width="70.86" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="271" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.341</text>
+<text x="30" y="308" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Package condition</text>
+<text x="286" y="308" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q05   Was the outer packaging damaged…</text>
+<rect x="673" y="296" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="296" width="57.74" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="308" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.278</text>
+<rect x="15" y="343" width="970.00" height="38" fill="#e6f4ee" rx="6"/>
+<text x="30" y="368" font-size="17" fill="#087666" text-anchor="start" font-weight="700">Match   ·   Elapsed delivery time agrees with the reference label.</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 377" width="1000" height="377" font-family="Arial, Helvetica, sans-serif">
+<title>Hybrid clustering</title><desc>Blend the two similarities before clustering. At 20% keywords S02 and S17 merge. With keywords alone, their distance exceeds the cutoff.</desc>
+<rect x="0" y="0" width="1000.00" height="377" fill="#ffffff" rx="12"/>
+<rect x="0" y="0" width="8.00" height="94" fill="#087666" rx="0"/>
+<text x="30" y="26" font-size="15" fill="#087666" text-anchor="start" font-weight="700">S02 + S17    /    COMPLETE LINKAGE</text>
+<text x="30" y="55" font-size="21" fill="#193940" text-anchor="start" font-weight="700">Two refund timing questions. At what cutoff do they join?</text>
+<path d="M26 96 L974 96" stroke="#dae5e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="30" y="82" font-size="17" fill="#46636c" text-anchor="start" font-weight="400">MiniLM cosine  0.710     ·     TF-IDF cosine  0.289     ·     Distance = 1 − blended similarity</text>
+<text x="30" y="125" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Keyword weight</text>
+<text x="235" y="125" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Distance from 0 to 1</text>
+<text x="650" y="125" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Distance</text>
+<text x="756" y="125" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Cutoff</text>
+<text x="865" y="125" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Outcome</text>
+<text x="30" y="163" font-size="19" fill="#193940" text-anchor="start" font-weight="700">0%</text>
+<rect x="235" y="150" width="375.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="235" y="150" width="108.84" height="13" fill="#087666" rx="3"/>
+<path d="M433.75 140 L433.75 171" stroke="#193940" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="650" y="163" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.290</text>
+<text x="756" y="163" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.53</text>
+<text x="865" y="163" font-size="18" fill="#087666" text-anchor="start" font-weight="700">Joined</text>
+<text x="30" y="207" font-size="19" fill="#193940" text-anchor="start" font-weight="700">20%</text>
+<rect x="235" y="194" width="375.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="235" y="194" width="140.43" height="13" fill="#087666" rx="3"/>
+<path d="M463.75 184 L463.75 215" stroke="#193940" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="650" y="207" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.374</text>
+<text x="756" y="207" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.61</text>
+<text x="865" y="207" font-size="18" fill="#087666" text-anchor="start" font-weight="700">Joined</text>
+<text x="30" y="251" font-size="19" fill="#193940" text-anchor="start" font-weight="700">50%</text>
+<rect x="235" y="238" width="375.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="235" y="238" width="187.81" height="13" fill="#087666" rx="3"/>
+<path d="M520.0 228 L520.0 259" stroke="#193940" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="650" y="251" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.501</text>
+<text x="756" y="251" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.76</text>
+<text x="865" y="251" font-size="18" fill="#087666" text-anchor="start" font-weight="700">Joined</text>
+<text x="30" y="295" font-size="19" fill="#193940" text-anchor="start" font-weight="700">100%</text>
+<rect x="235" y="282" width="375.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="235" y="282" width="266.79" height="13" fill="#ae481d" rx="3"/>
+<path d="M456.25 272 L456.25 303" stroke="#193940" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="650" y="295" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.711</text>
+<text x="756" y="295" font-size="17" fill="#193940" text-anchor="start" font-weight="400">0.59</text>
+<text x="865" y="295" font-size="18" fill="#ae481d" text-anchor="start" font-weight="700">Apart</text>
+<rect x="15" y="329" width="970.00" height="38" fill="#e6f4ee" rx="6"/>
+<text x="30" y="354" font-size="17" fill="#087666" text-anchor="start" font-weight="700">Dashed marks show cutoffs chosen on survey one. Every cross-group distance must be below the cutoff.</text>
+</svg>

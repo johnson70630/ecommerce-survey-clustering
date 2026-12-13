@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 391" width="1000" height="391" font-family="Arial, Helvetica, sans-serif">
+<title>Flat centroid</title><desc>Average the five normalized seed vectors in each intent, then compare S14 with each center. Refund received wins.</desc>
+<rect x="0" y="0" width="1000.00" height="391" fill="#ffffff" rx="12"/>
+<rect x="0" y="0" width="8.00" height="94" fill="#087666" rx="0"/>
+<text x="30" y="26" font-size="15" fill="#087666" text-anchor="start" font-weight="700">S14    /    FIVE SEEDS PER INTENT</text>
+<text x="30" y="55" font-size="21" fill="#193940" text-anchor="start" font-weight="700">Is the reimbursement transaction listed as posted by your payment provider?</text>
+<path d="M26 96 L974 96" stroke="#dae5e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="30" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Intent</text>
+<text x="286" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Average five unit vectors</text>
+<text x="673" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Final score</text>
+<text x="914" y="126" font-size="16" fill="#46636c" text-anchor="start" font-weight="700">Value</text>
+<rect x="18" y="136" width="960.00" height="34" fill="#f1f6f6" rx="5"/>
+<text x="30" y="160" font-size="18" fill="#087666" text-anchor="start" font-weight="700">Refund received</text>
+<text x="286" y="160" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q10  Q11  Q12  F12  F13   →   center</text>
+<rect x="673" y="148" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="148" width="118.72" height="13" fill="#087666" rx="3"/>
+<text x="959" y="160" font-size="18" fill="#087666" text-anchor="end" font-weight="700">0.571</text>
+<text x="30" y="197" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Refund approval</text>
+<text x="286" y="197" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q08  Q09  F09  F10  F11   →   center</text>
+<rect x="673" y="185" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="185" width="112.85" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="197" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.543</text>
+<text x="30" y="234" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Elapsed delivery time</text>
+<text x="286" y="234" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q04  F03  F04  F05  F06   →   center</text>
+<rect x="673" y="222" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="222" width="79.75" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="234" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.383</text>
+<text x="30" y="271" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Arrival by promised date</text>
+<text x="286" y="271" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q01  Q02  Q03  F01  F02   →   center</text>
+<rect x="673" y="259" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="259" width="78.26" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="271" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.376</text>
+<text x="30" y="308" font-size="18" fill="#46636c" text-anchor="start" font-weight="400">Package condition</text>
+<text x="286" y="308" font-size="17" fill="#193940" text-anchor="start" font-weight="400">Q05  Q06  Q07  F07  F08   →   center</text>
+<rect x="673" y="296" width="208.00" height="13" fill="#e9eff0" rx="3"/>
+<rect x="673" y="296" width="58.12" height="13" fill="#88a4ad" rx="3"/>
+<text x="959" y="308" font-size="18" fill="#46636c" text-anchor="end" font-weight="700">0.279</text>
+<rect x="15" y="343" width="970.00" height="38" fill="#e6f4ee" rx="6"/>
+<text x="30" y="368" font-size="17" fill="#087666" text-anchor="start" font-weight="700">Match   ·   Refund received agrees with the reference label.</text>
+</svg>

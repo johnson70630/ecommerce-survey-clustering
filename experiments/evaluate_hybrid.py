@@ -67,6 +67,15 @@ def main() -> None:
         rows.append({"keyword_weight": weight, "cutoff": cutoff, **metrics})
     report = pd.DataFrame(rows)
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    # Keep the two inputs to each pair's distance for offline walkthroughs.
+    semantic, keyword = test
+    components = [
+        (second.index[i], second.index[j], semantic[i, j], keyword[i, j])
+        for i, j in combinations(range(len(second)), 2)
+    ]
+    pd.DataFrame(components, columns=["left_id", "right_id", "semantic", "keyword"]).to_csv(
+        OUTPUT / "pair-scores.csv", index=False
+    )
     assignments.to_csv(OUTPUT / "assignments.csv")
     report.to_csv(OUTPUT / "metrics.csv", index=False)
     print(report.to_string(index=False))
