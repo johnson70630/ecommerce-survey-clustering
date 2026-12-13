@@ -2,7 +2,7 @@
 
 A Python and Streamlit demo for finding survey questions that may measure the same thing. “Did your order arrive on time?” and “Was your delivery late?” both ask about a delivery deadline, even though a **Yes** answer means opposite things. A reviewer can inspect wording and answer scales before naming a group, splitting it, or marking a duplicate.
 
-[Compare both surveys](#survey-comparison) · [See each method](#how-each-method-works) · [Run the demo](#set-up-and-run) · [Repository guide](#repository-guide)
+[Full experiment walkthrough](docs/WALKTHROUGH.md) · [Compare both surveys](#survey-comparison) · [See each method](#how-each-method-works) · [Run the demo](#set-up-and-run) · [Repository guide](#repository-guide)
 
 ## Agglomerative clustering
 

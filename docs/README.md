@@ -2,7 +2,7 @@
 
 [Run the demo](../README.md#set-up-and-run) or follow the studies in order. Run each guide’s commands from the repository root. Open the HTML files in a local checkout to use the interactive controls.
 
-[Best configurations](../README.md#survey-comparison) · [All 56 configurations and score charts](ALL-RESULTS.md)
+[Full experiment walkthrough](WALKTHROUGH.md) · [Best configurations](../README.md#survey-comparison) · [All 56 configurations and score charts](ALL-RESULTS.md)
 
 | Study | Question | Saved walkthrough |
 | --- | --- | --- |
