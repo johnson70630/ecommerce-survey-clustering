@@ -48,18 +48,22 @@ The Streamlit app discovers groups from wording. The classification experiments 
 | When does the reranker change a correct answer? | [Replay retrieval and reranking](examples/reranking-explorer.html) | [Worked example and results](HYBRID.md#hybrid-retrieval-and-reranking) |
 | Do more labeled examples help? | [Compare all five methods with 1, 3 and 5 examples](examples/few-shot/compare.html) | [Five methods and their results](FEW-SHOT.md) |
 | Does choosing a topic first help? | [Trace three classification paths](examples/hierarchy/index.html) | [Routing and intent errors](HIERARCHY.md) |
+| Where do keywords help in a six-intent classifier? | [Change the keyword weight and trace the route](examples/hybrid-routing/index.html) | [Hybrid routing comparison](HYBRID-ROUTING.md) |
 
 To contribute an independent judgment, fill in a copy of the [blind review sheet](data/second-survey/blind-review.csv) before opening the second-survey results.
 
 ## Second survey results
 
-**Flat and routed centroids both matched 17 of 18 labels with six intents.** Both matched 15 with the original five. Adding five synthetic examples for the missing *Refund processing time* intent fixed S02 and S17. Both methods still classified S11 as *Elapsed delivery time*. Routing made no difference to the final predictions with six intents.
+**Hybrid topic routing corrected one more question, taking the centroid method from 17/18 to 18/18.** On S11, adding 20% keyword similarity moved the question from Delivery to Refund. MiniLM then selected *Refund processing time*. Applying the same blend directly to all six intent centroids gave 16/18.
+
+The available labels also mattered. With the original five intents, flat and routed MiniLM centroids each matched 15/18. Adding five synthetic examples for *Refund processing time* fixed S02 and S17 for both methods.
 
 All rows use the same [18 questions](data/second-survey/blind-review.csv) and [author labels](data/second-survey/author-key.csv). The earlier [7/7 nearest-seed result](SEED-EXPERIMENT.md) used a different test set from survey one. We had already studied survey two before writing the extra examples, so these results need validation on fresh questions.
 
 - **Exact accuracy** counts correct intent names. **Macro F1** gives each of the six reference intents equal weight. With five available intents, three questions have no matching label and the accuracy ceiling is 15/18.
 - **Pair precision, recall and F1** measure which questions belong together across all 153 pairs. The reference groups contain 18 matching pairs. At the default cutoff of 0.30, clustering found just one of those pairs and made no incorrect merges.
 - **Dashes** mark inapplicable or undefined values. Clustering produces numbered groups. The keywords-only run grouped no pairs, so precision is undefined.
+- **Hybrid classifiers** use 80% MiniLM and 20% TF-IDF wherever they blend scores. [See all 25 routing runs](HYBRID-ROUTING.md#what-changed) for the effect of changing the keyword weight.
 
 | Method | Intents | Seeds per intent | Exact accuracy | Macro F1 | Pair precision | Pair recall | Pair F1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -89,6 +93,13 @@ All rows use the same [18 questions](data/second-survey/blind-review.csv) and [a
 | Flat centroid | 6 | 5 | 17/18 (94.4%) | 0.943 | 0.842 | 0.889 | 0.865 |
 | Routed centroid | 6 | 5 | 17/18 (94.4%) | 0.943 | 0.842 | 0.889 | 0.865 |
 | Routed Qwen 1.5B | 6 | 5 | 11/18 (61.1%) | 0.511 | 0.350 | 0.778 | 0.483 |
+| Top-2 cosine average | 6 | 5 | 17/18 (94.4%) | 0.943 | 0.842 | 0.889 | 0.865 |
+| Routed top-2 cosine average | 6 | 5 | 16/18 (88.9%) | 0.886 | 0.700 | 0.778 | 0.737 |
+| Flat hybrid centroid | 6 | 5 | 16/18 (88.9%) | 0.875 | 0.727 | 0.889 | 0.800 |
+| Routed hybrid centroid | 6 | 5 | 18/18 (100.0%) | 1.000 | 1.000 | 1.000 | 1.000 |
+| Top-2 hybrid average | 6 | 5 | 17/18 (94.4%) | 0.943 | 0.842 | 0.889 | 0.865 |
+| Routed top-2 hybrid average | 6 | 5 | 17/18 (94.4%) | 0.943 | 0.842 | 0.889 | 0.865 |
+| Hybrid route + MiniLM centroid | 6 | 5 | 18/18 (100.0%) | 1.000 | 1.000 | 1.000 | 1.000 |
 
 ### How to read the comparison
 
@@ -96,6 +107,7 @@ All rows use the same [18 questions](data/second-survey/blind-review.csv) and [a
 - **Retrieval.** Hybrid scores blend 80% MiniLM cosine with 20% TF-IDF cosine. The first TinyBERT run reranked the top three seeds overall. The later runs averaged TinyBERT scores for up to two hybrid matches per intent. With one seed per intent, the later setup scored all five seeds. [Retrieval predictions](examples/reranking/assignments.csv)
 - **Few-shot classification.** A centroid averages normalized seed vectors before computing cosine similarity. Top-2 averages the two highest scores within each intent. With one seed, both cosine methods reduce to nearest seed. The table shows fixed seed sets. [Few-shot metrics](examples/few-shot/metrics.csv) · [Alternate seed sets](examples/few-shot/seed-choices.csv)
 - **Routing.** A topic centroid chooses Delivery or Refund. Only intents within that topic reach the second stage. With six intents, the router sent S11 to Delivery. Of the 17 correctly routed questions, the centroid matched all 17 labels and Qwen2.5-1.5B-Instruct matched 11. [Routing metrics](examples/hierarchy/metrics.csv) · [Per-question decisions](examples/hierarchy/assignments.csv)
+- **Hybrid routing.** The routed hybrid centroid uses keywords to choose both the topic and the intent. The final row uses keywords only for the topic. [Compare weights from 0% to 50%](HYBRID-ROUTING.md) · [All metrics](examples/hybrid-routing/metrics.csv)
 
 ### Reproduce the comparison
 
@@ -106,5 +118,6 @@ python evaluate_hybrid.py
 python evaluate_reranking.py
 python evaluate_few_shot.py
 python evaluate_hierarchy.py
+python evaluate_hybrid_routing.py
 python -m unittest discover -v
 ```

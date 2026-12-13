@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hybrid search across six survey intents</title>
+<style>
+*{box-sizing:border-box}body{max-width:1110px;margin:auto;background:#f5f6f2;color:#18333c;font:16px/1.48 system-ui,sans-serif;padding:24px;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0 0 8px}h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;letter-spacing:-.045em}h2{font-size:1.16rem}
+p,small{color:#455f67}p{font-size:.93rem}a,summary{color:#066552;font-weight:600}
+section,header{padding:17px 20px;margin:13px 0;border:1px solid #d3ddda;border-radius:11px;background:white}
+header{background:#e2efea}header p{margin-bottom:0}
+.line,.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.line{justify-content:space-between;margin-bottom:12px}
+select,button{font:inherit;background:white;color:inherit;padding:5px 10px;border:1px solid #9db1ae;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#16333b;color:white}button:hover,select:hover{outline:2px solid #539584}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:right}
+th,td{padding:7px 8px;border-bottom:1px solid #dfe6e4;white-space:nowrap}th{font-size:.8rem;color:#435c62}td:first-child,th:first-child{text-align:left}
+.pass{background:#e0f2e9;color:#025844}.fail{background:#fcebe1;color:#873716}.pass,.fail{font-weight:650}
+.muted{color:#65787b;background:#f5f6f5}summary{cursor:pointer}details{margin-top:12px}
+.track{display:flex;background:#e7efed;border-radius:3px;overflow:hidden;height:11px;min-width:130px}.track b{background:#137867}.track i{background:#cc8324}
+.green{color:#066552}.gold{color:#925217}.note{margin-top:10px;border-left:3px solid #147963;padding:8px 12px;background:#eff7f4}
+footer{display:flex;gap:14px;flex-wrap:wrap;font-size:.87rem}
+@media(max-width:690px){body{padding:12px}section,header{padding:13px}.controls{gap:4px}button{font-size:.88rem;padding:6px 8px}}
+</style></head><body>
+<h1>Where do keywords help?</h1>
+<p>Second survey · 18 questions · 6 intents · 5 labeled examples per intent</p>
+<header>
+<div class="line"><label>Question <select id="qid"></select></label>
+<div id="weights" class="controls" role="group" aria-label="Keyword weight">Keyword weight</div></div>
+<h2 id="question"></h2><p id="reference"></p></header>
+<section><h2>1 · Route the question</h2>
+<p id="rule"></p><div class="scroll" id="route"></div>
+<p class="note" id="explain"></p></section>
+<section><h2>2 · Compare the six intents</h2>
+<p>Flat methods can select any row. Routed methods can only select rows in the winning topic. Centroid scores use all five examples. Top-2 averages the two best individual seed scores per intent.</p>
+<div class="scroll" id="scores"></div>
+<details><summary>Show the two selected seeds and their individual scores</summary><div id="seeds"></div></details>
+</section>
+<section><h2>3 · Check the predictions and survey totals</h2><p>Each row shows the selected question’s prediction and the method’s performance on all 18 questions. The last row uses keywords only to choose a topic.</p>
+<div class="scroll" id="results" aria-live="polite"></div>
+<p id="diff" class="note"></p></section>
+<section><h2>4 · Does the result hold at other weights?</h2>
+<p>Correct labels out of 18. Zero percent uses MiniLM alone. The recorded hybrid default is 20% keywords.</p>
+<div class="scroll" id="sweep"></div></section>
+<footer><a href="metrics.csv">All metrics</a><a href="assignments.csv">Assignments</a><a href="scores.csv">Scores</a><a href="../hierarchy/index.html">Earlier comparison with Qwen</a></footer>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
+const names={flat_centroid:'Flat centroid',routed_centroid:'Routed centroid',flat_top_two:'Flat top-2',routed_top_two:'Routed top-2',hybrid_route_only:'Hybrid route + MiniLM centroid'};
+const weights=[...new Set(data.metrics.map(m=>m.keyword_weight))];
+const fmt=v=>Number(v).toFixed(4),pct=w=>Math.round(w*100)+'%';
+const escapeText=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const table=(titles,body)=>'<table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body.join('')+'</tbody></table>';
+const cell=(x,cls='')=>'<td class="'+cls+'">'+x+'</td>';
+const row=(cells,cls='')=>'<tr class="'+cls+'">'+cells.join('')+'</tr>';
+const bar=r=>'<div class="track"><b style="width:'+100*(1-weight)*r.semantic+'%"></b><i style="width:'+100*weight*r.keyword+'%"></i></div>';
+let weight=0.2;
+function render(){
+ const id=$('qid').value;
+ const chosen=r=>r.id===id && r.keyword_weight===weight;
+ const q=data.assignments.find(chosen),base=data.assignments.find(x=>x.id===id&&x.keyword_weight===0);
+ const scores=data.scores.filter(chosen), intents=scores.filter(r=>r.level==='centroid');
+ const topics=scores.filter(r=>r.level==='topic');
+ const metrics=data.metrics.filter(m=>m.keyword_weight===weight);
+ [...$('weights').children].forEach((b,i)=>b.setAttribute('aria-pressed',weights[i]===weight));
+ $('question').textContent=id+' · '+q.question;
+ $('reference').textContent='Reference · '+data.topics[q.reference_group]+' → '+q.reference_group;
+ $('rule').innerHTML='Blend = <b class="green">'+pct(1-weight)+' MiniLM cosine</b> + <b class="gold">'+pct(weight)+' TF-IDF cosine</b>. Each topic centroid uses its 15 seeds.';
+ $('route').innerHTML=table(['Topic','MiniLM','TF-IDF','Weighted contributions','Blend','Decision'],topics.map(r=>row([
+  cell(r.name),cell(fmt(r.semantic)),cell(fmt(r.keyword)),cell(bar(r)),cell(fmt(r.blended)),cell(r.name===q.route?'Keep':'Exclude')
+ ],r.name===q.route?'pass':'')));
+ $('explain').textContent='MiniLM alone routes to '+base.route+'. At '+pct(weight)+' keywords, the router selects '+q.route+'. '+(data.topics[q.reference_group]===q.route?'The correct intent remains available.':'The router has excluded the correct intent.');
+ $('scores').innerHTML=table(['Intent','MiniLM','TF-IDF','Centroid blend','Top-2','Route'],intents.map(r=>{
+  const eligible=data.topics[r.name]===q.route;
+  return row([cell(r.name),cell(fmt(r.semantic)),cell(fmt(r.keyword)),cell(fmt(r.blended),q.routed_centroid===r.name?'pass':''),cell(fmt(r.top_two),q.routed_top_two===r.name?'pass':''),cell(eligible?'Keep':'Exclude')],eligible?'':'muted');
+ }));
+ $('seeds').innerHTML=intents.map(r=>'<p><b>'+r.name+'</b><br>'+[1,2].map(i=>r['seed_'+i]+' · '+fmt(r['score_'+i])+' · '+escapeText(data.seeds[r['seed_'+i]])).join('<br>')+'</p>').join('');
+ $('results').innerHTML=table(['Method','Prediction','Correct','Macro F1','Pair P','Pair R','Pair F1','Errors'],metrics.map(m=>row([
+  cell(names[m.method]),cell(q[m.method],q[m.method]===q.reference_group?'pass':'fail'),cell(m.correct+'/18'),cell(fmt(m.macro_f1)),cell(fmt(m.precision)),cell(fmt(m.recall)),cell(fmt(m.f1)),cell(m.wrong_ids||'None')
+ ])));
+ $('diff').textContent=(q.flat_centroid===q.routed_centroid?'Routing keeps the flat centroid’s first choice.':'Routing excludes '+q.flat_centroid+', so '+q.routed_centroid+' wins instead.')+' '+(q.routed_top_two===q.routed_centroid?'Both routed scoring rules agree.':'Top-2 picks '+q.routed_top_two+' within the same topic.');
+ $('sweep').innerHTML=table(['Method',...weights.map(pct)],Object.entries(names).map(([key,title])=>row([cell(title),...weights.map(w=>cell(data.metrics.find(m=>m.method===key&&m.keyword_weight===w).correct,w===weight?'pass':''))])));
+}
+for(const q of data.assignments.filter(r=>r.keyword_weight===0))$('qid').add(new Option(q.id,q.id));
+$('qid').value='S11';$('qid').onchange=render;
+for(const w of weights){const b=document.createElement('button');b.textContent=pct(w);b.onclick=()=>{weight=w;render()};$('weights').append(b)}
+render();
+</script></body></html>
