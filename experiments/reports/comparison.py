@@ -7,8 +7,8 @@ from math import isclose
 
 from experiments.paths import DATA, EXAMPLES, ROOT
 from experiments.reports.method_figures import figures
+from experiments.reports.structures import diagrams
 
-OUTPUT = EXAMPLES / "comparison"
 START = "<!-- comparison:start -->"
 END = "<!-- comparison:end -->"
 
@@ -146,25 +146,101 @@ def table(rows):
                f"{accuracy(row,'s3')} | {change} | {macro} | {pair} |")
 
 
-def build(output=OUTPUT):
+def keyword_weight(row):
+    """Percentage of TF-IDF in the blend for one saved configuration."""
+    code = row["run"]
+    if code.startswith(("kw", "cluster_kw")):
+        return int(code.split("kw")[1].split("%")[0])
+    if code in ("hybrid_seed", "rerank_global3") or code.endswith(("_hybrid", "_reranked")):
+        return 20
+    return 0
+
+
+def selection_key(row):
+    """Choose on survey two only. Break ties without consulting survey three."""
+    weight = keyword_weight(row)
+    return (row["s2_accuracy"] or 0, row["s2_pair_f1"], -abs(weight - 20),
+            -weight, -(row["seeds"] or 0))
+
+
+def best_by_method(rows):
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["method"]].append(row)
+    return {name: max(group, key=selection_key) for name, group in groups.items()}
+
+
+def overview(rows):
+    yield "| Method | Intents × seeds | Keyword weight / cutoff | S2 accuracy | S3 accuracy | Pair F1 · S2 → S3 |"
+    yield "| --- | ---: | ---: | ---: | ---: | ---: |"
+    for row in rows:
+        name = row["method"]
+        link = name.lower().replace(" ", "-")
+        size = f"{row['intents']} × {row['seeds']}" if row["intents"] else "—"
+        setting = f"{keyword_weight(row)}%"
+        if not row["intents"]:
+            setting += " / " + row["setting"].split()[-1]
+        pair = f"{row['s2_pair_f1']:.3f} → {row['s3_pair_f1']:.3f}"
+        yield (f"| [{name}](#{link}) | {size} | {setting} | {accuracy(row, 's2')} | "
+               f"{accuracy(row, 's3')} | {pair} |")
+
+
+def build(root=ROOT):
     rows = list(compare())
-    images = figures()
-    if {r["method"] for r in rows} != set(images) | {"Agglomerative clustering"}:
+    selected = best_by_method(rows)
+    structures = diagrams()
+    charts = figures()
+    methods = ["Agglomerative clustering", *structures]
+    if set(selected) != set(methods) or set(charts) != set(structures):
         raise ValueError("Every method needs a diagram")
-    output.mkdir(exist_ok=True, parents=True)
-    with (output / "metrics.csv").open("w", encoding="utf-8", newline="") as f:
+    directory = root / "examples/comparison"
+    directory.mkdir(exist_ok=True, parents=True)
+    with (directory / "metrics.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    parts = [START, "", *table(rows), "", "## How each method works", "",
-             "The [opening merge tree](#agglomerative-clustering) shows the app’s default method. "
-             "Each chart below follows a recorded decision. S IDs come from survey two and V IDs from survey three. "
-             "Compare scores within a chart. Each model uses its own scale.", ""]
-    for title, (svg, caption) in images.items():
+    full = ["# All 56 survey configurations", "",
+            "[Best configuration per method](../README.md#survey-comparison) · "
+            "[CSV with pair precision and recall](../examples/comparison/metrics.csv) · "
+            "[Inspect individual errors locally](../examples/third-survey/index.html)", "",
+            "Each row uses the same configuration on [survey two](SECOND-SURVEY.md) and "
+            "[survey three](THIRD-SURVEY.md). Accuracy counts correct intent names. "
+            "Δ pp is the change in accuracy in percentage points. Macro F1 weights each of the six "
+            "reference intents equally. Pair F1 compares which questions belong together.", "",
+            "The first seven runs cluster questions without assigning intent names. The app uses a "
+            "0.30 cutoff. Other clustering rows give keyword weight and cutoff calibrated on survey one. "
+            "For classifiers, the setting identifies the study or keyword weight. "
+            "Intents × seeds gives the number of labels and examples per label.", "",
+            "## Selection rule", "",
+            "The README ranks configurations for each method by S2 accuracy, then S2 pair F1. "
+            "Clustering uses S2 pair F1 alone. For ties we prefer the keyword weight closest to "
+            "the demo’s original 20%, then the lower weight, then fewer seeds, then the first recorded run. "
+            "S3 scores play no part in selection. The full table retains every run.", "",
+            "## All runs", "",
+            "Some studies repeat controls. With one seed per intent, centroid and top two both "
+            "reduce to nearest seed. [Alternate seed sets](../examples/few-shot/seed-choices.csv) "
+            "are evaluated separately. The diagrams below show one decision per method.", "",
+            *[line.replace("(#agglomerative-clustering)", "(../README.md#agglomerative-clustering)")
+              for line in table(rows)], "", "## Worked decisions", ""]
+    parts = [START, "", *overview(selected[name] for name in methods), "",
+             "## How each method works", "",
+             "The [merge tree](#agglomerative-clustering) and hybrid clustering diagram show how groups form. "
+             "The other methods assign a new question to an existing intent. "
+             "Follow **“Was the carton torn?”** through each diagram. Green marks the example path. "
+             "The diagrams are schematic and show a subset of intents for clarity.", ""]
+    drawings = root / "examples/methods"
+    drawings.mkdir(exist_ok=True, parents=True)
+    for title, (svg, caption) in structures.items():
         filename = title.lower().replace(" ", "-") + ".svg"
-        (output / filename).write_text(svg, encoding="utf-8")
-        parts.extend([f"### {title}", "", f"![{caption}](examples/comparison/{filename})", "",
+        (drawings / filename).write_text(svg, encoding="utf-8")
+        parts.extend([f"### {title}", "", f"![{caption}](examples/methods/{filename})", "",
                       f"{caption} [Back to results](#survey-comparison)", ""])
+        chart, example = charts[title]
+        (directory / filename).write_text(chart, encoding="utf-8")
+        full.extend([f"### {title}", "", f"![{example}](../examples/comparison/{filename})", "",
+                     f"{example} [All runs](#all-runs)", ""])
+    (root / "docs").mkdir(exist_ok=True, parents=True)
+    (root / "docs/ALL-RESULTS.md").write_text("\n".join(full), encoding="utf-8")
     return "\n".join([*parts, END])
 
 

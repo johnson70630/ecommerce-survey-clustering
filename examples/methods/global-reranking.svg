@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Global reranking</title><desc>Rank all seeds by the hybrid blend. TinyBERT reads the question with each of the three shortlisted seeds. The highest rescored pair supplies the label.</desc>
+<rect x="1" y="1" width="998" height="318" rx="14" fill="#ffffff" stroke="#dbe6e8"/>
+<rect x="22" y="17" width="6" height="26" rx="3" fill="#08735f" stroke="#08735f"/>
+<text x="42" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#17353d">Was the carton torn?</text>
+<text x="972" y="35" text-anchor="end" font-size="15" font-weight="700" fill="#47636d">GLOBAL RERANKING</text>
+<path d="M22 59 H978" stroke="#dbe6e8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="122" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Each question–seed pair</text>
+<text x="355" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Two comparisons</text>
+<text x="564" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">All seeds</text>
+<text x="834" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Rerank the top three</text>
+<rect x="27" y="135" width="180" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="117.0" y="161" text-anchor="middle" font-size="17" font-weight="700" fill="#17353d">Question</text>
+<rect x="27" y="219" width="180" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="117.0" y="245" text-anchor="middle" font-size="17" font-weight="700" fill="#17353d">Labeled seed</text>
+<path d="M207 155 H230 V239 H207 M230 197 H252 V155 H272 M252 197 V239 H272" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="272" y="135" width="168" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="356.0" y="161" text-anchor="middle" font-size="17" font-weight="700" fill="#386ca0">MiniLM cosine</text>
+<rect x="272" y="219" width="168" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="356.0" y="245" text-anchor="middle" font-size="17" font-weight="700" fill="#96571a">TF-IDF cosine</text>
+<path d="M440 155 H465 V239 H440" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M465 197 H487" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M483 192 l8 5 -8 5Z" fill="#08735f"/>
+<rect x="491" y="177" width="145" height="40" rx="8" fill="#e0f5ed" stroke="#08735f"/>
+<text x="563.5" y="203" text-anchor="middle" font-size="17" font-weight="700" fill="#08735f">Blend + rank</text>
+<path d="M636 197 H673" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M669 192 l8 5 -8 5Z" fill="#08735f"/>
+<rect x="678" y="119" width="141" height="156" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="693" y="153" text-anchor="start" font-size="16" font-weight="400" fill="#47636d">Pair A</text>
+<path d="M751 148 H771" stroke="#386ca0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M767 143 l8 5 -8 5Z" fill="#386ca0"/>
+<circle cx="793" cy="148" r="6" fill="#386ca0"/>
+<text x="693" y="202" text-anchor="start" font-size="16" font-weight="400" fill="#47636d">Pair B</text>
+<path d="M751 197 H771" stroke="#386ca0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M767 192 l8 5 -8 5Z" fill="#386ca0"/>
+<circle cx="793" cy="197" r="6" fill="#08735f"/>
+<text x="693" y="251" text-anchor="start" font-size="16" font-weight="400" fill="#47636d">Pair C</text>
+<path d="M751 246 H771" stroke="#386ca0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M767 241 l8 5 -8 5Z" fill="#386ca0"/>
+<circle cx="793" cy="246" r="6" fill="#386ca0"/>
+<text x="748" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="#386ca0">TinyBERT</text>
+<path d="M819 197 H841" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M837 192 l8 5 -8 5Z" fill="#08735f"/>
+<text x="909" y="167" text-anchor="middle" font-size="16" font-weight="400" fill="#47636d">Best pair</text>
+<rect x="845" y="178" width="132" height="66" rx="8" fill="#e0f5ed" stroke="#08735f"/>
+<text x="911" y="204" text-anchor="middle" font-size="17" font-weight="700" fill="#08735f">Package</text>
+<text x="911" y="226" text-anchor="middle" font-size="17" font-weight="700" fill="#08735f">condition</text>
+</svg>

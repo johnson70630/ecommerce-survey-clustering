@@ -2,6 +2,8 @@
 
 [Run the demo](../README.md#set-up-and-run) or follow the studies in order. Run each guide’s commands from the repository root. Open the HTML files in a local checkout to use the interactive controls.
 
+[Best configurations](../README.md#survey-comparison) · [All 56 configurations and score charts](ALL-RESULTS.md)
+
 | Study | Question | Saved walkthrough |
 | --- | --- | --- |
 | [1. Human expectations](MILESTONE-1.md) | Which questions measure the same event? | [First survey](../data/first-survey/questions.csv) |

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 345" width="1000" height="345" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Hybrid clustering</title><desc>Blend MiniLM and TF-IDF similarities for each pair, then subtract the blend from one. Complete linkage merges groups only while every distance across them stays below the cutoff.</desc>
+<rect x="1" y="1" width="998" height="343" rx="14" fill="#ffffff" stroke="#dbe6e8"/>
+<rect x="22" y="17" width="6" height="26" rx="3" fill="#08735f" stroke="#08735f"/>
+<text x="42" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#17353d">Which questions belong together?</text>
+<text x="972" y="35" text-anchor="end" font-size="15" font-weight="700" fill="#47636d">HYBRID CLUSTERING</text>
+<path d="M22 59 H978" stroke="#dbe6e8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="150" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">All question pairs</text>
+<text x="445" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Blend similarities</text>
+<text x="800" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Merge by distance</text>
+<circle cx="36" cy="132" r="13" fill="#08735f"/>
+<text x="36" y="137" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">A</text>
+<text x="60" y="138" text-anchor="start" font-size="17" font-weight="400" fill="#17353d">Was the carton torn?</text>
+<circle cx="36" cy="181" r="13" fill="#08735f"/>
+<text x="36" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">B</text>
+<text x="60" y="187" text-anchor="start" font-size="17" font-weight="400" fill="#17353d">Was the box ripped?</text>
+<circle cx="36" cy="230" r="13" fill="#386ca0"/>
+<text x="36" y="235" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">C</text>
+<text x="60" y="236" text-anchor="start" font-size="17" font-weight="400" fill="#17353d">Was delivery late?</text>
+<circle cx="36" cy="279" r="13" fill="#386ca0"/>
+<text x="36" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">D</text>
+<text x="60" y="285" text-anchor="start" font-size="17" font-weight="400" fill="#17353d">Did it arrive on time?</text>
+<path d="M245 124 H258 V287 H245 M258 205 H285 V163 H315 M285 205 V247 H315" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="315" y="143" width="162" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="396.0" y="169" text-anchor="middle" font-size="17" font-weight="700" fill="#386ca0">MiniLM cosine</text>
+<rect x="315" y="227" width="162" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="396.0" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#96571a">TF-IDF cosine</text>
+<path d="M477 163 H505 V247 H477 M505 205 H535" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="554" cy="205" r="23" fill="#08735f"/>
+<text x="554" y="211" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Mix</text>
+<path d="M577 205 H620" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M616 200 l8 5 -8 5Z" fill="#08735f"/>
+<text x="647" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#17353d">A</text>
+<text x="647" y="187" text-anchor="middle" font-size="18" font-weight="700" fill="#17353d">B</text>
+<text x="647" y="236" text-anchor="middle" font-size="18" font-weight="700" fill="#17353d">C</text>
+<text x="647" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#17353d">D</text>
+<path d="M666 132 H738 V181 H666 M738 156 H821" stroke="#08735f" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M666 230 H775 V279 H666 M775 254 H821" stroke="#386ca0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M821 156 H939 V254 H821" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M821 109 V295" stroke="#17353d" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="821" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#17353d">Cutoff</text>
+<text x="341" y="320" text-anchor="middle" font-size="16" font-weight="400" fill="#47636d">Each question starts alone. Two groups remain at the cut.</text>
+</svg>

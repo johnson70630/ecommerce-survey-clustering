@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Hybrid centroid</title><desc>Build two centers per intent, one from embeddings and one from TF-IDF vectors. Blend the question’s similarities to those centers, then choose the best intent.</desc>
+<rect x="1" y="1" width="998" height="318" rx="14" fill="#ffffff" stroke="#dbe6e8"/>
+<rect x="22" y="17" width="6" height="26" rx="3" fill="#08735f" stroke="#08735f"/>
+<text x="42" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#17353d">Was the carton torn?</text>
+<text x="972" y="35" text-anchor="end" font-size="15" font-weight="700" fill="#47636d">HYBRID CENTROID</text>
+<path d="M22 59 H978" stroke="#dbe6e8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="119" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Compare every intent</text>
+<text x="341" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Two centers</text>
+<text x="581" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">One score per intent</text>
+<text x="872" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Highest wins</text>
+<rect x="20" y="114" width="203" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="121.5" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#47636d">Arrival deadline</text>
+<path d="M223 134 H250" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M246 129 l8 5 -8 5Z" fill="#96aeb7"/>
+<path d="M268 127 V142 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="268" cy="127" r="6" fill="#386ca0"/>
+<path d="M290 127 V142 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="290" cy="127" r="6" fill="#386ca0"/>
+<path d="M312 127 V142 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="312" cy="127" r="6" fill="#386ca0"/>
+<path d="M334 127 V142 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="334" cy="127" r="6" fill="#386ca0"/>
+<path d="M356 127 V142 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="356" cy="127" r="6" fill="#386ca0"/>
+<path d="M380 142 V124 H396" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<path d="M401 115 l9 9 -9 9 -9 -9Z" fill="#386ca0"/>
+<path d="M401 134 l9 9 -9 9 -9 -9Z" fill="#96571a"/>
+<path d="M430 134 H469" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M465 129 l8 5 -8 5Z" fill="#96aeb7"/>
+<rect x="473" y="114" width="213" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="579.5" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#47636d">Blend two cosines</text>
+<path d="M686 134 H723 V200" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="20" y="180" width="203" height="40" rx="8" fill="#e0f5ed" stroke="#08735f"/>
+<text x="121.5" y="206" text-anchor="middle" font-size="17" font-weight="700" fill="#08735f">Package condition</text>
+<path d="M223 200 H250" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M246 195 l8 5 -8 5Z" fill="#96aeb7"/>
+<path d="M268 193 V208 H381" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="268" cy="193" r="6" fill="#08735f"/>
+<path d="M290 193 V208 H381" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="290" cy="193" r="6" fill="#08735f"/>
+<path d="M312 193 V208 H381" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="312" cy="193" r="6" fill="#08735f"/>
+<path d="M334 193 V208 H381" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="334" cy="193" r="6" fill="#08735f"/>
+<path d="M356 193 V208 H381" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="356" cy="193" r="6" fill="#08735f"/>
+<path d="M380 208 V190 H396" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<path d="M401 181 l9 9 -9 9 -9 -9Z" fill="#386ca0"/>
+<path d="M401 200 l9 9 -9 9 -9 -9Z" fill="#96571a"/>
+<path d="M430 200 H469" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M465 195 l8 5 -8 5Z" fill="#96aeb7"/>
+<rect x="473" y="180" width="213" height="40" rx="8" fill="#e0f5ed" stroke="#08735f"/>
+<text x="579.5" y="206" text-anchor="middle" font-size="17" font-weight="700" fill="#08735f">Blend two cosines</text>
+<path d="M686 200 H723 V200" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="20" y="246" width="203" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="121.5" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#47636d">Refund approval</text>
+<path d="M223 266 H250" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M246 261 l8 5 -8 5Z" fill="#96aeb7"/>
+<path d="M268 259 V274 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="268" cy="259" r="6" fill="#386ca0"/>
+<path d="M290 259 V274 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="290" cy="259" r="6" fill="#386ca0"/>
+<path d="M312 259 V274 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="312" cy="259" r="6" fill="#386ca0"/>
+<path d="M334 259 V274 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="334" cy="259" r="6" fill="#386ca0"/>
+<path d="M356 259 V274 H381" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="356" cy="259" r="6" fill="#386ca0"/>
+<path d="M380 274 V256 H396" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<path d="M401 247 l9 9 -9 9 -9 -9Z" fill="#386ca0"/>
+<path d="M401 266 l9 9 -9 9 -9 -9Z" fill="#96571a"/>
+<path d="M430 266 H469" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M465 261 l8 5 -8 5Z" fill="#96aeb7"/>
+<rect x="473" y="246" width="213" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="579.5" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#47636d">Blend two cosines</text>
+<path d="M686 266 H723 V200" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M723 200 H762" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M758 195 l8 5 -8 5Z" fill="#08735f"/>
+<rect x="766" y="180" width="212" height="40" rx="8" fill="#e0f5ed" stroke="#08735f"/>
+<text x="872.0" y="206" text-anchor="middle" font-size="17" font-weight="700" fill="#08735f">Package condition</text>
+<path d="M235 295 l9 9 -9 9 -9 -9Z" fill="#386ca0"/>
+<text x="252" y="310" text-anchor="start" font-size="16" font-weight="400" fill="#47636d">MiniLM center</text>
+<path d="M477 295 l9 9 -9 9 -9 -9Z" fill="#96571a"/>
+<text x="494" y="310" text-anchor="start" font-size="16" font-weight="400" fill="#47636d">TF-IDF center</text>
+</svg>

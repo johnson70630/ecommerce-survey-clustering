@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Hybrid retrieval</title><desc>For every seed, blend semantic similarity with keyword overlap. Copy the label of the best match across all intents.</desc>
+<rect x="1" y="1" width="998" height="318" rx="14" fill="#ffffff" stroke="#dbe6e8"/>
+<rect x="22" y="17" width="6" height="26" rx="3" fill="#08735f" stroke="#08735f"/>
+<text x="42" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#17353d">Was the carton torn?</text>
+<text x="972" y="35" text-anchor="end" font-size="15" font-weight="700" fill="#47636d">HYBRID RETRIEVAL</text>
+<path d="M22 59 H978" stroke="#dbe6e8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="122" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Each question–seed pair</text>
+<text x="355" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Two comparisons</text>
+<text x="564" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">All seeds</text>
+<text x="834" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Choose a label</text>
+<rect x="27" y="135" width="180" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="117.0" y="161" text-anchor="middle" font-size="17" font-weight="700" fill="#17353d">Question</text>
+<rect x="27" y="219" width="180" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="117.0" y="245" text-anchor="middle" font-size="17" font-weight="700" fill="#17353d">Labeled seed</text>
+<path d="M207 155 H230 V239 H207 M230 197 H252 V155 H272 M252 197 V239 H272" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="272" y="135" width="168" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="356.0" y="161" text-anchor="middle" font-size="17" font-weight="700" fill="#386ca0">MiniLM cosine</text>
+<rect x="272" y="219" width="168" height="40" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<text x="356.0" y="245" text-anchor="middle" font-size="17" font-weight="700" fill="#96571a">TF-IDF cosine</text>
+<path d="M440 155 H465 V239 H440" stroke="#96aeb7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M465 197 H487" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M483 192 l8 5 -8 5Z" fill="#08735f"/>
+<rect x="491" y="177" width="145" height="40" rx="8" fill="#e0f5ed" stroke="#08735f"/>
+<text x="563.5" y="203" text-anchor="middle" font-size="17" font-weight="700" fill="#08735f">Blend + rank</text>
+<path d="M636 197 H659 V135 H682" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="694" cy="135" r="7" fill="#08735f"/>
+<circle cx="694" cy="166" r="7" fill="#96aeb7"/>
+<circle cx="694" cy="197" r="7" fill="#96aeb7"/>
+<circle cx="694" cy="228" r="7" fill="#96aeb7"/>
+<circle cx="694" cy="259" r="7" fill="#96aeb7"/>
+<path d="M707 135 H760" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M756 130 l8 5 -8 5Z" fill="#08735f"/>
+<rect x="764" y="115" width="212" height="40" rx="8" fill="#e0f5ed" stroke="#08735f"/>
+<text x="870.0" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#08735f">Package condition</text>
+<text x="869" y="198" text-anchor="middle" font-size="17" font-weight="400" fill="#47636d">Highest blended</text>
+<text x="869" y="221" text-anchor="middle" font-size="17" font-weight="400" fill="#47636d">similarity wins</text>
+</svg>

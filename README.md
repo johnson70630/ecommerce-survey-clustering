@@ -72,180 +72,132 @@ The Streamlit app discovers groups from wording. The classification experiments 
 
 ## Survey comparison
 
-**The two 20% hybrid routing methods went from 18/18 (100%) to 32/36 (88.9%).** On survey three they chose the correct topic all 36 times, then missed the same four intents. The flat hybrid centroid also got 32/36. [Inspect the four errors](docs/THIRD-SURVEY.md#what-changed)
+[All 56 configurations and worked decisions](docs/ALL-RESULTS.md) · [Download metrics CSV](examples/comparison/metrics.csv) · [Inspect errors locally](examples/third-survey/index.html)
 
-Where keywords enter the decision matters. At **50% keywords**, using them only to choose a topic still gave 32/36. Using the same blend again to choose a centroid gave 27/36. [Compare the routing steps](#hybrid-routing-only)
+**One configuration per method.** We selected the highest accuracy on survey two (S2, 18 questions) and show that same configuration on survey three (S3, 36 questions). Both surveys are synthetic. For clustering, which produces numbered groups, we used pair F1. [How we resolved ties](docs/ALL-RESULTS.md#selection-rule)
 
-### Reading the table
-
-- **S2** has [18 questions](data/second-survey/blind-review.csv) and 153 pairs. **S3** has [36 fresh questions](data/third-survey/blind-review.csv) and 630 pairs. Both are synthetic. We had studied S2 when we added the sixth intent. We froze S3 and its labels before scoring.
-- **Intents × seeds** gives the number of available labels and examples per label. Five-intent methods lack *Refund processing time*, so their ceilings are 15/18 and 30/36. All six reference labels count toward macro F1.
-- **Accuracy** counts exact intent names. **Δ pp** is the change from S2 to S3 in percentage points. **Macro F1** weights each intent equally. **Pair F1** balances precision and recall for questions placed together. Clustering produces numbered groups, so only pair F1 applies.
-- **Setting** gives the keyword weight and, for clustering, the distance cutoff chosen on survey one. The app uses its own 0.30 cutoff. The remaining weight goes to MiniLM. The 0% and 100% rows show each signal on its own.
-- **Select a method** to see a worked example. The 56 rows include repeated controls from separate experiments. For example, with one seed per intent, nearest seed, centroid and top two use the same single example. The few-shot runs use fixed seeds. [Alternate seed sets](examples/few-shot/seed-choices.csv)
-
-[Download all metrics including pair precision and recall](examples/comparison/metrics.csv) · [S2 study](docs/SECOND-SURVEY.md) · [S3 predictions](examples/third-survey/assignments.csv) · [Interactive comparison after cloning](examples/third-survey/index.html)
+Select a method to see how it groups questions. **Intents × seeds** means labels × examples per label. Five-label methods lack *Refund processing time*, so their accuracy ceiling is 83.3%. Keyword weight is the share of TF-IDF wherever a method blends it with MiniLM. Only clustering uses a distance cutoff.
 
 <!-- comparison:start -->
 
-| Method | Intents × seeds | Setting | S2 accuracy | S3 accuracy | Δ pp | Macro F1 · S2 → S3 | Pair F1 · S2 → S3 |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| [Agglomerative clustering](#agglomerative-clustering) | — | App · 0.30 | — | — | — | — | 0.105 → 0.043 |
-| [Hybrid clustering](#hybrid-clustering) | — | 0% · 0.53 | — | — | — | — | 0.429 → 0.321 |
-| [Hybrid clustering](#hybrid-clustering) | — | 10% · 0.57 | — | — | — | — | 0.429 → 0.394 |
-| [Hybrid clustering](#hybrid-clustering) | — | 20% · 0.61 | — | — | — | — | 0.429 → 0.369 |
-| [Hybrid clustering](#hybrid-clustering) | — | 30% · 0.66 | — | — | — | — | 0.429 → 0.208 |
-| [Hybrid clustering](#hybrid-clustering) | — | 50% · 0.76 | — | — | — | — | 0.375 → 0.207 |
-| [Hybrid clustering](#hybrid-clustering) | — | 100% · 0.59 | — | — | — | — | 0.000 → 0.000 |
-| [Nearest seed](#nearest-seed) | 5 × 1 | Original | 14/18 (77.8%) | 25/36 (69.4%) | -8.3 | 0.721 → 0.635 | 0.696 → 0.537 |
-| [Hybrid retrieval](#hybrid-retrieval) | 5 × 1 | 20% · original | 12/18 (66.7%) | 24/36 (66.7%) | +0.0 | 0.610 → 0.613 | 0.522 → 0.512 |
-| [Global reranking](#global-reranking) | 5 × 1 | 20% · top 3 | 8/18 (44.4%) | 21/36 (58.3%) | +13.9 | 0.425 → 0.536 | 0.222 → 0.425 |
-| [Flat centroid](#flat-centroid) | 5 × 1 | Few-shot | 14/18 (77.8%) | 25/36 (69.4%) | -8.3 | 0.721 → 0.635 | 0.696 → 0.537 |
-| [Nearest seed](#nearest-seed) | 5 × 1 | Few-shot | 14/18 (77.8%) | 25/36 (69.4%) | -8.3 | 0.721 → 0.635 | 0.696 → 0.537 |
-| [Top two](#top-two) | 5 × 1 | Few-shot | 14/18 (77.8%) | 25/36 (69.4%) | -8.3 | 0.721 → 0.635 | 0.696 → 0.537 |
-| [Hybrid top two](#hybrid-top-two) | 5 × 1 | 20% · few-shot | 12/18 (66.7%) | 24/36 (66.7%) | +0.0 | 0.610 → 0.613 | 0.522 → 0.512 |
-| [Per-intent reranking](#per-intent-reranking) | 5 × 1 | 20% · few-shot | 6/18 (33.3%) | 21/36 (58.3%) | +25.0 | 0.319 → 0.534 | 0.172 → 0.423 |
-| [Flat centroid](#flat-centroid) | 5 × 3 | Few-shot | 14/18 (77.8%) | 26/36 (72.2%) | -5.6 | 0.721 → 0.660 | 0.696 → 0.563 |
-| [Nearest seed](#nearest-seed) | 5 × 3 | Few-shot | 13/18 (72.2%) | 27/36 (75.0%) | +2.8 | 0.663 → 0.684 | 0.596 → 0.624 |
-| [Top two](#top-two) | 5 × 3 | Few-shot | 13/18 (72.2%) | 26/36 (72.2%) | +0.0 | 0.663 → 0.660 | 0.596 → 0.563 |
-| [Hybrid top two](#hybrid-top-two) | 5 × 3 | 20% · few-shot | 11/18 (61.1%) | 27/36 (75.0%) | +13.9 | 0.574 → 0.684 | 0.444 → 0.612 |
-| [Per-intent reranking](#per-intent-reranking) | 5 × 3 | 20% · few-shot | 11/18 (61.1%) | 25/36 (69.4%) | +8.3 | 0.554 → 0.640 | 0.391 → 0.554 |
-| [Flat centroid](#flat-centroid) | 5 × 5 | Few-shot | 15/18 (83.3%) | 27/36 (75.0%) | -8.3 | 0.778 → 0.686 | 0.800 → 0.612 |
-| [Nearest seed](#nearest-seed) | 5 × 5 | Few-shot | 13/18 (72.2%) | 27/36 (75.0%) | +2.8 | 0.663 → 0.691 | 0.596 → 0.618 |
-| [Top two](#top-two) | 5 × 5 | Few-shot | 14/18 (77.8%) | 26/36 (72.2%) | -5.6 | 0.721 → 0.661 | 0.696 → 0.566 |
-| [Hybrid top two](#hybrid-top-two) | 5 × 5 | 20% · few-shot | 14/18 (77.8%) | 26/36 (72.2%) | -5.6 | 0.721 → 0.663 | 0.696 → 0.570 |
-| [Per-intent reranking](#per-intent-reranking) | 5 × 5 | 20% · few-shot | 12/18 (66.7%) | 28/36 (77.8%) | +11.1 | 0.600 → 0.713 | 0.500 → 0.689 |
-| [Flat centroid](#flat-centroid) | 6 × 5 | 0% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.859 | 0.865 → 0.714 |
-| [Routed centroid](#routed-centroid) | 6 × 5 | 0% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.859 | 0.865 → 0.714 |
-| [Top two](#top-two) | 6 × 5 | 0% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.864 | 0.865 → 0.707 |
-| [Routed top two](#routed-top-two) | 6 × 5 | 0% keywords | 16/18 (88.9%) | 30/36 (83.3%) | -5.6 | 0.886 → 0.834 | 0.737 → 0.659 |
-| [Hybrid routing only](#hybrid-routing-only) | 6 × 5 | 0% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.859 | 0.865 → 0.714 |
-| [Hybrid centroid](#hybrid-centroid) | 6 × 5 | 10% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.859 | 0.865 → 0.714 |
-| [Routed hybrid centroid](#routed-hybrid-centroid) | 6 × 5 | 10% keywords | **18/18 (100.0%)** | 32/36 (88.9%) | -11.1 | 1.000 → 0.890 | 1.000 → 0.761 |
-| [Hybrid top two](#hybrid-top-two) | 6 × 5 | 10% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.864 | 0.865 → 0.707 |
-| [Routed hybrid top two](#routed-hybrid-top-two) | 6 × 5 | 10% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.864 | 0.865 → 0.707 |
-| [Hybrid routing only](#hybrid-routing-only) | 6 × 5 | 10% keywords | **18/18 (100.0%)** | 32/36 (88.9%) | -11.1 | 1.000 → 0.890 | 1.000 → 0.761 |
-| [Hybrid centroid](#hybrid-centroid) | 6 × 5 | 20% keywords | 16/18 (88.9%) | 32/36 (88.9%) | +0.0 | 0.875 → 0.890 | 0.800 → 0.761 |
-| [Routed hybrid centroid](#routed-hybrid-centroid) | 6 × 5 | 20% keywords | **18/18 (100.0%)** | 32/36 (88.9%) | -11.1 | 1.000 → 0.890 | 1.000 → 0.761 |
-| [Hybrid top two](#hybrid-top-two) | 6 × 5 | 20% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.864 | 0.865 → 0.707 |
-| [Routed hybrid top two](#routed-hybrid-top-two) | 6 × 5 | 20% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.864 | 0.865 → 0.707 |
-| [Hybrid routing only](#hybrid-routing-only) | 6 × 5 | 20% keywords | **18/18 (100.0%)** | 32/36 (88.9%) | -11.1 | 1.000 → 0.890 | 1.000 → 0.761 |
-| [Hybrid centroid](#hybrid-centroid) | 6 × 5 | 30% keywords | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.864 | 0.865 → 0.705 |
-| [Routed hybrid centroid](#routed-hybrid-centroid) | 6 × 5 | 30% keywords | **18/18 (100.0%)** | 31/36 (86.1%) | -13.9 | 1.000 → 0.864 | 1.000 → 0.705 |
-| [Hybrid top two](#hybrid-top-two) | 6 × 5 | 30% keywords | 15/18 (83.3%) | 30/36 (83.3%) | +0.0 | 0.835 → 0.837 | 0.600 → 0.660 |
-| [Routed hybrid top two](#routed-hybrid-top-two) | 6 × 5 | 30% keywords | 16/18 (88.9%) | 30/36 (83.3%) | -5.6 | 0.886 → 0.837 | 0.737 → 0.660 |
-| [Hybrid routing only](#hybrid-routing-only) | 6 × 5 | 30% keywords | **18/18 (100.0%)** | 32/36 (88.9%) | -11.1 | 1.000 → 0.890 | 1.000 → 0.761 |
-| [Hybrid centroid](#hybrid-centroid) | 6 × 5 | 50% keywords | 16/18 (88.9%) | 27/36 (75.0%) | -13.9 | 0.892 → 0.751 | 0.718 → 0.543 |
-| [Routed hybrid centroid](#routed-hybrid-centroid) | 6 × 5 | 50% keywords | 17/18 (94.4%) | 27/36 (75.0%) | -19.4 | 0.943 → 0.751 | 0.865 → 0.543 |
-| [Hybrid top two](#hybrid-top-two) | 6 × 5 | 50% keywords | 15/18 (83.3%) | 27/36 (75.0%) | -8.3 | 0.835 → 0.746 | 0.600 → 0.539 |
-| [Routed hybrid top two](#routed-hybrid-top-two) | 6 × 5 | 50% keywords | 16/18 (88.9%) | 27/36 (75.0%) | -13.9 | 0.886 → 0.746 | 0.737 → 0.539 |
-| [Hybrid routing only](#hybrid-routing-only) | 6 × 5 | 50% keywords | **18/18 (100.0%)** | 32/36 (88.9%) | -11.1 | 1.000 → 0.890 | 1.000 → 0.761 |
-| [Flat centroid](#flat-centroid) | 5 × 5 | Hierarchy study | 15/18 (83.3%) | 27/36 (75.0%) | -8.3 | 0.778 → 0.686 | 0.800 → 0.612 |
-| [Routed centroid](#routed-centroid) | 5 × 5 | Hierarchy study | 15/18 (83.3%) | 27/36 (75.0%) | -8.3 | 0.762 → 0.686 | 0.714 → 0.612 |
-| [Routed Qwen](#routed-qwen) | 5 × 5 | Hierarchy study | 12/18 (66.7%) | 28/36 (77.8%) | +11.1 | 0.558 → 0.717 | 0.582 → 0.685 |
-| [Flat centroid](#flat-centroid) | 6 × 5 | Hierarchy study | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.859 | 0.865 → 0.714 |
-| [Routed centroid](#routed-centroid) | 6 × 5 | Hierarchy study | 17/18 (94.4%) | 31/36 (86.1%) | -8.3 | 0.943 → 0.859 | 0.865 → 0.714 |
-| [Routed Qwen](#routed-qwen) | 6 × 5 | Hierarchy study | 11/18 (61.1%) | 24/36 (66.7%) | +5.6 | 0.511 → 0.612 | 0.483 → 0.545 |
+| Method | Intents × seeds | Keyword weight / cutoff | S2 accuracy | S3 accuracy | Pair F1 · S2 → S3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Agglomerative clustering](#agglomerative-clustering) | — | 0% / 0.30 | — | — | 0.105 → 0.043 |
+| [Hybrid clustering](#hybrid-clustering) | — | 20% / 0.61 | — | — | 0.429 → 0.369 |
+| [Nearest seed](#nearest-seed) | 5 × 1 | 0% | 14/18 (77.8%) | 25/36 (69.4%) | 0.696 → 0.537 |
+| [Hybrid retrieval](#hybrid-retrieval) | 5 × 1 | 20% | 12/18 (66.7%) | 24/36 (66.7%) | 0.522 → 0.512 |
+| [Global reranking](#global-reranking) | 5 × 1 | 20% | 8/18 (44.4%) | 21/36 (58.3%) | 0.222 → 0.425 |
+| [Per-intent reranking](#per-intent-reranking) | 5 × 5 | 20% | 12/18 (66.7%) | 28/36 (77.8%) | 0.500 → 0.689 |
+| [Flat centroid](#flat-centroid) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.714 |
+| [Hybrid centroid](#hybrid-centroid) | 6 × 5 | 10% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.714 |
+| [Top two](#top-two) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.707 |
+| [Hybrid top two](#hybrid-top-two) | 6 × 5 | 20% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.707 |
+| [Routed centroid](#routed-centroid) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.714 |
+| [Routed hybrid centroid](#routed-hybrid-centroid) | 6 × 5 | 20% | **18/18 (100.0%)** | 32/36 (88.9%) | 1.000 → 0.761 |
+| [Hybrid routing only](#hybrid-routing-only) | 6 × 5 | 20% | **18/18 (100.0%)** | 32/36 (88.9%) | 1.000 → 0.761 |
+| [Routed top two](#routed-top-two) | 6 × 5 | 0% | 16/18 (88.9%) | 30/36 (83.3%) | 0.737 → 0.659 |
+| [Routed hybrid top two](#routed-hybrid-top-two) | 6 × 5 | 20% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.707 |
+| [Routed Qwen](#routed-qwen) | 5 × 5 | 0% | 12/18 (66.7%) | 28/36 (77.8%) | 0.582 → 0.685 |
 
 ## How each method works
 
-The [opening merge tree](#agglomerative-clustering) shows the app’s default method. Each chart below follows a recorded decision. S IDs come from survey two and V IDs from survey three. Compare scores within a chart. Each model uses its own scale.
+The [merge tree](#agglomerative-clustering) and hybrid clustering diagram show how groups form. The other methods assign a new question to an existing intent. Follow **“Was the carton torn?”** through each diagram. Green marks the example path. The diagrams are schematic and show a subset of intents for clarity.
 
 ### Hybrid clustering
 
-![Blend the two similarities before clustering. At 20% keywords S02 and S17 merge. With keywords alone, their distance exceeds the cutoff.](examples/comparison/hybrid-clustering.svg)
+![Blend MiniLM and TF-IDF similarities for each pair, then subtract the blend from one. Complete linkage merges groups only while every distance across them stays below the cutoff.](examples/methods/hybrid-clustering.svg)
 
-Blend the two similarities before clustering. At 20% keywords S02 and S17 merge. With keywords alone, their distance exceeds the cutoff. [Back to results](#survey-comparison)
+Blend MiniLM and TF-IDF similarities for each pair, then subtract the blend from one. Complete linkage merges groups only while every distance across them stays below the cutoff. [Back to results](#survey-comparison)
 
 ### Nearest seed
 
-![Compare the question with each seed and copy the closest seed’s label. Q04 asks how many days delivery took.](examples/comparison/nearest-seed.svg)
+![Embed the new question and every labeled example. The single closest example supplies its intent.](examples/methods/nearest-seed.svg)
 
-Compare the question with each seed and copy the closest seed’s label. Q04 asks how many days delivery took. [Back to results](#survey-comparison)
+Embed the new question and every labeled example. The single closest example supplies its intent. [Back to results](#survey-comparison)
 
 ### Hybrid retrieval
 
-![Rank seeds by a weighted sum. On S07 the word “did” helps Q01 overtake Q04, changing a correct answer to a miss.](examples/comparison/hybrid-retrieval.svg)
+![For every seed, blend semantic similarity with keyword overlap. Copy the label of the best match across all intents.](examples/methods/hybrid-retrieval.svg)
 
-Rank seeds by a weighted sum. On S07 the word “did” helps Q01 overtake Q04, changing a correct answer to a miss. [Back to results](#survey-comparison)
+For every seed, blend semantic similarity with keyword overlap. Copy the label of the best match across all intents. [Back to results](#survey-comparison)
 
 ### Global reranking
 
-![TinyBERT reads the question alongside each of the three best hybrid matches. On S03 it moves package condition above the correct deadline question.](examples/comparison/global-reranking.svg)
+![Rank all seeds by the hybrid blend. TinyBERT reads the question with each of the three shortlisted seeds. The highest rescored pair supplies the label.](examples/methods/global-reranking.svg)
 
-TinyBERT reads the question alongside each of the three best hybrid matches. On S03 it moves package condition above the correct deadline question. [Back to results](#survey-comparison)
-
-### Flat centroid
-
-![Average the five normalized seed vectors in each intent, then compare S14 with each center. Refund received wins.](examples/comparison/flat-centroid.svg)
-
-Average the five normalized seed vectors in each intent, then compare S14 with each center. Refund received wins. [Back to results](#survey-comparison)
-
-### Top two
-
-![Average the two closest seed scores in each intent. On the same S14 question, refund approval wins by just 0.007.](examples/comparison/top-two.svg)
-
-Average the two closest seed scores in each intent. On the same S14 question, refund approval wins by just 0.007. [Back to results](#survey-comparison)
-
-### Hybrid top two
-
-![Blend cosine and keyword scores for each seed before picking two per intent. S14 has no keyword overlap with these seeds.](examples/comparison/hybrid-top-two.svg)
-
-Blend cosine and keyword scores for each seed before picking two per intent. S14 has no keyword overlap with these seeds. [Back to results](#survey-comparison)
+Rank all seeds by the hybrid blend. TinyBERT reads the question with each of the three shortlisted seeds. The highest rescored pair supplies the label. [Back to results](#survey-comparison)
 
 ### Per-intent reranking
 
-![Keep two hybrid matches per intent and average their TinyBERT scores. Rescoring the same shortlist recovers S14.](examples/comparison/per-intent-reranking.svg)
+![Keep the two best hybrid matches from each intent. TinyBERT rescores each question–seed pair. Compare the average of the two new scores for each intent.](examples/methods/per-intent-reranking.svg)
 
-Keep two hybrid matches per intent and average their TinyBERT scores. Rescoring the same shortlist recovers S14. [Back to results](#survey-comparison)
+Keep the two best hybrid matches from each intent. TinyBERT rescores each question–seed pair. Compare the average of the two new scores for each intent. [Back to results](#survey-comparison)
+
+### Flat centroid
+
+![Each dot is a seed. Average the normalized seed vectors in each intent to get its center, shown as a diamond. Pick the center with the highest cosine similarity to the question.](examples/methods/flat-centroid.svg)
+
+Each dot is a seed. Average the normalized seed vectors in each intent to get its center, shown as a diamond. Pick the center with the highest cosine similarity to the question. [Back to results](#survey-comparison)
 
 ### Hybrid centroid
 
-![Build a semantic center and a keyword center for each intent. Comparing all six blended scores gives delivery time a narrow lead.](examples/comparison/hybrid-centroid.svg)
+![Build two centers per intent, one from embeddings and one from TF-IDF vectors. Blend the question’s similarities to those centers, then choose the best intent.](examples/methods/hybrid-centroid.svg)
 
-Build a semantic center and a keyword center for each intent. Comparing all six blended scores gives delivery time a narrow lead. [Back to results](#survey-comparison)
+Build two centers per intent, one from embeddings and one from TF-IDF vectors. Blend the question’s similarities to those centers, then choose the best intent. [Back to results](#survey-comparison)
+
+### Top two
+
+![Compare the question with every seed. In each intent, average only the two highest cosine similarities.](examples/methods/top-two.svg)
+
+Compare the question with every seed. In each intent, average only the two highest cosine similarities. [Back to results](#survey-comparison)
+
+### Hybrid top two
+
+![Blend semantic and keyword similarities for each seed first. Average the two highest blends in each intent.](examples/methods/hybrid-top-two.svg)
+
+Blend semantic and keyword similarities for each seed first. Average the two highest blends in each intent. [Back to results](#survey-comparison)
 
 ### Routed centroid
 
-![Pick the closest topic center first. On S11 the wrong topic excludes the correct intent before the second step.](examples/comparison/routed-centroid.svg)
+![Use MiniLM to find the closest topic center. Compare only the intent centers inside that topic.](examples/methods/routed-centroid.svg)
 
-Pick the closest topic center first. On S11 the wrong topic excludes the correct intent before the second step. [Back to results](#survey-comparison)
-
-### Routed top two
-
-![Within the selected topic, average the two best semantic matches per intent. S14 reaches Refund but still misses the specific event.](examples/comparison/routed-top-two.svg)
-
-Within the selected topic, average the two best semantic matches per intent. S14 reaches Refund but still misses the specific event. [Back to results](#survey-comparison)
-
-### Routed Qwen
-
-![Give Qwen the three definitions and examples in the chosen topic. It favors receipt even though S02 asks how long the wait was.](examples/comparison/routed-qwen.svg)
-
-Give Qwen the three definitions and examples in the chosen topic. It favors receipt even though S02 asks how long the wait was. [Back to results](#survey-comparison)
+Use MiniLM to find the closest topic center. Compare only the intent centers inside that topic. [Back to results](#survey-comparison)
 
 ### Routed hybrid centroid
 
-![Use the blend twice. V35 reaches Refund, then approval outscores processing time despite the 48-hour interval.](examples/comparison/routed-hybrid-centroid.svg)
+![Blend semantic and keyword similarities between the question and each topic’s centers. Repeat the blend for the intent centers in the chosen topic.](examples/methods/routed-hybrid-centroid.svg)
 
-Use the blend twice. V35 reaches Refund, then approval outscores processing time despite the 48-hour interval. [Back to results](#survey-comparison)
-
-### Routed hybrid top two
-
-![Choose the topic with the blended score. Inside Refund, the two strongest hybrid examples per intent put processing time first.](examples/comparison/routed-hybrid-top-two.svg)
-
-Choose the topic with the blended score. Inside Refund, the two strongest hybrid examples per intent put processing time first. [Back to results](#survey-comparison)
+Blend semantic and keyword similarities between the question and each topic’s centers. Repeat the blend for the intent centers in the chosen topic. [Back to results](#survey-comparison)
 
 ### Hybrid routing only
 
-![Use keywords only at the topic stage. On V28 they change the route from Delivery to Refund, then MiniLM selects processing time.](examples/comparison/hybrid-routing-only.svg)
+![Use keywords alongside MiniLM to choose the topic. Within that topic, compare only MiniLM intent centers.](examples/methods/hybrid-routing-only.svg)
 
-Use keywords only at the topic stage. On V28 they change the route from Delivery to Refund, then MiniLM selects processing time. [Back to results](#survey-comparison)
+Use keywords alongside MiniLM to choose the topic. Within that topic, compare only MiniLM intent centers. [Back to results](#survey-comparison)
+
+### Routed top two
+
+![Choose a topic by its MiniLM center. Within it, average the two closest seed similarities per intent.](examples/methods/routed-top-two.svg)
+
+Choose a topic by its MiniLM center. Within it, average the two closest seed similarities per intent. [Back to results](#survey-comparison)
+
+### Routed hybrid top two
+
+![Choose a topic with a blend of semantic and keyword similarities. Within it, average the two best blended seed scores per intent.](examples/methods/routed-hybrid-top-two.svg)
+
+Choose a topic with a blend of semantic and keyword similarities. Within it, average the two best blended seed scores per intent. [Back to results](#survey-comparison)
+
+### Routed Qwen
+
+![Select a topic using MiniLM. Give Qwen the question, definitions and examples for the remaining intents. Pick the label whose answer letter Qwen favors.](examples/methods/routed-qwen.svg)
+
+Select a topic using MiniLM. Give Qwen the question, definitions and examples for the remaining intents. Pick the label whose answer letter Qwen favors. [Back to results](#survey-comparison)
 
 <!-- comparison:end -->
 
 ## Reproduce the comparisons
 
-To refresh just the README table, downloadable CSV and diagrams from saved results, run `python -m experiments.reports.comparison`. This step uses the Python standard library and needs no model downloads.
+To rebuild the README summary, full results, CSV and diagrams from saved results, run `python -m experiments.reports.comparison`. This step uses the Python standard library and needs no model downloads.
 
 From the activated Python environment, run the scripts below to regenerate the reports. The first runs download MiniLM, TinyBERT and about 3 GB of Qwen weights. To check the saved results without downloading model weights, run only the final command.
 

@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
 from experiments.paths import EXAMPLES, ROOT
-from experiments.reports.comparison import END, OUTPUT, START, build, compare, read
+from experiments.reports.comparison import END, START, best_by_method, build, compare, read
 
 
 class ComparisonTests(unittest.TestCase):
@@ -17,20 +17,43 @@ class ComparisonTests(unittest.TestCase):
             directory = Path(tmp)
             body = build(directory)
             self.assertEqual(body, readme[readme.index(START):readme.index(END) + len(END)])
-            for path in directory.iterdir():
-                with self.subTest(path=path.name):
-                    self.assertEqual(path.read_bytes(), (OUTPUT / path.name).read_bytes())
+            full = (directory / "docs/ALL-RESULTS.md").read_text(encoding="utf-8")
+            self.assertEqual(len(re.findall(r"^\| \[", full, re.MULTILINE)), 56)
+            for path in directory.rglob("*"):
+                if path.is_file():
+                    relative = path.relative_to(directory)
+                    with self.subTest(path=relative):
+                        self.assertEqual(path.read_bytes(), (ROOT / relative).read_bytes())
         targets = re.findall(r"^\| \[.*?\]\(#([^)]*)\)", body, re.MULTILINE)
-        self.assertEqual(len(targets), 56)
+        self.assertEqual(len(targets), 16)
         self.assertEqual(len(set(targets)), 16)
         for target in set(targets):
             with self.subTest(method=target):
                 sections = re.split(r"^#{2,3} ", readme, flags=re.MULTILINE)
                 section, = [s for s in sections if s.splitlines()[0].lower().replace(" ", "-") == target]
                 image, = re.findall(r"!\[.+?\]\(([^)]+\.svg)\)", section)
+                if target != "agglomerative-clustering":
+                    self.assertEqual(image, f"examples/methods/{target}.svg")
                 tree = ElementTree.parse(ROOT / image)
                 self.assertIsNotNone(tree.find("{*}title"))
                 self.assertIsNotNone(tree.find("{*}desc"))
+
+    def test_selection_uses_survey_two_only(self):
+        runs = list(compare())
+        selected = best_by_method(runs)
+        self.assertEqual(len(selected), 16)
+        self.assertEqual(selected["Hybrid centroid"]["run"], "kw10%_flat_centroid")
+        self.assertEqual(selected["Hybrid clustering"]["run"], "cluster_kw20%_cut0.61")
+        self.assertEqual(selected["Routed hybrid centroid"]["run"], "kw20%_routed_centroid")
+        for method, winner in selected.items():
+            metric = "s2_accuracy" if winner["intents"] else "s2_pair_f1"
+            self.assertEqual(winner[metric], max(r[metric] for r in runs if r["method"] == method))
+        changed = best_by_method([
+            dict(r, s3_accuracy=1, s3_pair_f1=1) if r["run"] != selected[r["method"]]["run"]
+            else dict(r, s3_accuracy=0, s3_pair_f1=0) for r in runs
+        ])
+        for method in selected:
+            self.assertEqual(selected[method]["run"], changed[method]["run"])
 
     def test_scores(self):
         runs = {r["run"]: r for r in compare()}

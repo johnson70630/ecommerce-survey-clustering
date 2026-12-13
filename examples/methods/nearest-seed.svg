@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Nearest seed</title><desc>Embed the new question and every labeled example. The single closest example supplies its intent.</desc>
+<rect x="1" y="1" width="998" height="318" rx="14" fill="#ffffff" stroke="#dbe6e8"/>
+<rect x="22" y="17" width="6" height="26" rx="3" fill="#08735f" stroke="#08735f"/>
+<text x="42" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#17353d">Was the carton torn?</text>
+<text x="972" y="35" text-anchor="end" font-size="15" font-weight="700" fill="#47636d">NEAREST SEED</text>
+<path d="M22 59 H978" stroke="#dbe6e8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="236" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Labeled examples in embedding space</text>
+<text x="699" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">Copy the closest label</text>
+<path d="M244 214 L64 134" stroke="#96aeb7" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M244 214 L85 259" stroke="#96aeb7" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M244 214 L407 131" stroke="#96aeb7" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M244 214 L410 259" stroke="#96aeb7" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M244 214 L310 193" stroke="#08735f" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="64" cy="134" r="8" fill="#386ca0"/>
+<text x="64" y="119" text-anchor="middle" font-size="16" font-weight="400" fill="#47636d">Deadline</text>
+<circle cx="85" cy="259" r="8" fill="#386ca0"/>
+<text x="85" y="289" text-anchor="middle" font-size="16" font-weight="400" fill="#47636d">Delivery time</text>
+<circle cx="407" cy="131" r="8" fill="#386ca0"/>
+<text x="407" y="116" text-anchor="middle" font-size="16" font-weight="400" fill="#47636d">Approval</text>
+<circle cx="410" cy="259" r="8" fill="#386ca0"/>
+<text x="410" y="289" text-anchor="middle" font-size="16" font-weight="400" fill="#47636d">Receipt</text>
+<circle cx="310" cy="193" r="8" fill="#08735f"/>
+<text x="354" y="217" text-anchor="middle" font-size="16" font-weight="700" fill="#08735f">Packaging</text>
+<path d="M244 205 l9 9 -9 9 -9 -9Z" fill="#17353d"/>
+<text x="249" y="246" text-anchor="middle" font-size="16" font-weight="700" fill="#17353d">New question</text>
+<path d="M350 193 H508" stroke="#08735f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M504 188 l8 5 -8 5Z" fill="#08735f"/>
+<rect x="516" y="133" width="450" height="128" rx="12" fill="#e0f5ed" stroke="#08735f"/>
+<text x="741" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#08735f">Nearest example</text>
+<text x="741" y="197" text-anchor="middle" font-size="17" font-weight="400" fill="#17353d">“Was the outer packaging damaged when it arrived?”</text>
+<text x="741" y="236" text-anchor="middle" font-size="20" font-weight="700" fill="#08735f">Package condition</text>
+</svg>
