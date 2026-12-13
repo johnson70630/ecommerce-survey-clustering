@@ -33,13 +33,13 @@ SYSTEM = ("You classify eCommerce survey questions by the measurement they ask a
           "Select the best matching intent. Reply with only its letter.")
 
 
-def inputs():
+def inputs(survey: Path = SURVEY):
     original = load_pool()
     path = ROOT / "data/refund-time-seeds.csv"
     extra = load_questions(path).set_index("id")
     extra["group"] = pd.read_csv(path).set_index("id").group
     pool = pd.concat([original, extra])
-    test = load_questions(SURVEY).set_index("id")
+    test = load_questions(survey).set_index("id")
     texts = pd.concat([pool.question, test.question])
     if not texts.index.is_unique or texts.str.strip().str.casefold().duplicated().any():
         raise ValueError("Seeds and queries need distinct IDs and wording.")

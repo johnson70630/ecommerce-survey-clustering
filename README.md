@@ -6,7 +6,7 @@ The app embeds question wording with `all-MiniLM-L6-v2`, then groups questions u
 
 ![Merge tree for the 12 sample questions, with four merges below the dashed 0.30 cutoff](examples/merge-tree.svg)
 
-[Compare evaluation results](#second-survey-results) · [Explore the experiments](#explore-the-experiments)
+[Third survey results](#third-survey-results) · [Second survey results](#second-survey-results) · [Explore the experiments](#explore-the-experiments)
 
 ## Set up and run
 
@@ -52,13 +52,19 @@ The Streamlit app discovers groups from wording. The classification experiments 
 
 To contribute an independent judgment, fill in a copy of the [blind review sheet](data/second-survey/blind-review.csv) before opening the second-survey results.
 
+## Third survey results
+
+**Both methods that scored 18/18 on survey two scored 32/36 (88.9%) on fresh questions.** Each chose the correct topic for every question. They missed the same four specific intents. The flat hybrid centroid matched both on this survey.
+
+The [third survey comparison](THIRD-SURVEY.md) covers 56 fixed configurations. [Expand each run locally](examples/third-survey/index.html) to inspect its mistakes, or view the [metrics](examples/third-survey/metrics.csv) and [assignments](examples/third-survey/assignments.csv). The questions and reference labels were frozen before the run. Both surveys are synthetic.
+
 ## Second survey results
 
 **Hybrid topic routing corrected one more question, taking the centroid method from 17/18 to 18/18.** On S11, adding 20% keyword similarity moved the question from Delivery to Refund. MiniLM then selected *Refund processing time*. Applying the same blend directly to all six intent centroids gave 16/18.
 
 The available labels also mattered. With the original five intents, flat and routed MiniLM centroids each matched 15/18. Adding five synthetic examples for *Refund processing time* fixed S02 and S17 for both methods.
 
-All rows use the same [18 questions](data/second-survey/blind-review.csv) and [author labels](data/second-survey/author-key.csv). The earlier [7/7 nearest-seed result](SEED-EXPERIMENT.md) used a different test set from survey one. We had already studied survey two before writing the extra examples, so these results need validation on fresh questions.
+All rows use the same [18 questions](data/second-survey/blind-review.csv) and [author labels](data/second-survey/author-key.csv). The earlier [7/7 nearest-seed result](SEED-EXPERIMENT.md) used a different test set from survey one. We had already studied survey two before writing the extra examples, so we tested the same settings on [fresh questions](THIRD-SURVEY.md).
 
 - **Exact accuracy** counts correct intent names. **Macro F1** gives each of the six reference intents equal weight. With five available intents, three questions have no matching label and the accuracy ceiling is 15/18.
 - **Pair precision, recall and F1** measure which questions belong together across all 153 pairs. The reference groups contain 18 matching pairs. At the default cutoff of 0.30, clustering found just one of those pairs and made no incorrect merges.
