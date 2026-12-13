@@ -10,7 +10,7 @@ import streamlit as st
 
 from pipeline import DEFAULT_THRESHOLD, cluster_embeddings, embed_questions, load_questions
 
-SAMPLE = Path(__file__).parent / "data/questions.csv"
+SAMPLE = Path(__file__).parent / "data/first-survey/questions.csv"
 DISPLAY = {
     "suggested_group": "Model group",
     "id": "Question ID",

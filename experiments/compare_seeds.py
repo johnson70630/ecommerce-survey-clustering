@@ -9,9 +9,9 @@ import pandas as pd
 from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 from sklearn.metrics.pairwise import cosine_similarity
 
+from experiments.paths import FIRST
 from pipeline import cluster_embeddings, embed_questions, load_questions
 
-ROOT = Path(__file__).resolve().parent
 BASELINE_THRESHOLD = 0.30
 
 
@@ -40,8 +40,8 @@ def score_pairs(pairs: list[tuple[str, str]], expected: pd.Series, assigned: pd.
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--questions", type=Path, default=ROOT / "data/questions.csv")
-    parser.add_argument("--split", type=Path, default=ROOT / "data/seed-experiment.csv")
+    parser.add_argument("--questions", type=Path, default=FIRST / "questions.csv")
+    parser.add_argument("--split", type=Path, default=FIRST / "seed-experiment.csv")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     questions = load_questions(args.questions).set_index("id")

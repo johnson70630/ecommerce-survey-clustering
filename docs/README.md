@@ -1,0 +1,15 @@
+# Experiment guide
+
+[Run the demo](../README.md#set-up-and-run) or follow the studies in order. Run each guide’s commands from the repository root. Open the HTML files in a local checkout to use the interactive controls.
+
+| Study | Question | Saved walkthrough |
+| --- | --- | --- |
+| [1. Human expectations](MILESTONE-1.md) | Which questions measure the same event? | [First survey](../data/first-survey/questions.csv) |
+| [2. Thresholds](MILESTONE-3.md) | Which merges should a reviewer accept? | [Merge tree](../examples/first-survey/merge-explorer.html) |
+| [3. Nearest seed](SEED-EXPERIMENT.md) | Can one example per intent guide assignment? | [Seed similarities](../examples/first-survey/seed-explorer.html) |
+| [4. Second survey](SECOND-SURVEY.md) | How well do the groups transfer to new questions? | [Pair and intent metrics](../examples/second-survey/evaluation-explorer.html) |
+| [5. Hybrid search](HYBRID.md) | When do keyword overlap and reranking help? | [Score breakdown](../examples/reranking/hybrid-mechanics.html) |
+| [6. Few-shot classification](FEW-SHOT.md) | What changes with more examples? | [Compare five methods](../examples/few-shot/compare.html) |
+| [7. Hierarchy](HIERARCHY.md) | Does choosing a topic first improve accuracy? | [Trace a prediction](../examples/hierarchy/index.html) |
+| [8. Hybrid routing](HYBRID-ROUTING.md) | Where should the classifier use keywords? | [Compare keyword weights](../examples/hybrid-routing/index.html) |
+| [9. Third survey](THIRD-SURVEY.md) | Do the same settings work on another 36 questions? | [Compare 56 configurations](../examples/third-survey/index.html) |

@@ -1,6 +1,6 @@
 # Do keywords help with routing?
 
-[Open the offline comparison](examples/hybrid-routing/index.html) after cloning the repository. The default uses 80% MiniLM cosine similarity and 20% TF-IDF cosine similarity. Select **0%** to recover the embedding baselines, or change the question to inspect the selected examples.
+[Open the offline comparison](../examples/hybrid-routing/index.html) after cloning the repository. The default uses 80% MiniLM cosine similarity and 20% TF-IDF cosine similarity. Select **0%** to recover the embedding baselines, or change the question to inspect the selected examples.
 
 ## What stays fixed
 
@@ -35,11 +35,11 @@ All 18 correct means all 153 pair decisions also agree with the reference, inclu
 
 ## Reproduce
 
-After [setup](README.md#set-up-and-run), run these commands from the repository root.
+After [setup](../README.md#set-up-and-run), run these commands from the repository root.
 
 ```sh
-python evaluate_hybrid_routing.py
-python -m unittest test_hybrid_routing
+python -m experiments.evaluate_hybrid_routing
+python -m unittest tests.test_hybrid_routing
 ```
 
-[Metrics for 25 runs](examples/hybrid-routing/metrics.csv) · [Predictions by question](examples/hybrid-routing/assignments.csv) · [Score breakdown and seed IDs](examples/hybrid-routing/scores.csv) · [Evaluation code](evaluate_hybrid_routing.py)
+[Metrics for 25 runs](../examples/hybrid-routing/metrics.csv) · [Predictions by question](../examples/hybrid-routing/assignments.csv) · [Score breakdown and seed IDs](../examples/hybrid-routing/scores.csv) · [Evaluation code](../experiments/evaluate_hybrid_routing.py)

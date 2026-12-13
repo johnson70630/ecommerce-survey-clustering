@@ -8,12 +8,13 @@ from sentence_transformers import CrossEncoder
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from compare_seeds import ROOT, score_pairs
-from evaluate_second_survey import SURVEY
+from experiments.compare_seeds import score_pairs
+from experiments.evaluate_second_survey import SURVEY
+from experiments.paths import EXAMPLES, FIRST
 from pipeline import cluster_embeddings, embed_questions, load_questions
 
 RERANKER = "cross-encoder/stsb-TinyBERT-L4"
-OUTPUT = ROOT / "examples/reranking"
+OUTPUT = EXAMPLES / "reranking"
 
 
 def retrieve(questions: pd.Series, seeds: pd.Series) -> tuple[pd.DataFrame, np.ndarray]:
@@ -50,8 +51,8 @@ def winners(scores: pd.DataFrame, column: str) -> pd.Series:
 
 
 def main() -> None:
-    original = load_questions(ROOT / "data/questions.csv").set_index("id")
-    split = pd.read_csv(ROOT / "data/seed-experiment.csv").set_index("id")
+    original = load_questions(FIRST / "questions.csv").set_index("id")
+    split = pd.read_csv(FIRST / "seed-experiment.csv").set_index("id")
     labels = split.loc[split.role == "seed", "group"]
     seeds = original.loc[labels.index, "question"]
     questions = load_questions(SURVEY).set_index("id").question

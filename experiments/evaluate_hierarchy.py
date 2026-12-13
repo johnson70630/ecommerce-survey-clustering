@@ -10,12 +10,13 @@ from sklearn.metrics import f1_score
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import normalize
 
-from compare_seeds import ROOT, score_pairs
-from evaluate_few_shot import load_pool
-from evaluate_second_survey import SURVEY
+from experiments.compare_seeds import score_pairs
+from experiments.evaluate_few_shot import load_pool
+from experiments.evaluate_second_survey import SURVEY
+from experiments.paths import EXAMPLES, SEEDS, TEMPLATES
 from pipeline import embed_questions, load_questions
 
-OUTPUT = ROOT / "examples/hierarchy"
+OUTPUT = EXAMPLES / "hierarchy"
 LLM = "Qwen/Qwen2.5-1.5B-Instruct"
 REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 EXTRA = "Refund processing time"
@@ -35,7 +36,7 @@ SYSTEM = ("You classify eCommerce survey questions by the measurement they ask a
 
 def inputs(survey: Path = SURVEY):
     original = load_pool()
-    path = ROOT / "data/refund-time-seeds.csv"
+    path = SEEDS / "refund-time-seeds.csv"
     extra = load_questions(path).set_index("id")
     extra["group"] = pd.read_csv(path).set_index("id").group
     pool = pd.concat([original, extra])
@@ -145,7 +146,7 @@ def assess(rows, truth, count):
 def build_report(output: Path) -> None:
     """Rebuild the local replay from the recorded model outputs without inference."""
     payload = (output / "traces.json").read_text(encoding="utf-8")
-    template = (ROOT / "hierarchy_template.html").read_text(encoding="utf-8")
+    template = (TEMPLATES / "hierarchy_template.html").read_text(encoding="utf-8")
     report = template.replace("{{DATA}}", payload.replace("<", r"\u003c"))
     (output / "index.html").write_text(report, encoding="utf-8")
 

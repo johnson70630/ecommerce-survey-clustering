@@ -6,7 +6,8 @@ from itertools import product
 import pandas as pd
 from sklearn.metrics import classification_report
 
-from compare_seeds import ROOT, suggest_groups
+from experiments.compare_seeds import suggest_groups
+from experiments.paths import FIRST
 from pipeline import embed_questions, load_questions
 
 
@@ -15,8 +16,8 @@ def main() -> None:
     parser.add_argument("assignments", help="assignments.csv from evaluate_second_survey.py")
     args = parser.parse_args()
     test = pd.read_csv(args.assignments, dtype={"id": str}, keep_default_na=False).set_index("id")
-    first = load_questions(ROOT / "data/questions.csv").set_index("id")
-    split = pd.read_csv(ROOT / "data/seed-experiment.csv").set_index("id")
+    first = load_questions(FIRST / "questions.csv").set_index("id")
+    split = pd.read_csv(FIRST / "seed-experiment.csv").set_index("id")
     texts = pd.concat([first.question, test.question])
     vectors = pd.DataFrame(embed_questions(texts.tolist()), index=texts.index)
 

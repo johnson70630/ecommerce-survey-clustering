@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from experiments.paths import TEMPLATES
+
 METHODS = {
     "centroid": ("Centroid", "Average the normalized seed vectors, then compare the question with that mean using cosine similarity."),
     "nearest": ("Nearest seed", "Use the largest cosine similarity within each group."),
@@ -83,7 +85,7 @@ def build_report(output: Path, pool: pd.DataFrame, evidence: list[dict]) -> None
         ].to_dict("index"),
         "totals": metrics.reset_index()[["shots", "method", "correct"]].to_dict("records"),
     }
-    template = Path(__file__).with_name("few_shot_template.html").read_text(encoding="utf-8")
+    template = (TEMPLATES / "few_shot_template.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     report = template.replace("{{DATA}}", payload.replace("<", r"\u003c"))
     (output / "compare.html").write_text(report, encoding="utf-8")

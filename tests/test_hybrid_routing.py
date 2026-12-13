@@ -7,8 +7,8 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 
-from evaluate_hierarchy import OUTPUT as PREVIOUS
-from evaluate_hybrid_routing import OUTPUT, TOPIC, WEIGHTS, best_two, term_vectors
+from experiments.evaluate_hierarchy import OUTPUT as PREVIOUS
+from experiments.evaluate_hybrid_routing import OUTPUT, TOPIC, WEIGHTS, best_two, term_vectors
 
 
 class HybridRoutingTests(unittest.TestCase):

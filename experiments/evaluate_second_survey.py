@@ -7,16 +7,16 @@ from pathlib import Path
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score
 
-from compare_seeds import BASELINE_THRESHOLD, score_pairs, suggest_groups
+from experiments.compare_seeds import BASELINE_THRESHOLD, score_pairs, suggest_groups
+from experiments.paths import DATA, FIRST
 from pipeline import cluster_embeddings, embed_questions, load_questions
 
-ROOT = Path(__file__).resolve().parent
-SURVEY = ROOT / "data/second-survey/blind-review.csv"
+SURVEY = DATA / "second-survey/blind-review.csv"
 
 
 def frozen_predictions(questions: pd.DataFrame) -> pd.DataFrame:
-    first = load_questions(ROOT / "data/questions.csv").set_index("id")
-    split = pd.read_csv(ROOT / "data/seed-experiment.csv").set_index("id")
+    first = load_questions(FIRST / "questions.csv").set_index("id")
+    split = pd.read_csv(FIRST / "seed-experiment.csv").set_index("id")
     seeds = split.loc[split.role == "seed", "group"]
     if not questions.index.intersection(seeds.index).empty:
         raise ValueError("Seed and test question IDs must be distinct.")

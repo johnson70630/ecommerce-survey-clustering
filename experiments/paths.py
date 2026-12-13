@@ -1,0 +1,10 @@
+"""Shared locations for experiment inputs, saved runs and offline templates."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+FIRST = DATA / "first-survey"
+SEEDS = DATA / "seeds"
+EXAMPLES = ROOT / "examples"
+TEMPLATES = Path(__file__).resolve().parent / "reports" / "templates"

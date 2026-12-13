@@ -8,12 +8,13 @@ from sklearn.cluster import AgglomerativeClustering
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from compare_seeds import ROOT, score_pairs
-from evaluate_second_survey import SURVEY
+from experiments.compare_seeds import score_pairs
+from experiments.evaluate_second_survey import SURVEY
+from experiments.paths import EXAMPLES, FIRST
 from pipeline import embed_questions, load_questions
 
 WEIGHTS = (0.0, 0.1, 0.2, 0.3, 0.5, 1.0)
-OUTPUT = ROOT / "examples/hybrid-clustering"
+OUTPUT = EXAMPLES / "hybrid-clustering"
 
 
 def similarities(questions: pd.Series, vectors: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -47,9 +48,9 @@ def calibrate(scores: tuple[np.ndarray, np.ndarray], weight: float, reference: p
 
 
 def main() -> None:
-    first = load_questions(ROOT / "data/questions.csv").set_index("id")
+    first = load_questions(FIRST / "questions.csv").set_index("id")
     second = load_questions(SURVEY).set_index("id")
-    split = pd.read_csv(ROOT / "data/seed-experiment.csv").set_index("id")
+    split = pd.read_csv(FIRST / "seed-experiment.csv").set_index("id")
     vectors = embed_questions([*first.question, *second.question])
     development = similarities(first.question, vectors[:len(first)])
     cutoffs = {w: calibrate(development, w, split.loc[first.index, "group"]) for w in WEIGHTS}

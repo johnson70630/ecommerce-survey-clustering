@@ -4,19 +4,19 @@ The demo starts at **0.30**. On the 19 labeled pairs, it made zero incorrect mer
 
 ## Expected decisions
 
-[Pair labels](data/labeled_pairs.csv) encode the Milestone 1 judgments for every pair within delivery timing, package condition, and refunds. Ten pairs should group together and nine should stay separate. The labels serve as a reference when scoring suggestions. Cross-topic pairs are outside this evaluation.
+[Pair labels](../data/first-survey/labeled_pairs.csv) encode the Milestone 1 judgments for every pair within delivery timing, package condition, and refunds. Ten pairs should group together and nine should stay separate. The labels serve as a reference when scoring suggestions. Cross-topic pairs are outside this evaluation.
 
 ## Actual run
 
 From the repository root, run the evaluator in the pipeline's Python environment.
 
 ```sh
-python evaluate.py data/questions.csv data/labeled_pairs.csv --report metrics > examples/threshold-metrics.csv
+python -m experiments.evaluate_thresholds data/first-survey/questions.csv data/first-survey/labeled_pairs.csv --report metrics > examples/first-survey/threshold-metrics.csv
 ```
 
-The evaluator encodes all 12 questions once. At each threshold it clusters the full set, then checks whether the two IDs in each labeled pair received the same group. The default `--report pairs` shows the expected decision, actual decision and outcome for each pair. [Recorded pair decisions](examples/threshold-evaluation.csv)
+The evaluator encodes all 12 questions once. At each threshold it clusters the full set, then checks whether the two IDs in each labeled pair received the same group. The default `--report pairs` shows the expected decision, actual decision and outcome for each pair. [Recorded pair decisions](../examples/first-survey/threshold-evaluation.csv)
 
-Each row in the metrics CSV counts true positives (TP, correctly grouped), false positives (FP, incorrect merges), false negatives (FN, missed matches), and true negatives (TN, correctly separate). Precision is TP / (TP + FP), recall is TP / (TP + FN), and F1 is 2TP / (2TP + FP + FN). The evaluator reports zero for a metric with a zero denominator. [Metrics for all 51 thresholds](examples/threshold-metrics.csv)
+Each row in the metrics CSV counts true positives (TP, correctly grouped), false positives (FP, incorrect merges), false negatives (FN, missed matches), and true negatives (TN, correctly separate). Precision is TP / (TP + FP), recall is TP / (TP + FN), and F1 is 2TP / (2TP + FP + FN). The evaluator reports zero for a metric with a zero denominator. [Metrics for all 51 thresholds](../examples/first-survey/threshold-metrics.csv)
 
 | Tested thresholds (step 0.01) | Incorrect merges | Missed matches | Correct out of 19 | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -2,9 +2,10 @@
 
 import csv
 from html import escape
-from pathlib import Path
 
-DEFAULT = Path(__file__).parent / "examples/third-survey"
+from experiments.paths import EXAMPLES
+
+DEFAULT = EXAMPLES / "third-survey"
 PRIMARY = ("kw20%_routed_centroid", "kw20%_hybrid_route_only")
 LABELS = {
     "nearest_seed": "Nearest seed", "hybrid_seed": "Hybrid, one seed",

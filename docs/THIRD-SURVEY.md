@@ -2,13 +2,13 @@
 
 Both previous winners matched **32 of 36 intent labels (88.9%)**. No classifier scored higher. The two routers picked the correct broad topic, Delivery or Refund, for all 36 questions. A flat hybrid centroid made exactly the same predictions, so choosing a topic first added no correct answers on this survey.
 
-[Open the comparison locally](examples/third-survey/index.html) · [All metrics](examples/third-survey/metrics.csv) · [Every prediction](examples/third-survey/assignments.csv) · [Scores at 20% keyword weight](examples/third-survey/routing-scores.csv)
+[Open the comparison locally](../examples/third-survey/index.html) · [All metrics](../examples/third-survey/metrics.csv) · [Every prediction](../examples/third-survey/assignments.csv) · [Scores at 20% keyword weight](../examples/third-survey/routing-scores.csv)
 
 ## Test design
 
-The [blank review sheet](data/third-survey/blind-review.csv) contains 36 synthetic questions with unique wording and answer scales. Each of the six intents has six questions. The same author wrote the questions and the [reference key](data/third-survey/author-key.csv). To review independently, fill out a copy of the blank sheet before opening the key or inspecting the mistakes.
+The [blank review sheet](../data/third-survey/blind-review.csv) contains 36 synthetic questions with unique wording and answer scales. Each of the six intents has six questions. The same author wrote the questions and the [reference key](../data/third-survey/author-key.csv). To review independently, fill out a copy of the blank sheet before opening the key or inspecting the mistakes.
 
-The [test plan and file hashes](data/third-survey/frozen.json) were committed before running the models. The evaluator produces every prediction before loading the key. It reuses survey two's examples, prompts, thresholds and weights. The two primary methods use five examples per intent and combine 80% MiniLM with 20% TF-IDF to choose a topic. One also uses that blend for intent selection. The other uses MiniLM alone for that step.
+The [test plan and file hashes](../data/third-survey/frozen.json) were committed before running the models. The evaluator produces every prediction before loading the key. It reuses survey two's examples, prompts, thresholds and weights. The two primary methods use five examples per intent and combine 80% MiniLM with 20% TF-IDF to choose a topic. One also uses that blend for intent selection. The other uses MiniLM alone for that step.
 
 ## Selected results
 
@@ -48,10 +48,10 @@ The small synthetic sample leaves uncertainty about real survey performance. An 
 
 ## Reproduce
 
-Use the [project environment](README.md#set-up-and-run). The first command downloads any uncached MiniLM, TinyBERT and Qwen weights and regenerates the comparison. The second rebuilds the HTML from the saved files alone. The tests check the saved results without running inference.
+Use the [project environment](../README.md#set-up-and-run). The first command downloads any uncached MiniLM, TinyBERT and Qwen weights and regenerates the comparison. The second rebuilds the HTML from the saved files alone. The tests check the saved results without running inference.
 
 ```sh
-python evaluate_third_survey.py
-python third_survey_report.py
+python -m experiments.evaluate_third_survey
+python -m experiments.reports.third_survey_report
 python -m unittest discover -v
 ```

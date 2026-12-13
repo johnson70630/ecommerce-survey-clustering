@@ -10,10 +10,11 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import f1_score
 from sklearn.metrics.pairwise import cosine_similarity
 
-from compare_seeds import ROOT, score_pairs
-from evaluate_hierarchy import SURVEY, TOPIC, centroid_scores, inputs
+from experiments.compare_seeds import score_pairs
+from experiments.evaluate_hierarchy import SURVEY, TOPIC, centroid_scores, inputs
+from experiments.paths import EXAMPLES, TEMPLATES
 
-OUTPUT = ROOT / "examples/hybrid-routing"
+OUTPUT = EXAMPLES / "hybrid-routing"
 WEIGHTS = (0.0, 0.1, 0.2, 0.3, 0.5)
 
 
@@ -92,7 +93,7 @@ def build_report(output, pool):
         **{name: pd.read_csv(output / f"{name}.csv", keep_default_na=False).to_dict("records")
            for name in ("scores", "assignments", "metrics")},
     }
-    template = (ROOT / "hybrid_routing_template.html").read_text(encoding="utf-8")
+    template = (TEMPLATES / "hybrid_routing_template.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     report = template.replace("{{DATA}}", payload.replace("<", r"\u003c"))
     (output / "index.html").write_text(report, encoding="utf-8")

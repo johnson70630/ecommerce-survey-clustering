@@ -12,21 +12,22 @@ from sklearn.metrics import f1_score
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import normalize
 
-from compare_seeds import ROOT, score_pairs
-from evaluate_reranking import RERANKER
-from evaluate_second_survey import SURVEY
-from few_shot_report import build_report
+from experiments.compare_seeds import score_pairs
+from experiments.evaluate_reranking import RERANKER
+from experiments.evaluate_second_survey import SURVEY
+from experiments.paths import EXAMPLES, FIRST, SEEDS
+from experiments.reports.few_shot_report import build_report
 from pipeline import embed_questions, load_questions
 
-OUTPUT = ROOT / "examples/few-shot"
+OUTPUT = EXAMPLES / "few-shot"
 REVIEW_MARGIN = 0.05
 
 
 def load_pool() -> pd.DataFrame:
     """Keep the original seed first within each group, followed by the other Qs and Fs."""
-    first = load_questions(ROOT / "data/questions.csv").set_index("id")
-    split = pd.read_csv(ROOT / "data/seed-experiment.csv").set_index("id")
-    extra_path = ROOT / "data/few-shot-extra.csv"
+    first = load_questions(FIRST / "questions.csv").set_index("id")
+    split = pd.read_csv(FIRST / "seed-experiment.csv").set_index("id")
+    extra_path = SEEDS / "few-shot-extra.csv"
     extra = load_questions(extra_path).set_index("id")
     extra["group"] = pd.read_csv(extra_path).set_index("id")["group"]
     first = first.join(split, validate="one_to_one")

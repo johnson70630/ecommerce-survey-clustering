@@ -4,17 +4,17 @@ import json
 import re
 import unittest
 from itertools import combinations
-from tempfile import TemporaryDirectory
 from pathlib import Path
 from shutil import copyfile
-
-from third_survey_report import build_report
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
 
-from evaluate_third_survey import OUTPUT, ROOT, frozen_file
-from evaluate_hierarchy import TOPIC
+from experiments.evaluate_hierarchy import TOPIC
+from experiments.evaluate_third_survey import OUTPUT, frozen_file
+from experiments.paths import DATA
+from experiments.reports.third_survey_report import build_report
 
 
 class ThirdSurveyTests(unittest.TestCase):
@@ -37,9 +37,9 @@ class ThirdSurveyTests(unittest.TestCase):
             return {re.sub(r"\W+", "", q.casefold()) for q in frame.question}
 
         old = set()
-        for file in ["questions.csv", "few-shot-extra.csv", "refund-time-seeds.csv",
+        for file in ["first-survey/questions.csv", "seeds/few-shot-extra.csv", "seeds/refund-time-seeds.csv",
                      "second-survey/blind-review.csv"]:
-            old.update(wording(pd.read_csv(ROOT / "data" / file)))
+            old.update(wording(pd.read_csv(DATA / file)))
         self.assertEqual(len(wording(blind) - old), 36)
 
     def test_metrics(self):

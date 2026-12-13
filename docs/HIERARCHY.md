@@ -1,12 +1,12 @@
 # Does routing help classify survey questions?
 
-[Open the four-step walkthrough locally](examples/hierarchy/index.html) to compare the same 18 questions through three paths. The saved view works offline. Choose **Original 5** or **Expanded 6** at any step.
+[Open the four-step walkthrough locally](../examples/hierarchy/index.html) to compare the same 18 questions through three paths. The saved view works offline. Choose **Original 5** or **Expanded 6** at any step.
 
 **Adding the missing intent helped both centroid methods.** They made identical predictions with the expanded set. The LLM missed six questions after receiving the right topic and one after receiving the wrong topic.
 
 ## What went into the comparison
 
-Each method sees the original wording. Answer scales and the reference key stay out of the inputs. The [five-example pool](FEW-SHOT.md) has 25 questions. Its three Delivery intents cover deadlines, elapsed time and package condition. Refund covers approval and receipt. The expanded set adds [five synthetic examples](data/refund-time-seeds.csv) for refund processing time, changing both the available labels and the Refund topic centroid. Each reference intent belongs to exactly one topic.
+Each method sees the original wording. Answer scales and the reference key stay out of the inputs. The [five-example pool](FEW-SHOT.md) has 25 questions. Its three Delivery intents cover deadlines, elapsed time and package condition. Refund covers approval and receipt. The expanded set adds [five synthetic examples](../data/seeds/refund-time-seeds.csv) for refund processing time, changing both the available labels and the Refund topic centroid. Each reference intent belongs to exactly one topic.
 
 1. **Flat centroid** scores all available intent centroids against the question with cosine similarity. We infer its topic from the winning label for evaluation.
 2. **Routed centroid** first compares the question to the two topic centroids. Only intent centroids in the winning topic can win. All centroids are means of normalized MiniLM seed embeddings. A topic uses all seeds in that topic.
@@ -37,13 +37,13 @@ The evaluation counts each mistake once. First count missing labels, then incorr
 
 ## Reproduce
 
-Use the Python environment in the [README](README.md). The recorded run used Transformers 5.27.0 and PyTorch 2.15.0. The first model run downloads MiniLM and about 3 GB of Qwen weights. Qwen runs locally on CPU in float32. The model revision, instructions, prompts and predictions are in the [saved traces](examples/hierarchy/traces.json).
+Use the Python environment in the [README](../README.md). The recorded run used Transformers 5.27.0 and PyTorch 2.15.0. The first model run downloads MiniLM and about 3 GB of Qwen weights. Qwen runs locally on CPU in float32. The model revision, instructions, prompts and predictions are in the [saved traces](../examples/hierarchy/traces.json).
 
 ```sh
-python evaluate_hierarchy.py
-python -m unittest test_hierarchy test_few_shot
+python -m experiments.evaluate_hierarchy
+python -m unittest tests.test_hierarchy tests.test_few_shot
 ```
 
-To regenerate only the offline page from the recorded data, run `python -c "from evaluate_hierarchy import OUTPUT, build_report; build_report(OUTPUT)"`.
+To regenerate only the offline page from the recorded data, run `python -c "from experiments.evaluate_hierarchy import OUTPUT, build_report; build_report(OUTPUT)"`.
 
-[Metrics CSV](examples/hierarchy/metrics.csv) · [Predictions CSV](examples/hierarchy/assignments.csv) · [Evaluation code](evaluate_hierarchy.py)
+[Metrics CSV](../examples/hierarchy/metrics.csv) · [Predictions CSV](../examples/hierarchy/assignments.csv) · [Evaluation code](../experiments/evaluate_hierarchy.py)

@@ -4,9 +4,9 @@ A Python and Streamlit demo for finding survey questions that may measure the sa
 
 The app embeds question wording with `all-MiniLM-L6-v2`, then groups questions using cosine distance and complete-linkage agglomerative clustering. In the 12-question sample, a **0.30 distance cutoff** accepts four merges and leaves **eight groups**, including four singletons. The green branches show those four merges.
 
-![Merge tree for the 12 sample questions, with four merges below the dashed 0.30 cutoff](examples/merge-tree.svg)
+![Merge tree for the 12 sample questions, with four merges below the dashed 0.30 cutoff](examples/first-survey/merge-tree.svg)
 
-[Third survey results](#third-survey-results) · [Second survey results](#second-survey-results) · [Explore the experiments](#explore-the-experiments)
+[Repository guide](#repository-guide) · [Third survey results](#third-survey-results) · [Second survey results](#second-survey-results) · [Explore the experiments](#explore-the-experiments)
 
 ## Set up and run
 
@@ -23,7 +23,22 @@ streamlit run app.py
 
 Open the local URL printed by Streamlit. The first run needs internet access to download the embedding model. Subsequent runs reuse the cached model, and question encoding runs locally on the CPU. [Model on Hugging Face](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 
-The app opens with 12 sample questions. To try your own, upload a CSV with columns `id`, `question`, and `answer_scale`. Use a unique text ID for each question and fill in all three fields. [Sample CSV](data/questions.csv)
+The app opens with 12 sample questions. To try your own, upload a CSV with columns `id`, `question`, and `answer_scale`. Use a unique text ID for each question and fill in all three fields. [Sample CSV](data/first-survey/questions.csv)
+
+## Repository guide
+
+| Where | What you can do |
+| --- | --- |
+| [app.py](app.py) · [pipeline.py](pipeline.py) | Review groups in Streamlit or run the CSV pipeline from a terminal. |
+| [data/](data/) | Find [survey one](data/first-survey/), [survey two](data/second-survey/), [survey three](data/third-survey/) and [extra labeled examples](data/seeds/). |
+| [docs/](docs/) | Start with [what belongs in a cluster](docs/MILESTONE-1.md), then follow the experiments in order. |
+| [experiments/](experiments/) | Reproduce evaluations and build offline pages with the [report templates](experiments/reports/templates/). |
+| [examples/](examples/) | Open saved walkthroughs locally or inspect predictions, scores and review exports on GitHub. |
+| [tests/](tests/) | Verify saved results and local links with `python -m unittest discover -v`. |
+
+Run commands from the repository root. The sample CSV now lives in `data/first-survey/`. Evaluation scripts use Python module names, for example `python -m experiments.evaluate_hybrid`.
+
+To print the sample assignments without opening Streamlit, run `python pipeline.py data/first-survey/questions.csv`.
 
 ## Worked example
 
@@ -40,15 +55,15 @@ The Streamlit app discovers groups from wording. The classification experiments 
 
 | Question | Walkthrough | Evidence |
 | --- | --- | --- |
-| Which questions merge when the cutoff changes? | [Step through the merge tree](examples/merge-explorer.html) | [Threshold evaluation](MILESTONE-3.md) |
-| Which labeled example wins for each new question? | [Inspect all five seed similarities](examples/seed-explorer.html) | [Seven held-out assignments](SEED-EXPERIMENT.md) |
-| How do both methods perform on a second survey? | [Explore the metric calculations](examples/evaluation-explorer.html) | [Second-survey comparison](SECOND-SURVEY.md) |
-| Does keyword overlap improve clustering? | [Compare six keyword weights](HYBRID.md#hybrid-clustering) | [Clustering scores](examples/hybrid-clustering/metrics.csv) |
-| How do keyword matches and embeddings combine? | [Adjust the weights and inspect TinyBERT](examples/hybrid-mechanics.html) | [Follow one question through both models](HYBRID.md#how-the-scores-work) |
-| When does the reranker change a correct answer? | [Replay retrieval and reranking](examples/reranking-explorer.html) | [Worked example and results](HYBRID.md#hybrid-retrieval-and-reranking) |
-| Do more labeled examples help? | [Compare all five methods with 1, 3 and 5 examples](examples/few-shot/compare.html) | [Five methods and their results](FEW-SHOT.md) |
-| Does choosing a topic first help? | [Trace three classification paths](examples/hierarchy/index.html) | [Routing and intent errors](HIERARCHY.md) |
-| Where do keywords help in a six-intent classifier? | [Change the keyword weight and trace the route](examples/hybrid-routing/index.html) | [Hybrid routing comparison](HYBRID-ROUTING.md) |
+| Which questions merge when the cutoff changes? | [Step through the merge tree](examples/first-survey/merge-explorer.html) | [Threshold evaluation](docs/MILESTONE-3.md) |
+| Which labeled example wins for each new question? | [Inspect all five seed similarities](examples/first-survey/seed-explorer.html) | [Seven held-out assignments](docs/SEED-EXPERIMENT.md) |
+| How do both methods perform on a second survey? | [Explore the metric calculations](examples/second-survey/evaluation-explorer.html) | [Second-survey comparison](docs/SECOND-SURVEY.md) |
+| Does keyword overlap improve clustering? | [Compare six keyword weights](docs/HYBRID.md#hybrid-clustering) | [Clustering scores](examples/hybrid-clustering/metrics.csv) |
+| How do keyword matches and embeddings combine? | [Adjust the weights and inspect TinyBERT](examples/reranking/hybrid-mechanics.html) | [Follow one question through both models](docs/HYBRID.md#how-the-scores-work) |
+| When does the reranker change a correct answer? | [Replay retrieval and reranking](examples/reranking/reranking-explorer.html) | [Worked example and results](docs/HYBRID.md#hybrid-retrieval-and-reranking) |
+| Do more labeled examples help? | [Compare all five methods with 1, 3 and 5 examples](examples/few-shot/compare.html) | [Five methods and their results](docs/FEW-SHOT.md) |
+| Does choosing a topic first help? | [Trace three classification paths](examples/hierarchy/index.html) | [Routing and intent errors](docs/HIERARCHY.md) |
+| Where do keywords help in a six-intent classifier? | [Change the keyword weight and trace the route](examples/hybrid-routing/index.html) | [Hybrid routing comparison](docs/HYBRID-ROUTING.md) |
 
 To contribute an independent judgment, fill in a copy of the [blind review sheet](data/second-survey/blind-review.csv) before opening the second-survey results.
 
@@ -56,7 +71,7 @@ To contribute an independent judgment, fill in a copy of the [blind review sheet
 
 **Both methods that scored 18/18 on survey two scored 32/36 (88.9%) on fresh questions.** Each chose the correct topic for every question. They missed the same four specific intents. The flat hybrid centroid matched both on this survey.
 
-The [third survey comparison](THIRD-SURVEY.md) covers 56 fixed configurations. [Expand each run locally](examples/third-survey/index.html) to inspect its mistakes, or view the [metrics](examples/third-survey/metrics.csv) and [assignments](examples/third-survey/assignments.csv). The questions and reference labels were frozen before the run. Both surveys are synthetic.
+The [third survey comparison](docs/THIRD-SURVEY.md) covers 56 fixed configurations. [Expand each run locally](examples/third-survey/index.html) to inspect its mistakes, or view the [metrics](examples/third-survey/metrics.csv) and [assignments](examples/third-survey/assignments.csv). The questions and reference labels were frozen before the run. Both surveys are synthetic.
 
 ## Second survey results
 
@@ -64,12 +79,12 @@ The [third survey comparison](THIRD-SURVEY.md) covers 56 fixed configurations. [
 
 The available labels also mattered. With the original five intents, flat and routed MiniLM centroids each matched 15/18. Adding five synthetic examples for *Refund processing time* fixed S02 and S17 for both methods.
 
-All rows use the same [18 questions](data/second-survey/blind-review.csv) and [author labels](data/second-survey/author-key.csv). The earlier [7/7 nearest-seed result](SEED-EXPERIMENT.md) used a different test set from survey one. We had already studied survey two before writing the extra examples, so we tested the same settings on [fresh questions](THIRD-SURVEY.md).
+All rows use the same [18 questions](data/second-survey/blind-review.csv) and [author labels](data/second-survey/author-key.csv). The earlier [7/7 nearest-seed result](docs/SEED-EXPERIMENT.md) used a different test set from survey one. We had already studied survey two before writing the extra examples, so we tested the same settings on [fresh questions](docs/THIRD-SURVEY.md).
 
 - **Exact accuracy** counts correct intent names. **Macro F1** gives each of the six reference intents equal weight. With five available intents, three questions have no matching label and the accuracy ceiling is 15/18.
 - **Pair precision, recall and F1** measure which questions belong together across all 153 pairs. The reference groups contain 18 matching pairs. At the default cutoff of 0.30, clustering found just one of those pairs and made no incorrect merges.
 - **Dashes** mark inapplicable or undefined values. Clustering produces numbered groups. The keywords-only run grouped no pairs, so precision is undefined.
-- **Hybrid classifiers** use 80% MiniLM and 20% TF-IDF wherever they blend scores. [See all 25 routing runs](HYBRID-ROUTING.md#what-changed) for the effect of changing the keyword weight.
+- **Hybrid classifiers** use 80% MiniLM and 20% TF-IDF wherever they blend scores. [See all 25 routing runs](docs/HYBRID-ROUTING.md#what-changed) for the effect of changing the keyword weight.
 
 | Method | Intents | Seeds per intent | Exact accuracy | Macro F1 | Pair precision | Pair recall | Pair F1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -113,17 +128,18 @@ All rows use the same [18 questions](data/second-survey/blind-review.csv) and [a
 - **Retrieval.** Hybrid scores blend 80% MiniLM cosine with 20% TF-IDF cosine. The first TinyBERT run reranked the top three seeds overall. The later runs averaged TinyBERT scores for up to two hybrid matches per intent. With one seed per intent, the later setup scored all five seeds. [Retrieval predictions](examples/reranking/assignments.csv)
 - **Few-shot classification.** A centroid averages normalized seed vectors before computing cosine similarity. Top-2 averages the two highest scores within each intent. With one seed, both cosine methods reduce to nearest seed. The table shows fixed seed sets. [Few-shot metrics](examples/few-shot/metrics.csv) · [Alternate seed sets](examples/few-shot/seed-choices.csv)
 - **Routing.** A topic centroid chooses Delivery or Refund. Only intents within that topic reach the second stage. With six intents, the router sent S11 to Delivery. Of the 17 correctly routed questions, the centroid matched all 17 labels and Qwen2.5-1.5B-Instruct matched 11. [Routing metrics](examples/hierarchy/metrics.csv) · [Per-question decisions](examples/hierarchy/assignments.csv)
-- **Hybrid routing.** The routed hybrid centroid uses keywords to choose both the topic and the intent. The final row uses keywords only for the topic. [Compare weights from 0% to 50%](HYBRID-ROUTING.md) · [All metrics](examples/hybrid-routing/metrics.csv)
+- **Hybrid routing.** The routed hybrid centroid uses keywords to choose both the topic and the intent. The final row uses keywords only for the topic. [Compare weights from 0% to 50%](docs/HYBRID-ROUTING.md) · [All metrics](examples/hybrid-routing/metrics.csv)
 
-### Reproduce the comparison
+## Reproduce the comparisons
 
 From the activated Python environment, run the scripts below to regenerate the reports. The first runs download MiniLM, TinyBERT and about 3 GB of Qwen weights. To check the saved results without downloading model weights, run only the final command.
 
 ```sh
-python evaluate_hybrid.py
-python evaluate_reranking.py
-python evaluate_few_shot.py
-python evaluate_hierarchy.py
-python evaluate_hybrid_routing.py
+python -m experiments.evaluate_hybrid
+python -m experiments.evaluate_reranking
+python -m experiments.evaluate_few_shot
+python -m experiments.evaluate_hierarchy
+python -m experiments.evaluate_hybrid_routing
+python -m experiments.evaluate_third_survey
 python -m unittest discover -v
 ```

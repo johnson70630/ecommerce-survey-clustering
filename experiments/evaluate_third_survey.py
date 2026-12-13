@@ -8,22 +8,23 @@ from pathlib import Path
 import pandas as pd
 from sklearn.metrics import f1_score
 
-import evaluate_few_shot as few
-import evaluate_hierarchy as hierarchy
-import evaluate_hybrid as clustering
-import evaluate_hybrid_routing as routing
-import evaluate_reranking as retrieval
-from compare_seeds import ROOT, score_pairs
+from experiments import evaluate_few_shot as few
+from experiments import evaluate_hierarchy as hierarchy
+from experiments import evaluate_hybrid as clustering
+from experiments import evaluate_hybrid_routing as routing
+from experiments import evaluate_reranking as retrieval
+from experiments.compare_seeds import score_pairs
+from experiments.paths import DATA, EXAMPLES
+from experiments.reports.third_survey_report import build_report
 from pipeline import cluster_embeddings
-from third_survey_report import build_report
 
-DATA = ROOT / "data/third-survey"
-OUTPUT = ROOT / "examples/third-survey"
+SURVEY_DIR = DATA / "third-survey"
+OUTPUT = EXAMPLES / "third-survey"
 
 
 def frozen_file(name: str) -> Path:
-    path = DATA / name
-    plan = json.loads((DATA / "frozen.json").read_text())
+    path = SURVEY_DIR / name
+    plan = json.loads((SURVEY_DIR / "frozen.json").read_text())
     digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     if digest != plan["sha256"][name]:
         raise ValueError(f"{name} differs from the frozen third survey")
@@ -31,7 +32,7 @@ def frozen_file(name: str) -> Path:
 
 
 def baseline(folder):
-    return pd.read_csv(ROOT / "examples" / folder / "metrics.csv")
+    return pd.read_csv(EXAMPLES / folder / "metrics.csv")
 
 
 def fixed_runs(pool, test, vectors, output):
