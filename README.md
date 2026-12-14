@@ -219,11 +219,7 @@ Select a topic using MiniLM. Give Qwen the question, definitions and examples fo
 
 <!-- diagrams:end -->
 
-## To do
+## What can we improve?
 
-- [ ] **Test intent definitions in hybrid centroid classification.** Embed each intent’s definition and combine its similarity to the question with the existing seed and keyword scores. Compare against the current baseline on fresh questions, especially those that distinguish refund approval, receipt and processing time.
-- [ ] **Add hard negative examples for each intent.** Choose questions that sound similar but measure different events. For example, “Was your refund approved?” is a hard negative for *Refund received*. Test whether these examples reduce confusion between related intents.
-- [x] **Freeze [survey four](data/fourth-survey/) before scoring.** The 120 questions and separate reference key are frozen, with 20 questions per intent. Keep this set out of example selection and tuning.
-- [x] **Run the [MiniLM benchmark](docs/FOURTH-SURVEY.md).** All 59 configurations used the same 120 questions.
-- [x] **[Compare embedding models](docs/EMBEDDINGS.md).** Replay survey four with OpenAI embeddings and fixed settings.
-- [x] **[Compare classifiers](docs/CLASSIFIERS.md).** Keep the OpenAI topic routes and prompts fixed for Qwen and GPT-5.4 mini.
+- **Intent definitions.** Embed each intent’s definition and include its similarity to the question in the hybrid centroid score. Does defining *Refund approval* as the retailer’s decision help distinguish it from the customer receiving the money?
+- **Hard negatives.** Give each intent examples of similar questions that belong elsewhere. For *Refund received*, “Was your refund approved?” is a hard negative because approval can happen before the money arrives.

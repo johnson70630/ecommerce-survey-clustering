@@ -577,14 +577,11 @@ We replayed the 56 existing configurations plus three fixed-count clustering bas
 
 With all six labels available, the saved OpenAI topic router was correct for every question. Changing the classifier from Qwen to GPT-5.4 mini raised exact matches from 64 to 119. [Follow W105 and inspect the remaining error](CLASSIFIERS.md#follow-two-decisions).
 
-## Next experiments
+## What can we improve?
 
-### 16. Test whether definitions clarify the boundaries
+The [remaining error on W011](CLASSIFIERS.md#follow-two-decisions) illustrates how easily refund approval and receipt can be confused. Two ideas remain untested in the hybrid centroid classifier.
 
-These items are planned and remain on hold. They have no reported scores.
+1. **Intent definitions.** The language models already saw short definitions in their prompts. We could also embed each definition and combine its similarity to the question with the existing centroid and keyword scores. For example, *Refund processing time* measures the interval between issuing a refund and the funds becoming available.
+2. **Hard negatives.** Pair an intent with examples that share its vocabulary but measure a different event. For *Refund processing time*, “How many days did the refund take?” fits. “Was your refund approved?” and “Did the money reach your account?” are hard negatives. We could test whether lowering the score for close matches to these examples reduces confusion.
 
-1. **Embed intent definitions.** Describe the measurement explicitly. For example, refund processing time measures the interval from authorization or issuance to the customer receiving the money. Compare the question with that definition and combine the signal with the existing centroid and keyword scores. Qwen already saw short definitions in its prompt. Here the definitions would become vectors in the centroid classifier.
-2. **Add hard negatives.** For *Refund processing time*, “How many days did the refund take?” is a positive example. “Was your refund approved?” and “Did the money reach your account?” are related questions that belong elsewhere. Test whether using these exclusions reduces confusion.
-3. **Validate on [survey four](../data/fourth-survey/README.md).** The 120 questions and reference labels are frozen. Keep the sample out of tuning and example selection. Compare the baseline, the baseline with definitions and the version with both definitions and hard negatives. Measure accuracy, macro F1 and pair F1. Independent review would strengthen the reference labels.
-
-[Track the TODOs](../README.md#to-do) · [Reproduce the experiments](../README.md#reproduce-the-comparisons) · [Return to the project](../README.md)
+[What can we improve?](../README.md#what-can-we-improve) · [Reproduce the experiments](../README.md#reproduce-the-comparisons) · [Return to the project](../README.md)
