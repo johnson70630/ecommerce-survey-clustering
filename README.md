@@ -2,7 +2,7 @@
 
 A Python and Streamlit demo for finding survey questions that may measure the same thing. “Did your order arrive on time?” and “Was your delivery late?” both ask about a delivery deadline, even though a **Yes** answer means opposite things. A reviewer can inspect wording and answer scales before naming a group, splitting it, or marking a duplicate.
 
-[Full experiment walkthrough](docs/WALKTHROUGH.md) · [Compare both surveys](#survey-comparison) · [See each method](#how-each-method-works) · [Run the demo](#set-up-and-run) · [Repository guide](#repository-guide)
+[Full experiment walkthrough](docs/WALKTHROUGH.md) · [Compare surveys](#survey-comparison) · [See each method](#how-each-method-works) · [Run the demo](#set-up-and-run) · [Repository guide](#repository-guide)
 
 ## Unsupervised clustering
 
@@ -88,37 +88,38 @@ The Streamlit app discovers groups from wording. The classification experiments 
 | Does choosing a topic first help? | [Trace three classification paths](examples/hierarchy/index.html) | [Routing and intent errors](docs/HIERARCHY.md) |
 | Where do keywords help in a six-intent classifier? | [Change the keyword weight and trace the route](examples/hybrid-routing/index.html) | [Hybrid routing comparison](docs/HYBRID-ROUTING.md) |
 | Did the best methods repeat their scores on fresh questions? | [Inspect the 56 runs](examples/third-survey/index.html) | [Third survey study](docs/THIRD-SURVEY.md) |
+| How do the same methods handle 120 questions? | [Survey four benchmark](docs/FOURTH-SURVEY.md) | [Review predictions](examples/fourth-survey/review.csv) · [All 59 runs](examples/fourth-survey/metrics.csv) |
 
 ## Survey comparison
 
 [Clustering benchmarks](docs/UNSUPERVISED.md) · [Original 56 runs](docs/ALL-RESULTS.md) · [Original metrics CSV](examples/comparison/metrics.csv) · [Inspect errors locally](examples/third-survey/index.html)
 
-**One configuration per method.** We selected the highest accuracy on survey two (S2, 18 questions) and show that same configuration on survey three (S3, 36 questions). Both surveys are synthetic. For clustering, which produces numbered groups, we used pair F1. [How we resolved ties](docs/ALL-RESULTS.md#selection-rule)
+**One configuration per method.** We selected the highest accuracy on survey two (S2, 18 questions) and kept that configuration for survey three (S3, 36 questions) and [survey four](docs/FOURTH-SURVEY.md) (S4, 120 questions). All surveys are synthetic. For clustering, which produces numbered groups, we used pair F1. [How we resolved ties](docs/ALL-RESULTS.md#selection-rule)
 
 Select a method to see how it groups questions. **Intents × seeds** means labels × examples per label. Five-label methods lack *Refund processing time*, so their accuracy ceiling is 83.3%. Keyword weight is the share of TF-IDF wherever a method blends it with MiniLM. Clustering stops at a distance cutoff or a target group count (k). The agglomerative row uses complete linkage. The app still defaults to 0.30.
 
 <!-- comparison:start -->
 
-| Method | Intents × seeds | Keywords / stopping rule | S2 accuracy | S3 accuracy | Pair F1 · S2 → S3 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [Agglomerative clustering](#agglomerative-clustering) | — | 0% / k=6 | — | — | 0.522 → 0.532 |
-| [Average linkage](#average-linkage) | — | 0% / k=6 | — | — | 0.522 → 0.452 |
-| [K-means](#k-means) | — | 0% / k=6 | — | — | 0.486 → 0.450 |
-| [Hybrid clustering](#hybrid-clustering) | — | 20% / 0.61 | — | — | 0.429 → 0.369 |
-| [Nearest seed](#nearest-seed) | 5 × 1 | 0% | 14/18 (77.8%) | 25/36 (69.4%) | 0.696 → 0.537 |
-| [Hybrid retrieval](#hybrid-retrieval) | 5 × 1 | 20% | 12/18 (66.7%) | 24/36 (66.7%) | 0.522 → 0.512 |
-| [Global reranking](#global-reranking) | 5 × 1 | 20% | 8/18 (44.4%) | 21/36 (58.3%) | 0.222 → 0.425 |
-| [Per-intent reranking](#per-intent-reranking) | 5 × 5 | 20% | 12/18 (66.7%) | 28/36 (77.8%) | 0.500 → 0.689 |
-| [Flat centroid](#flat-centroid) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.714 |
-| [Hybrid centroid](#hybrid-centroid) | 6 × 5 | 10% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.714 |
-| [Top two](#top-two) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.707 |
-| [Hybrid top two](#hybrid-top-two) | 6 × 5 | 20% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.707 |
-| [Routed centroid](#routed-centroid) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.714 |
-| [Routed hybrid centroid](#routed-hybrid-centroid) | 6 × 5 | 20% | **18/18 (100.0%)** | 32/36 (88.9%) | 1.000 → 0.761 |
-| [Hybrid routing only](#hybrid-routing-only) | 6 × 5 | 20% | **18/18 (100.0%)** | 32/36 (88.9%) | 1.000 → 0.761 |
-| [Routed top two](#routed-top-two) | 6 × 5 | 0% | 16/18 (88.9%) | 30/36 (83.3%) | 0.737 → 0.659 |
-| [Routed hybrid top two](#routed-hybrid-top-two) | 6 × 5 | 20% | 17/18 (94.4%) | 31/36 (86.1%) | 0.865 → 0.707 |
-| [Routed Qwen](#routed-qwen) | 5 × 5 | 0% | 12/18 (66.7%) | 28/36 (77.8%) | 0.582 → 0.685 |
+| Method | Intents × seeds | Keywords / stopping rule | S2 accuracy | S3 accuracy | S4 accuracy | Pair F1 · S2 → S3 → S4 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Agglomerative clustering](#agglomerative-clustering) | — | 0% / k=6 | — | — | — | 0.522 → 0.532 → 0.507 |
+| [Average linkage](#average-linkage) | — | 0% / k=6 | — | — | — | 0.522 → 0.452 → 0.521 |
+| [K-means](#k-means) | — | 0% / k=6 | — | — | — | 0.486 → 0.450 → 0.583 |
+| [Hybrid clustering](#hybrid-clustering) | — | 20% / 0.61 | — | — | — | 0.429 → 0.369 → 0.217 |
+| [Nearest seed](#nearest-seed) | 5 × 1 | 0% | 14/18 (77.8%) | 25/36 (69.4%) | 79/120 (65.8%) | 0.696 → 0.537 → 0.524 |
+| [Hybrid retrieval](#hybrid-retrieval) | 5 × 1 | 20% | 12/18 (66.7%) | 24/36 (66.7%) | 74/120 (61.7%) | 0.522 → 0.512 → 0.481 |
+| [Global reranking](#global-reranking) | 5 × 1 | 20% | 8/18 (44.4%) | 21/36 (58.3%) | 69/120 (57.5%) | 0.222 → 0.425 → 0.459 |
+| [Per-intent reranking](#per-intent-reranking) | 5 × 5 | 20% | 12/18 (66.7%) | 28/36 (77.8%) | 79/120 (65.8%) | 0.500 → 0.689 → 0.529 |
+| [Flat centroid](#flat-centroid) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 101/120 (84.2%) | 0.865 → 0.714 → 0.711 |
+| [Hybrid centroid](#hybrid-centroid) | 6 × 5 | 10% | 17/18 (94.4%) | 31/36 (86.1%) | 97/120 (80.8%) | 0.865 → 0.714 → 0.663 |
+| [Top two](#top-two) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 104/120 (86.7%) | 0.865 → 0.707 → 0.751 |
+| [Hybrid top two](#hybrid-top-two) | 6 × 5 | 20% | 17/18 (94.4%) | 31/36 (86.1%) | 103/120 (85.8%) | 0.865 → 0.707 → 0.751 |
+| [Routed centroid](#routed-centroid) | 6 × 5 | 0% | 17/18 (94.4%) | 31/36 (86.1%) | 100/120 (83.3%) | 0.865 → 0.714 → 0.696 |
+| [Routed hybrid centroid](#routed-hybrid-centroid) | 6 × 5 | 20% | **18/18 (100.0%)** | 32/36 (88.9%) | 98/120 (81.7%) | 1.000 → 0.761 → 0.680 |
+| [Hybrid routing only](#hybrid-routing-only) | 6 × 5 | 20% | **18/18 (100.0%)** | 32/36 (88.9%) | 100/120 (83.3%) | 1.000 → 0.761 → 0.696 |
+| [Routed top two](#routed-top-two) | 6 × 5 | 0% | 16/18 (88.9%) | 30/36 (83.3%) | 103/120 (85.8%) | 0.737 → 0.659 → 0.740 |
+| [Routed hybrid top two](#routed-hybrid-top-two) | 6 × 5 | 20% | 17/18 (94.4%) | 31/36 (86.1%) | 100/120 (83.3%) | 0.865 → 0.707 → 0.704 |
+| [Routed Qwen](#routed-qwen) | 5 × 5 | 0% | 12/18 (66.7%) | 28/36 (77.8%) | 72/120 (60.0%) | 0.582 → 0.685 → 0.562 |
 
 ## How each method works
 
@@ -230,6 +231,7 @@ python -m experiments.evaluate_few_shot
 python -m experiments.evaluate_hierarchy
 python -m experiments.evaluate_hybrid_routing
 python -m experiments.evaluate_third_survey
+python -m experiments.evaluate_fourth_survey
 python -m experiments.reports.comparison
 python -m unittest discover -v
 ```
@@ -239,4 +241,5 @@ python -m unittest discover -v
 - [ ] **Test intent definitions in hybrid centroid classification.** Embed each intent’s definition and combine its similarity to the question with the existing seed and keyword scores. Compare against the current baseline on fresh questions, especially those that distinguish refund approval, receipt and processing time.
 - [ ] **Add hard negative examples for each intent.** Choose questions that sound similar but measure different events. For example, “Was your refund approved?” is a hard negative for *Refund received*. Test whether these examples reduce confusion between related intents.
 - [x] **Freeze [survey four](data/fourth-survey/) before scoring.** The 120 questions and separate reference key are frozen, with 20 questions per intent. Keep this set out of example selection and tuning.
-- [ ] **Finish with a shared model benchmark.** Run every applicable method on the same held-out fourth survey. Compare MiniLM with OpenAI embeddings, then compare local and OpenAI classifiers separately. Freeze settings first and record quality, latency and cost.
+- [x] **Run the [MiniLM benchmark](docs/FOURTH-SURVEY.md).** All 59 configurations used the same 120 questions.
+- [ ] **Compare embedding models and classifiers.** Compare MiniLM with OpenAI embeddings on survey four, then compare local and OpenAI classifiers separately. Freeze settings first and record quality, latency and cost.

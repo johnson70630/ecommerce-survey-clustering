@@ -22,12 +22,12 @@ SURVEY_DIR = DATA / "third-survey"
 OUTPUT = EXAMPLES / "third-survey"
 
 
-def frozen_file(name: str) -> Path:
-    path = SURVEY_DIR / name
-    plan = json.loads((SURVEY_DIR / "frozen.json").read_text())
+def frozen_file(name: str, directory: Path = SURVEY_DIR) -> Path:
+    path = directory / name
+    plan = json.loads((directory / "frozen.json").read_text())
     digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     if digest != plan["sha256"][name]:
-        raise ValueError(f"{name} differs from the frozen third survey")
+        raise ValueError(f"{name} differs from the frozen input in {directory}")
     return path
 
 

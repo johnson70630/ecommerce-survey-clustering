@@ -14,7 +14,7 @@ We began with **clustering**, where the model discovers groups. Once we supplied
 | [Few-shot classification](#few-shot-classification) | Same 18 | How should we combine several examples per category? |
 | [Hierarchical classification](#hierarchical-classification) | Same 18 | Does choosing a topic first help? |
 | [Survey three](#survey-three) | 36 | Do the two perfect 20% hybrid routing runs repeat? |
-| [Survey four](../data/fourth-survey/README.md) | 120 · frozen | Can definitions and hard negatives help on a fresh survey? Evaluation is [planned](#next-experiments). |
+| [Survey four](FOURTH-SURVEY.md) | 120 · frozen | How do all 59 MiniLM configurations compare on the same questions? |
 
 **How to read the evidence.** All surveys are synthetic. The author supplied the reference labels. The tables report saved runs. The method diagrams use “Was the carton torn?” to illustrate the structure and show only a subset of the competing intents. Open linked HTML files in a local checkout for interactive controls. The diagrams and CSVs are readable directly on GitHub.
 
@@ -563,6 +563,10 @@ flowchart TD
 | How much can we trust a perfect result? | The original 7/7 and later 18/18 came from small samples. New wording exposed errors in both cases. |
 
 The main change was how we used the same embeddings. We moved from comparing every question with other questions to representing known categories with examples, then controlling which categories could compete. **The remaining uncertainty is how these choices transfer to real surveys with independent human labels.**
+
+## Survey four
+
+We replayed the 56 existing configurations plus three fixed-count clustering baselines. K-means led unsupervised clustering with pair F1 of 0.583. With five examples per intent, Top two matched 104 of 120 reference labels. The two hybrid routing configurations that got 18/18 on survey two matched 98 and 100 labels. [See the benchmark and two questions where Top two and centroid disagreed](FOURTH-SURVEY.md).
 
 ## Next experiments
 

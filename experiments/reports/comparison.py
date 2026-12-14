@@ -183,8 +183,9 @@ def fixed_count_runs():
 
 
 def overview(rows):
-    yield "| Method | Intents × seeds | Keywords / stopping rule | S2 accuracy | S3 accuracy | Pair F1 · S2 → S3 |"
-    yield "| --- | ---: | ---: | ---: | ---: | ---: |"
+    fourth = {r["run"]: r for r in read(EXAMPLES / "fourth-survey/metrics.csv")}
+    yield "| Method | Intents × seeds | Keywords / stopping rule | S2 accuracy | S3 accuracy | S4 accuracy | Pair F1 · S2 → S3 → S4 |"
+    yield "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"
     for row in rows:
         name = row["method"]
         link = name.lower().replace(" ", "-")
@@ -192,9 +193,13 @@ def overview(rows):
         setting = f"{keyword_weight(row)}%"
         if not row["intents"]:
             setting += " / " + row["setting"].split()[-1]
-        pair = f"{row['s2_pair_f1']:.3f} → {row['s3_pair_f1']:.3f}"
+        result = fourth[row["run"]]
+        exact = "—"
+        if row["intents"]:
+            exact = f"{result['correct']}/{result['questions']} ({float(result['accuracy']):.1%})"
+        pair = f"{row['s2_pair_f1']:.3f} → {row['s3_pair_f1']:.3f} → {float(result['pair_f1']):.3f}"
         yield (f"| [{name}](#{link}) | {size} | {setting} | {accuracy(row, 's2')} | "
-               f"{accuracy(row, 's3')} | {pair} |")
+               f"{accuracy(row, 's3')} | {exact} | {pair} |")
 
 
 def build(root=ROOT):
