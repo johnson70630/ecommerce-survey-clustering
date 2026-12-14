@@ -21,14 +21,21 @@ class LocalLinkTests(unittest.TestCase):
     def check_links(self, page, targets):
         for target in targets:
             url = urlsplit(target)
-            if url.scheme or url.netloc or not url.path:
+            if url.scheme or url.netloc:
                 continue
             with self.subTest(page=page.relative_to(ROOT), link=target):
-                path = (page.parent / unquote(url.path)).resolve()
+                path = (page.parent / unquote(url.path)).resolve() if url.path else page
                 self.assertTrue(path.is_relative_to(ROOT) and path.exists(), path)
+                if url.fragment and path.suffix == ".md":
+                    headings = re.findall(r"^#+ (.+)$", path.read_text(encoding="utf-8"), re.MULTILINE)
+                    anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+                    self.assertIn(unquote(url.fragment), anchors)
 
     def test_guides(self):
-        for page in [ROOT / "README.md", *(ROOT / "docs").rglob("*.md")]:
+        guides = [ROOT / "README.md"]
+        for directory in ("docs", "data", "examples", "experiments"):
+            guides.extend((ROOT / directory).rglob("*.md"))
+        for page in guides:
             self.check_links(page, re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")))
 
     def test_walkthroughs(self):

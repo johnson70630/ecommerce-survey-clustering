@@ -24,7 +24,7 @@ class UnsupervisedTests(unittest.TestCase):
         self.assertEqual(len(metrics), 12)
         self.assertEqual(len(assignments), 66)
         controls = {
-            "S1": ("worked-review/model-suggestions.csv", "suggested_group"),
+            "S1": ("first-survey/worked-review/model-suggestions.csv", "suggested_group"),
             "S2": ("second-survey/assignments.csv", "clustering_0.30"),
             "S3": ("third-survey/assignments.csv", "cluster_default"),
         }

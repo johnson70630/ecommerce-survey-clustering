@@ -10,11 +10,11 @@ import numpy as np
 import requests
 
 from experiments import evaluate_fourth_survey as survey
-from experiments.paths import EXAMPLES, ROOT
+from experiments.paths import FOURTH_RESULTS, ROOT
 
 MODEL = "text-embedding-3-large"
 DIMENSIONS = 3072
-OUTPUT = EXAMPLES / "fourth-survey-openai"
+OUTPUT = FOURTH_RESULTS / "openai"
 CACHE = ROOT / ".embedding-cache"
 
 

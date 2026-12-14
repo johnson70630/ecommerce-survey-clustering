@@ -2,7 +2,7 @@
 
 **Hybrid centroid went from 97 to 113 correct answers out of 120.** The classifier kept five examples per intent and 10% keyword weight. With OpenAI embeddings it fixed 17 errors and introduced one. **K-means** had the largest gain among the four clustering methods selected on survey two. Its pair F1 rose from 0.583 to 0.879.
 
-[Compare all 59 runs](../examples/fourth-survey-openai/comparison.csv) · [See changed labels and wording](../examples/fourth-survey-openai/changes.csv) · [MiniLM predictions](../examples/fourth-survey/predictions.csv) · [OpenAI predictions](../examples/fourth-survey-openai/predictions.csv)
+[Compare all 59 runs](../examples/fourth-survey/comparison.csv) · [See changed labels and wording](../examples/fourth-survey/changes.csv) · [MiniLM predictions](../examples/fourth-survey/minilm/predictions.csv) · [OpenAI predictions](../examples/fourth-survey/openai/predictions.csv)
 
 We ran both encoders on the same [120 frozen survey questions](../data/fourth-survey/README.md). These are synthetic questions with AI-authored reference labels. Independent human review is pending. The [survey two selection rule](ALL-RESULTS.md#selection-rule) determined which configuration represents each method below. We kept every seed, cutoff, keyword weight, random state, TinyBERT reranker and routed Qwen prompt rule fixed. The Streamlit app still defaults to MiniLM.
 
@@ -47,7 +47,7 @@ Across the 49 classification configurations, 45 improved in accuracy, three tied
 
 ## Two questions that changed
 
-The hybrid centroid score is 0.9 × embedding cosine similarity + 0.1 × TF-IDF cosine similarity. To reproduce these numbers, use the semantic and keyword columns from the [MiniLM](../examples/fourth-survey/routing-scores.csv) and [OpenAI](../examples/fourth-survey-openai/routing-scores.csv) files. Their precomputed hybrid column uses 20% keywords for the routing experiment.
+The hybrid centroid score is 0.9 × embedding cosine similarity + 0.1 × TF-IDF cosine similarity. To reproduce these numbers, use the semantic and keyword columns from the [MiniLM](../examples/fourth-survey/minilm/routing-scores.csv) and [OpenAI](../examples/fourth-survey/openai/routing-scores.csv) files. Their precomputed hybrid column uses 20% keywords for the routing experiment.
 
 **W047** asks “For your on-time delivery, was the shipping carton in one piece when you received it?” The question measures package condition.
 
@@ -63,7 +63,7 @@ The hybrid centroid score is 0.9 × embedding cosine similarity + 0.1 × TF-IDF 
 | Refund received | 0.251 | 0.650 | **0.610** | 0.524 | 0.497 |
 | Refund approval | 0.537 | 0.614 | 0.606 | 0.500 | **0.504** |
 
-Six of the seven OpenAI hybrid centroid misses were refund receipt questions classified as approval. The other was W034, which mentioned carton damage while asking whether delivery was on schedule. Filter the [changes file](../examples/fourth-survey-openai/changes.csv) to `kw10%_flat_centroid` for the individual switches. The [review file](../examples/fourth-survey-openai/review.csv) also includes unchanged predictions.
+Six of the seven OpenAI hybrid centroid misses were refund receipt questions classified as approval. The other was W034, which mentioned carton damage while asking whether delivery was on schedule. Filter the [changes file](../examples/fourth-survey/changes.csv) to `kw10%_flat_centroid` for the individual switches. The [review file](../examples/fourth-survey/openai/review.csv) also includes unchanged predictions.
 
 ## Reproduce the comparison
 
@@ -71,6 +71,7 @@ Use the [project environment](../README.md#set-up-and-run). The saved comparison
 
 ```sh
 python -m experiments.reports.embedding_comparison
+python -m experiments.reports.comparison
 python -m unittest discover
 ```
 
@@ -80,6 +81,7 @@ To repeat inference, set `OPENAI_API_KEY` in the environment or the Git-ignored 
 python -m experiments.evaluate_fourth_survey
 python -m experiments.evaluate_openai
 python -m experiments.reports.embedding_comparison
+python -m experiments.reports.comparison
 ```
 
 The original [MiniLM baseline](FOURTH-SURVEY.md) was published at `dc1f582`. Replaying the shared code reproduced all 7,080 MiniLM predictions. We compared MiniLM’s 384 dimensions with [text-embedding-3-large](https://developers.openai.com/api/docs/guides/embeddings/) at its default 3,072 dimensions. This tests a change of model, so the gain cannot be attributed to vector length alone.

@@ -10,11 +10,11 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from experiments.compare_seeds import score_pairs
 from experiments.evaluate_second_survey import SURVEY
-from experiments.paths import EXAMPLES, FIRST
+from experiments.paths import FIRST, SECOND_RESULTS
 from pipeline import embed_questions, load_questions
 
 WEIGHTS = (0.0, 0.1, 0.2, 0.3, 0.5, 1.0)
-OUTPUT = EXAMPLES / "hybrid-clustering"
+OUTPUT = SECOND_RESULTS / "hybrid-clustering"
 
 
 def similarities(questions: pd.Series, vectors: np.ndarray) -> tuple[np.ndarray, np.ndarray]:

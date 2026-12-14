@@ -11,12 +11,12 @@ from experiments.compare_seeds import score_pairs
 from experiments.evaluate_hierarchy import INTENTS, inputs
 from experiments.evaluate_third_survey import fixed_runs, frozen_file
 from experiments.evaluate_unsupervised import cluster_methods
-from experiments.paths import DATA, EXAMPLES
+from experiments.paths import DATA, FOURTH_RESULTS
 from experiments.reports.comparison import best_by_method, compare, fixed_count_runs
 from pipeline import MODEL_NAME, embed_questions
 
 SURVEY = DATA / "fourth-survey"
-OUTPUT = EXAMPLES / "fourth-survey"
+OUTPUT = FOURTH_RESULTS / "minilm"
 
 
 def predict(output: Path, *, encoder=embed_questions) -> pd.DataFrame:

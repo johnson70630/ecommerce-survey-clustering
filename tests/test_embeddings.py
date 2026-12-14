@@ -10,6 +10,7 @@ import pandas as pd
 
 from experiments import evaluate_openai as api
 from experiments.evaluate_reranking import retrieve
+from experiments.paths import FOURTH_RESULTS
 from experiments.reports.embedding_comparison import changed_labels, comparison
 
 
@@ -49,10 +50,10 @@ class EmbeddingTests(unittest.TestCase):
         self.assertEqual(scores.embedding.tolist(), [1, 0])
 
     def test_saved_comparison(self):
-        saved = pd.read_csv(api.OUTPUT / "comparison.csv", index_col="run")
+        saved = pd.read_csv(FOURTH_RESULTS / "comparison.csv", index_col="run")
         results = comparison()
         pd.testing.assert_frame_equal(saved, results, check_dtype=False)
-        changes = pd.read_csv(api.OUTPUT / "changes.csv", index_col="id")
+        changes = pd.read_csv(FOURTH_RESULTS / "changes.csv", index_col="id")
         pd.testing.assert_frame_equal(changes, changed_labels(results))
         for outcome in ("fixed", "lost"):
             totals = changes[changes.outcome == outcome].groupby("run").size()

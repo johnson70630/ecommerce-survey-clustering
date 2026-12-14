@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from experiments.paths import EXAMPLES
+from experiments.paths import FOURTH_RESULTS
 
-BASELINE = EXAMPLES / "fourth-survey"
-OPENAI = EXAMPLES / "fourth-survey-openai"
+BASELINE = FOURTH_RESULTS / "minilm"
+OPENAI = FOURTH_RESULTS / "openai"
 SETTINGS = ["method", "intents", "seeds", "setting", "selected", "questions"]
 SCORES = ["groups", "singletons", "correct", "accuracy", "macro_f1", "pair_precision",
           "pair_recall", "pair_f1", "ari"]
@@ -73,8 +73,8 @@ def changed_labels(rows: pd.DataFrame) -> pd.DataFrame:
 
 def build() -> None:
     rows = comparison()
-    rows.convert_dtypes().to_csv(OPENAI / "comparison.csv")
-    changed_labels(rows).to_csv(OPENAI / "changes.csv")
+    rows.convert_dtypes().to_csv(FOURTH_RESULTS / "comparison.csv")
+    changed_labels(rows).to_csv(FOURTH_RESULTS / "changes.csv")
     fields = ["method", "minilm_correct", "openai_correct", "accuracy_delta_pp",
               "fixed", "lost", "minilm_pair_f1", "openai_pair_f1"]
     print(rows.loc[rows.selected, fields].round(4).to_string())

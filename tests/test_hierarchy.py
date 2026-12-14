@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from experiments.evaluate_hierarchy import METHODS, OUTPUT, TOPIC
-from experiments.paths import EXAMPLES
+from experiments.paths import SECOND_RESULTS
 
 
 class HierarchyTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class HierarchyTests(unittest.TestCase):
         html = (OUTPUT / "index.html").read_text()
         payload = html.split('id="payload">')[1].split("</script>")[0]
         self.assertEqual(json.loads(payload), self.traces)
-        previous = pd.read_csv(EXAMPLES / "few-shot/assignments.csv")
+        previous = pd.read_csv(SECOND_RESULTS / "few-shot/assignments.csv")
         baseline = previous.query("shots == 5 and method == 'centroid'").set_index("id")
         self.assertEqual(baseline.predicted.to_dict(), self.rows.loc[5].flat.to_dict())
         self.assertEqual(len(self.rows), 36)

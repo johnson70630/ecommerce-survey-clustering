@@ -1,8 +1,8 @@
 # How many examples does a group need?
 
-[Compare all five methods](../examples/few-shot/compare.html) on the same question. Choose S14 with five examples to see why the centroid and the top two similarities produce different labels. Select a method, then a group to inspect the highlighted evidence and calculation. The survey total counts correct names across all 18 questions.
+[Compare all five methods](../examples/second-survey/few-shot/compare.html) on the same question. Choose S14 with five examples to see why the centroid and the top two similarities produce different labels. Select a method, then a group to inspect the highlighted evidence and calculation. The survey total counts correct names across all 18 questions.
 
-[Compare example counts locally](../examples/few-shot/centroid.html). Choose a method and a question, then expand **Show contributing seeds**. The three columns use 1, 3 and 5 examples per group. The bars show scores within the selected method.
+[Compare example counts locally](../examples/second-survey/few-shot/centroid.html). Choose a method and a question, then expand **Show contributing seeds**. The three columns use 1, 3 and 5 examples per group. The bars show scores within the selected method.
 
 ## Follow S09
 
@@ -24,11 +24,11 @@ The pool combines [12 questions from survey one](../data/first-survey/questions.
 
 | Method | 1 example | 3 examples | 5 examples | Pair F1 at 5 |
 | --- | ---: | ---: | ---: | ---: |
-| [Nearest seed](../examples/few-shot/nearest.html) | 14/18 | 13/18 | 13/18 | 0.596 |
-| [Centroid](../examples/few-shot/centroid.html) | 14/18 | 14/18 | 15/18 | 0.800 |
-| [Average of top two cosines](../examples/few-shot/top_two.html) | 14/18 | 13/18 | 14/18 | 0.696 |
-| [Average of top two hybrid scores](../examples/few-shot/hybrid.html) | 12/18 | 11/18 | 14/18 | 0.696 |
-| [TinyBERT on hybrid selections](../examples/few-shot/reranked.html) | 6/18 | 11/18 | 12/18 | 0.500 |
+| [Nearest seed](../examples/second-survey/few-shot/nearest.html) | 14/18 | 13/18 | 13/18 | 0.596 |
+| [Centroid](../examples/second-survey/few-shot/centroid.html) | 14/18 | 14/18 | 15/18 | 0.800 |
+| [Average of top two cosines](../examples/second-survey/few-shot/top_two.html) | 14/18 | 13/18 | 14/18 | 0.696 |
+| [Average of top two hybrid scores](../examples/second-survey/few-shot/hybrid.html) | 12/18 | 11/18 | 14/18 | 0.696 |
+| [TinyBERT on hybrid selections](../examples/second-survey/few-shot/reranked.html) | 6/18 | 11/18 | 12/18 | 0.500 |
 
 For every seed selection, fit TF-IDF on the selected seeds alone and blend 80% embedding cosine with 20% keyword cosine. Keep up to two examples **per group**. TinyBERT averages its own scores on those same examples. With one seed per group this gives TinyBERT five candidates. The [earlier experiment](HYBRID.md) kept three candidates overall and got 8/18. The script caches all 450 pair scores to reuse across selections. Ties follow input order.
 
@@ -49,4 +49,4 @@ python -m experiments.evaluate_few_shot
 python -m unittest tests.test_few_shot
 ```
 
-Inspect the [fixed metrics](../examples/few-shot/metrics.csv), [individual predictions](../examples/few-shot/assignments.csv), [group scores and contributing IDs](../examples/few-shot/scores.csv) and [alternate seed selections](../examples/few-shot/seed-choices.csv). The evaluation regenerates the CSV files and the comparison and five individual method pages.
+Inspect the [fixed metrics](../examples/second-survey/few-shot/metrics.csv), [individual predictions](../examples/second-survey/few-shot/assignments.csv), [group scores and contributing IDs](../examples/second-survey/few-shot/scores.csv) and [alternate seed selections](../examples/second-survey/few-shot/seed-choices.csv). The evaluation regenerates the CSV files and the comparison and five individual method pages.

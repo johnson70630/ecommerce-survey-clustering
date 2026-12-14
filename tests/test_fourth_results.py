@@ -6,12 +6,12 @@ import unittest
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score
 
-from experiments.paths import DATA, EXAMPLES
+from experiments.paths import DATA, FOURTH_RESULTS
 from experiments.reports.comparison import best_by_method, compare, fixed_count_runs, score
 
 
 class FourthResultsTests(unittest.TestCase):
-    output = EXAMPLES / "fourth-survey"
+    output = FOURTH_RESULTS / "minilm"
 
     @classmethod
     def setUpClass(cls):
@@ -81,4 +81,4 @@ class FourthResultsTests(unittest.TestCase):
 
 
 class OpenAIResultsTests(FourthResultsTests):
-    output = EXAMPLES / "fourth-survey-openai"
+    output = FOURTH_RESULTS / "openai"

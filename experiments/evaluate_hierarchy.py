@@ -13,10 +13,10 @@ from sklearn.preprocessing import normalize
 from experiments.compare_seeds import score_pairs
 from experiments.evaluate_few_shot import load_pool
 from experiments.evaluate_second_survey import SURVEY
-from experiments.paths import EXAMPLES, SEEDS, TEMPLATES
+from experiments.paths import SECOND_RESULTS, SEEDS, TEMPLATES
 from pipeline import embed_questions, load_questions
 
-OUTPUT = EXAMPLES / "hierarchy"
+OUTPUT = SECOND_RESULTS / "hierarchy"
 LLM = "Qwen/Qwen2.5-1.5B-Instruct"
 REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 EXTRA = "Refund processing time"

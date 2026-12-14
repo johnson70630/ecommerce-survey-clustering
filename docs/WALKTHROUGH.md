@@ -1,10 +1,10 @@
 # From survey questions to intent classification
 
-[Run the demo](../README.md#set-up-and-run) · [Compare the methods](#the-final-comparison) · [Inspect all 56 runs](ALL-RESULTS.md)
+[Run the demo](../README.md#set-up-and-run) · [Compare embeddings](EMBEDDINGS.md) · [Earlier results](#the-final-comparison) · [Original 56 runs](ALL-RESULTS.md)
 
 “Was your refund approved?” and “Did the money reach your account?” both sound like refund questions. A customer can answer **yes** to the first and **no** to the second. That gap between what sounds related and what measures the same event motivated this project.
 
-We began with **clustering**, where the model discovers groups. Once we supplied labeled examples, we were doing **classification**, where the model chooses an existing label. We kept the same MiniLM encoder and changed how we used its vectors, how we represented each group and which labels could compete.
+We began with **clustering**, where the model discovers groups. Once we supplied labeled examples, we were doing **classification**, where the model chooses an existing label. We first kept MiniLM fixed and changed how we used its vectors, represented each group and selected eligible labels. Finally, we kept the methods fixed and switched encoders.
 
 | Stage | Questions | What we wanted to learn |
 | --- | ---: | --- |
@@ -15,6 +15,7 @@ We began with **clustering**, where the model discovers groups. Once we supplied
 | [Hierarchical classification](#hierarchical-classification) | Same 18 | Does choosing a topic first help? |
 | [Survey three](#survey-three) | 36 | Do the two perfect 20% hybrid routing runs repeat? |
 | [Survey four](FOURTH-SURVEY.md) | 120 · frozen | How do all 59 MiniLM configurations compare on the same questions? |
+| [Embedding models](#switching-embedding-models) | Same 120 | What changes when we replace MiniLM with OpenAI embeddings? |
 
 **How to read the evidence.** All surveys are synthetic. The author supplied the reference labels. The tables report saved runs. The method diagrams use “Was the carton torn?” to illustrate the structure and show only a subset of the competing intents. Open linked HTML files in a local checkout for interactive controls. The diagrams and CSVs are readable directly on GitHub.
 
@@ -59,7 +60,7 @@ We used scikit-learn’s agglomerative clustering. Each question starts alone. A
 
 ![Merge tree with the four accepted joins and the dashed cutoff at 0.30](../examples/first-survey/merge-tree.svg)
 
-We initially tried [0.40](../examples/first-survey/suggestions-threshold-0.40.csv). It produced six groups and put the day-count question Q04 with deadline questions Q01 and Q03. The eventual app default, [0.30](../examples/worked-review/model-suggestions.csv), produced **eight groups** against our five expected measurements.
+We initially tried [0.40](../examples/first-survey/suggestions-threshold-0.40.csv). It produced six groups and put the day-count question Q04 with deadline questions Q01 and Q03. The eventual app default, [0.30](../examples/first-survey/worked-review/model-suggestions.csv), produced **eight groups** against our five expected measurements.
 
 | Group | Members | Group | Members |
 | ---: | --- | ---: | --- |
@@ -165,7 +166,7 @@ flowchart LR
 
 Try the [worked example](../README.md#worked-example). Start a review at 0.30, name the Q01/Q03 group *Delivery deadline*, then move the model cutoff to 0.40. Q04 joins the model group while the review keeps its original membership. We verified IDs, visible singletons, renaming, splitting, duplicate decisions and the two exports.
 
-[Model export](../examples/worked-review/model-suggestions.csv) · [Human review export](../examples/worked-review/human-review.csv)
+[Model export](../examples/first-survey/worked-review/model-suggestions.csv) · [Human review export](../examples/first-survey/worked-review/human-review.csv)
 
 ## Survey two
 
@@ -246,7 +247,7 @@ For clustering, we compared every pair of questions, fitting TF-IDF within each 
 
 Changing the semantic cutoff alone raised pair F1 from 0.105 to 0.429. Keyword weights up to 30% tied that result. The keywords-only run made no merges, so its precision is undefined.
 
-[Clustering results](../examples/hybrid-clustering/metrics.csv) · [Inspect the pair similarities](../examples/hybrid-clustering/pair-scores.csv)
+[Clustering results](../examples/second-survey/hybrid-clustering/metrics.csv) · [Inspect the pair similarities](../examples/second-survey/hybrid-clustering/pair-scores.csv)
 
 ### 8. Use the blend to retrieve a labeled seed
 
@@ -300,7 +301,7 @@ The correct deadline seed fell from first to third. Compare ranks within each co
 
 A general sentence similarity model can favor a related sentence that asks about a different measurement. The observed rank changes tell us which decisions changed. They cannot establish which words caused TinyBERT to change them.
 
-[Trace S07 through both models](../examples/reranking/hybrid-mechanics.html) · [Replay the S03 ranking](../examples/reranking/reranking-explorer.html) · [All candidates](../examples/reranking/candidates.csv) · [Hybrid study](HYBRID.md)
+[Trace S07 through both models](../examples/second-survey/reranking/hybrid-mechanics.html) · [Replay the S03 ranking](../examples/second-survey/reranking/reranking-explorer.html) · [All candidates](../examples/second-survey/reranking/candidates.csv) · [Hybrid study](HYBRID.md)
 
 ## Few-shot classification
 
@@ -345,13 +346,13 @@ The transaction’s appearance measures receipt. These are the two leading inten
 | Refund approval | Q09 0.5405 and F11 0.5235 | **0.5320** | 0.5426 |
 | Refund received | Q11 0.5271 and F12 0.5238 | 0.5254 | **0.5708** |
 
-The two strongest approval examples won by about 0.007. When all five normalized vectors contributed to each center, receipt won by about 0.028. **Averaging vectors before measuring similarity is a different operation from averaging two similarities.** Try S14 with five examples in the [interactive comparison](../examples/few-shot/compare.html).
+The two strongest approval examples won by about 0.007. When all five normalized vectors contributed to each center, receipt won by about 0.028. **Averaging vectors before measuring similarity is a different operation from averaging two similarities.** Try S14 with five examples in the [interactive comparison](../examples/second-survey/few-shot/compare.html).
 
 More examples also helped S09, “Did the seller turn down your claim for your money back?” Denial is a decision. With one seed, receipt beat approval by about 0.001. With five, the approval centroid won 0.715 to 0.633.
 
 Across 25 alternate seed selections per smaller set size, centroid accuracy averaged 12.12 correct with one seed and 14.48 with three. A separate review rule accepted predictions with a lead of at least 0.05 over the runner-up. For the five-example centroid it accepted all three mistakes and flagged only S14, a correct answer. A large lead cannot compensate for a missing category.
 
-[Seed pool](../data/seeds/few-shot-extra.csv) · [Score calculations](../examples/few-shot/scores.csv) · [Few-shot study](FEW-SHOT.md)
+[Seed pool](../data/seeds/few-shot-extra.csv) · [Score calculations](../examples/second-survey/few-shot/scores.csv) · [Few-shot study](FEW-SHOT.md)
 
 ### 11. Add the missing sixth intent
 
@@ -399,7 +400,7 @@ flowchart TD
 
 With six intents the router chose the right topic 17 times. On those 17 questions the centroid got all 17 labels right and Qwen got 11. On S11 the router selected Delivery, which excluded the correct Refund label for either method.
 
-[Trace each classification path](../examples/hierarchy/index.html) · [Inspect the prompts](../examples/hierarchy/traces.json) · [Hierarchy study](HIERARCHY.md)
+[Trace each classification path](../examples/second-survey/hierarchy/index.html) · [Inspect the prompts](../examples/second-survey/hierarchy/traces.json) · [Hierarchy study](HIERARCHY.md)
 
 ### 13. Decide where keywords belong
 
@@ -460,7 +461,7 @@ Each cell counts correct names out of 18 on survey two. At 0% the hybrid methods
 
 At 20% keywords both routed centroid methods got **18/18**. The gain over semantic routing was one question, S11. That made a fresh survey especially important.
 
-[Change the keyword weight and replay S11](../examples/hybrid-routing/index.html) · [Recorded scores](../examples/hybrid-routing/scores.csv) · [Hybrid routing study](HYBRID-ROUTING.md)
+[Change the keyword weight and replay S11](../examples/second-survey/hybrid-routing/index.html) · [Recorded scores](../examples/second-survey/hybrid-routing/scores.csv) · [Hybrid routing study](HYBRID-ROUTING.md)
 
 ## Survey three
 

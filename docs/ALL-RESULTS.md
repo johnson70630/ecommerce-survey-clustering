@@ -1,6 +1,6 @@
-# All 56 survey configurations
+# Surveys two and three · all 56 configurations
 
-[Best configuration per method](../README.md#survey-comparison) · [CSV with pair precision and recall](../examples/comparison/metrics.csv) · [Inspect individual errors locally](../examples/third-survey/index.html)
+[MiniLM across surveys](MINILM.md) · [CSV with pair precision and recall](../examples/comparison/metrics.csv) · [Inspect individual errors locally](../examples/third-survey/index.html)
 
 This is the original replay. The [fixed-count clustering comparison](UNSUPERVISED.md) was added later and is included in the main README summary.
 
@@ -10,11 +10,11 @@ The first seven runs cluster questions without assigning intent names. The app u
 
 ## Selection rule
 
-The README ranks configurations for each method by S2 accuracy, then S2 pair F1. Clustering uses S2 pair F1 alone. For ties we prefer the keyword weight closest to the demo’s original 20%, then the lower weight, then fewer seeds, then the first recorded run. S3 scores play no part in selection. The full table retains every run.
+The README ranks configurations for each method by S2 accuracy, then S2 pair F1. Clustering uses S2 pair F1 alone. For ties we prefer the keyword weight closest to the demo’s original 20%, then the lower weight, then fewer seeds, then the first recorded run. Scores on surveys three and four play no part in selection. The full table retains every run.
 
 ## All runs
 
-Some studies repeat controls. With one seed per intent, centroid and top two both reduce to nearest seed. [Alternate seed sets](../examples/few-shot/seed-choices.csv) are evaluated separately. The diagrams below show one decision per method.
+Some studies repeat controls. With one seed per intent, centroid and top two both reduce to nearest seed. [Alternate seed sets](../examples/second-survey/few-shot/seed-choices.csv) are evaluated separately. The diagrams below show one decision per method.
 
 | Method | Intents × seeds | Setting | S2 accuracy | S3 accuracy | Δ pp | Macro F1 · S2 → S3 | Pair F1 · S2 → S3 |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |

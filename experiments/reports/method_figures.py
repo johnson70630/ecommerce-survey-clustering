@@ -6,7 +6,7 @@ import textwrap
 from collections import defaultdict
 from html import escape
 
-from experiments.paths import EXAMPLES, FIRST, SEEDS
+from experiments.paths import EXAMPLES, FIRST, SECOND_RESULTS, SEEDS
 
 INK, MUTED, LINE = "#193940", "#46636c", "#dae5e6"
 TEAL, ORANGE, BLUE = "#087666", "#ae481d", "#416da1"
@@ -84,15 +84,15 @@ def ranking(q, tag, title, heading, values, caption):
 
 
 def cluster_chart():
-    pair = next(r for r in rows("hybrid-clustering/pair-scores.csv")
+    pair = next(r for r in rows("second-survey/hybrid-clustering/pair-scores.csv")
                 if (r["left_id"], r["right_id"]) == ("S02", "S17"))
     semantic, keyword = float(pair["semantic"]), float(pair["keyword"])
     chart = Chart("S02 + S17    /    COMPLETE LINKAGE", "Two refund timing questions. At what cutoff do they join?", 377)
     chart.text(30, 82, f"MiniLM cosine  {semantic:.3f}     ·     TF-IDF cosine  {keyword:.3f}     ·     Distance = 1 − blended similarity", 17, MUTED)
     for x, label in [(30, "Keyword weight"), (235, "Distance from 0 to 1"), (650, "Distance"), (756, "Cutoff"), (865, "Outcome")]:
         chart.text(x, 125, label, 16, MUTED, bold=True)
-    configs = rows("hybrid-clustering/metrics.csv")
-    pairs = {r["id"]: r for r in rows("hybrid-clustering/assignments.csv")}
+    configs = rows("second-survey/hybrid-clustering/metrics.csv")
+    pairs = {r["id"]: r for r in rows("second-survey/hybrid-clustering/assignments.csv")}
     for i, row in enumerate(configs[j] for j in (0, 2, 4, 5)):
         weight, cutoff = float(row["keyword_weight"]), float(row["cutoff"])
         dist = 1 - (1 - weight) * semantic - weight * keyword
@@ -113,7 +113,7 @@ def cluster_chart():
 
 
 def rerank_chart(q):
-    shortlist = [r for r in rows("reranking/candidates.csv") if r["id"] == q["id"]]
+    shortlist = [r for r in rows("second-survey/reranking/candidates.csv") if r["id"] == q["id"]]
     ranked = sorted(shortlist, key=lambda r: -float(r["reranker"]))
     chart = Chart("S03    /    ONE SEED PER INTENT", q["question"], 340)
     chart.text(30, 128, "Step 1   ·   Hybrid shortlist", 18, MUTED, bold=True)
@@ -138,7 +138,7 @@ def route_chart(q, title, weight, field, stage, caption):
     """Show the topic gate, then the three eligible labels for one six-intent run."""
     qid = q["id"]
     if qid.startswith("S"):
-        data = [r for r in rows("hybrid-routing/scores.csv")
+        data = [r for r in rows("second-survey/hybrid-routing/scores.csv")
                 if r["id"] == qid and float(r["keyword_weight"]) == weight]
         data = [dict(r, label=r["name"], hybrid=r["blended"]) for r in data]
     else:
@@ -146,7 +146,7 @@ def route_chart(q, title, weight, field, stage, caption):
     topics = {r["label"]: float(r["hybrid"]) for r in data if r["level"] == "topic"}
     route = max(topics, key=topics.get)
     if field == "choices":
-        choices = json.loads((EXAMPLES / "hierarchy/traces.json").read_text())["runs"]["6"]
+        choices = json.loads((SECOND_RESULTS / "hierarchy/traces.json").read_text())["runs"]["6"]
         scores = next(r["choices"] for r in choices if r["id"] == qid)
     else:
         scores = {r["label"]: float(r[field]) for r in data if r["level"] == "centroid"
@@ -181,10 +181,10 @@ def route_chart(q, title, weight, field, stage, caption):
 
 
 def figures():
-    questions = {r["id"]: r for folder in ("reranking", "third-survey")
+    questions = {r["id"]: r for folder in ("second-survey/reranking", "third-survey")
                  for r in rows(f"{folder}/assignments.csv")}
     charts = {"Hybrid clustering": cluster_chart()}
-    seeds = rows("few-shot/scores.csv")
+    seeds = rows("second-survey/few-shot/scores.csv")
     single = [r for r in seeds if r["shots"] == "1" and r["id"] == "S07"]
     with (FIRST / "questions.csv").open(encoding="utf-8", newline="") as stream:
         wording = {r["id"]: r["question"] for r in csv.DictReader(stream)}
@@ -192,7 +192,7 @@ def figures():
         questions["S07"], "ONE SEED PER INTENT", "Nearest seed", "Seed wording  ·  MiniLM cosine",
         [(r["group"], r["semantic_ids"] + "   " + textwrap.shorten(wording[r["semantic_ids"]], 36, placeholder="…"), float(r["nearest"])) for r in single],
         "Compare the question with each seed and copy the closest seed’s label. Q04 asks how many days delivery took.")
-    candidates = [r for r in rows("reranking/candidates.csv") if r["id"] == "S07"]
+    candidates = [r for r in rows("second-survey/reranking/candidates.csv") if r["id"] == "S07"]
     charts["Hybrid retrieval"] = ranking(
         questions["S07"], "TOP THREE OF FIVE SEEDS", "Hybrid retrieval", "80% MiniLM + 20% TF-IDF",
         [(r["group"], f"{r['seed_id']}   ·   0.8 × {float(r['embedding']):.3f}  +  0.2 × {float(r['keyword']):.3f}",
@@ -232,7 +232,7 @@ def figures():
     charts["Hybrid centroid"] = ranking(
         questions["S11"], "ALL SIX INTENTS", "Hybrid centroid", "80% MiniLM center + 20% TF-IDF center",
         [(r["name"], f"0.8 × {float(r['semantic']):.3f}   +   0.2 × {float(r['keyword']):.3f}",
-          float(r["blended"])) for r in rows("hybrid-routing/scores.csv")
+          float(r["blended"])) for r in rows("second-survey/hybrid-routing/scores.csv")
          if r["id"] == "S11" and r["level"] == "centroid" and float(r["keyword_weight"]) == 0.2],
         "Build a semantic center and a keyword center for each intent. Comparing all six blended scores gives delivery time a narrow lead.")
     routes = [

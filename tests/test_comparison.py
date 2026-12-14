@@ -6,13 +6,16 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
-from experiments.paths import EXAMPLES, ROOT
-from experiments.reports.comparison import END, START, best_by_method, build, compare, fixed_count_runs, read
+from experiments.paths import FOURTH_RESULTS, ROOT, SECOND_RESULTS
+from experiments.reports.comparison import (
+    END, START, best_by_method, build, compare, diagram_sections, fixed_count_runs, read,
+)
 
 
 class ComparisonTests(unittest.TestCase):
     def test_generated_files_are_current(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(diagram_sections(), readme)
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
             body = build(directory)
@@ -37,6 +40,24 @@ class ComparisonTests(unittest.TestCase):
                 tree = ElementTree.parse(ROOT / image)
                 self.assertIsNotNone(tree.find("{*}title"))
                 self.assertIsNotNone(tree.find("{*}desc"))
+
+    def test_readme_matches_both_embedding_models(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8").split(START)[1].split(END)[0]
+        models = [{r["method"]: r for r in read(FOURTH_RESULTS / model / "metrics.csv")
+                   if r["selected"] == "True"} for model in ("minilm", "openai")]
+        lines = [line for line in text.splitlines() if line.startswith("| [")]
+        self.assertEqual(len(lines), 18)
+        for line in lines:
+            title = line.split("[")[1].split("]")[0]
+            old, new = (results[title] for results in models)
+            self.assertEqual(old["run"], new["run"])
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            self.assertEqual(cells[5:], [f"{float(r['pair_f1']):.3f}" for r in (old, new)])
+            if old["accuracy"]:
+                a, b = float(old["accuracy"]), float(new["accuracy"])
+                self.assertEqual(cells[2:5], [f"{a:.1%}", f"{b:.1%}", f"{100 * (b-a):+.1f}"])
+            else:
+                self.assertEqual(cells[2:5], ["—"] * 3)
 
     def test_selection_uses_survey_two_only(self):
         runs = [*compare(), *fixed_count_runs()]
@@ -73,7 +94,7 @@ class ComparisonTests(unittest.TestCase):
             self.assertAlmostEqual(r["change_pp"], -100 / 9)
 
     def test_cutoff_example(self):
-        pairs = read(EXAMPLES / "hybrid-clustering/pair-scores.csv")
+        pairs = read(SECOND_RESULTS / "hybrid-clustering/pair-scores.csv")
         self.assertEqual(len(pairs), 153)
         pair, = [p for p in pairs if p["left_id"] == "S02" and p["right_id"] == "S17"]
         self.assertAlmostEqual(float(pair["semantic"]), 0.710, places=3)

@@ -1,6 +1,6 @@
 # Do keywords help with routing?
 
-[Open the offline comparison](../examples/hybrid-routing/index.html) after cloning the repository. The default uses 80% MiniLM cosine similarity and 20% TF-IDF cosine similarity. Select **0%** to recover the embedding baselines, or change the question to inspect the selected examples.
+[Open the offline comparison](../examples/second-survey/hybrid-routing/index.html) after cloning the repository. The default uses 80% MiniLM cosine similarity and 20% TF-IDF cosine similarity. Select **0%** to recover the embedding baselines, or change the question to inspect the selected examples.
 
 ## What stays fixed
 
@@ -42,4 +42,4 @@ python -m experiments.evaluate_hybrid_routing
 python -m unittest tests.test_hybrid_routing
 ```
 
-[Metrics for 25 runs](../examples/hybrid-routing/metrics.csv) · [Predictions by question](../examples/hybrid-routing/assignments.csv) · [Score breakdown and seed IDs](../examples/hybrid-routing/scores.csv) · [Evaluation code](../experiments/evaluate_hybrid_routing.py)
+[Metrics for 25 runs](../examples/second-survey/hybrid-routing/metrics.csv) · [Predictions by question](../examples/second-survey/hybrid-routing/assignments.csv) · [Score breakdown and seed IDs](../examples/second-survey/hybrid-routing/scores.csv) · [Evaluation code](../experiments/evaluate_hybrid_routing.py)

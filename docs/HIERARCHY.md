@@ -1,6 +1,6 @@
 # Does routing help classify survey questions?
 
-[Open the four-step walkthrough locally](../examples/hierarchy/index.html) to compare the same 18 questions through three paths. The saved view works offline. Choose **Original 5** or **Expanded 6** at any step.
+[Open the four-step walkthrough locally](../examples/second-survey/hierarchy/index.html) to compare the same 18 questions through three paths. The saved view works offline. Choose **Original 5** or **Expanded 6** at any step.
 
 **Adding the missing intent helped both centroid methods.** They made identical predictions with the expanded set. The LLM missed six questions after receiving the right topic and one after receiving the wrong topic.
 
@@ -37,7 +37,7 @@ The evaluation counts each mistake once. First count missing labels, then incorr
 
 ## Reproduce
 
-Use the Python environment in the [README](../README.md). The recorded run used Transformers 5.27.0 and PyTorch 2.15.0. The first model run downloads MiniLM and about 3 GB of Qwen weights. Qwen runs locally on CPU in float32. The model revision, instructions, prompts and predictions are in the [saved traces](../examples/hierarchy/traces.json).
+Use the Python environment in the [README](../README.md). The recorded run used Transformers 5.27.0 and PyTorch 2.15.0. The first model run downloads MiniLM and about 3 GB of Qwen weights. Qwen runs locally on CPU in float32. The model revision, instructions, prompts and predictions are in the [saved traces](../examples/second-survey/hierarchy/traces.json).
 
 ```sh
 python -m experiments.evaluate_hierarchy
@@ -46,4 +46,4 @@ python -m unittest tests.test_hierarchy tests.test_few_shot
 
 To regenerate only the offline page from the recorded data, run `python -c "from experiments.evaluate_hierarchy import OUTPUT, build_report; build_report(OUTPUT)"`.
 
-[Metrics CSV](../examples/hierarchy/metrics.csv) · [Predictions CSV](../examples/hierarchy/assignments.csv) · [Evaluation code](../experiments/evaluate_hierarchy.py)
+[Metrics CSV](../examples/second-survey/hierarchy/metrics.csv) · [Predictions CSV](../examples/second-survey/hierarchy/assignments.csv) · [Evaluation code](../experiments/evaluate_hierarchy.py)

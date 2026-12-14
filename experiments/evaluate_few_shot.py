@@ -15,11 +15,11 @@ from sklearn.preprocessing import normalize
 from experiments.compare_seeds import score_pairs
 from experiments.evaluate_reranking import RERANKER
 from experiments.evaluate_second_survey import SURVEY
-from experiments.paths import EXAMPLES, FIRST, SEEDS
+from experiments.paths import FIRST, SECOND_RESULTS, SEEDS
 from experiments.reports.few_shot_report import build_report
 from pipeline import embed_questions, load_questions
 
-OUTPUT = EXAMPLES / "few-shot"
+OUTPUT = SECOND_RESULTS / "few-shot"
 REVIEW_MARGIN = 0.05
 
 

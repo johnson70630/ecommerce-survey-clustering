@@ -1,11 +1,16 @@
-.DS_Store
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-.coverage
+# Local configuration and credentials
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
 
+# Environments and generated caches
+.venv/
+venv/
 .embedding-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store

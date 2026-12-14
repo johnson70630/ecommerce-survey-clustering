@@ -10,11 +10,11 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from experiments.compare_seeds import score_pairs
 from experiments.evaluate_second_survey import SURVEY
-from experiments.paths import EXAMPLES, FIRST
+from experiments.paths import FIRST, SECOND_RESULTS
 from pipeline import cluster_embeddings, embed_questions, load_questions
 
 RERANKER = "cross-encoder/stsb-TinyBERT-L4"
-OUTPUT = EXAMPLES / "reranking"
+OUTPUT = SECOND_RESULTS / "reranking"
 
 
 def retrieve(questions: pd.Series, seeds: pd.Series, *,
@@ -83,7 +83,7 @@ def main() -> None:
             metrics["correct_names"] = assigned.eq(truth).sum()
         summary.append({"method": method, **metrics})
     report = pd.DataFrame(summary).convert_dtypes()
-    OUTPUT.mkdir(exist_ok=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     report.to_csv(OUTPUT / "metrics.csv", index=False)
     candidates.assign(seed_question=candidates.seed_id.map(seeds)).to_csv(
         OUTPUT / "candidates.csv", index=False

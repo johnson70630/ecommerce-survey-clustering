@@ -12,9 +12,9 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from experiments.compare_seeds import score_pairs
 from experiments.evaluate_hierarchy import SURVEY, TOPIC, centroid_scores, inputs
-from experiments.paths import EXAMPLES, TEMPLATES
+from experiments.paths import SECOND_RESULTS, TEMPLATES
 
-OUTPUT = EXAMPLES / "hybrid-routing"
+OUTPUT = SECOND_RESULTS / "hybrid-routing"
 WEIGHTS = (0.0, 0.1, 0.2, 0.3, 0.5)
 
 

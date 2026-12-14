@@ -2,7 +2,7 @@
 
 **Top two matched 104 of 120 reference labels (86.7%).** It compared each question with five examples per intent, averaged the two closest cosine similarities within each intent and chose the highest average. **K-means led the unsupervised methods** with a pair F1 of 0.583. K-means knew the target number of groups, while Top two also had 30 labeled examples.
 
-[Compare 18 methods](../README.md#survey-comparison) · [All 59 configurations](../examples/fourth-survey/metrics.csv) · [Review questions side by side](../examples/fourth-survey/review.csv) · [Raw predictions](../examples/fourth-survey/predictions.csv)
+[Compare 18 methods across surveys](MINILM.md) · [OpenAI replay](EMBEDDINGS.md) · [All 59 configurations](../examples/fourth-survey/minilm/metrics.csv) · [Review questions side by side](../examples/fourth-survey/minilm/review.csv) · [Raw predictions](../examples/fourth-survey/minilm/predictions.csv)
 
 ## What was fixed
 
@@ -57,4 +57,4 @@ python -m experiments.reports.comparison
 python -m unittest discover -v
 ```
 
-The local CPU run used cached MiniLM (`sentence-transformers/all-MiniLM-L6-v2`), TinyBERT (`cross-encoder/stsb-TinyBERT-L4`) for reranking, and Qwen (`Qwen/Qwen2.5-1.5B-Instruct`) for routed letter selection. The keyword-only control uses TF-IDF. The prediction stage took 58.1 seconds for the whole suite, including shared model work and writing predictions. This is a single run, with no paid API calls. See the [20% routing scores](../examples/fourth-survey/routing-scores.csv) and [Qwen choices and prompts](../examples/fourth-survey/hierarchy.json).
+The local CPU run used cached MiniLM (`sentence-transformers/all-MiniLM-L6-v2`), TinyBERT (`cross-encoder/stsb-TinyBERT-L4`) for reranking, and Qwen (`Qwen/Qwen2.5-1.5B-Instruct`) for routed letter selection. The keyword-only control uses TF-IDF. The prediction stage took 58.1 seconds for the whole suite, including shared model work and writing predictions. This is a single run, with no paid API calls. See the [20% routing scores](../examples/fourth-survey/minilm/routing-scores.csv) and [Qwen choices and prompts](../examples/fourth-survey/minilm/hierarchy.json).

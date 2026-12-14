@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from experiments.evaluate_few_shot import OUTPUT, REVIEW_MARGIN, load_pool, predict, selections
-from experiments.paths import EXAMPLES
+from experiments.paths import SECOND_RESULTS
 
 
 class FewShotTests(TestCase):
@@ -60,7 +60,7 @@ class FewShotTests(TestCase):
         rows = pd.read_csv(OUTPUT / "assignments.csv")
         summary = pd.read_csv(OUTPUT / "metrics.csv")
         scores = pd.read_csv(OUTPUT / "scores.csv")
-        original = pd.read_csv(EXAMPLES / "reranking/assignments.csv").set_index("id")
+        original = pd.read_csv(SECOND_RESULTS / "reranking/assignments.csv").set_index("id")
         self.assertEqual(len(summary), 15)
         self.assertEqual(len(rows), 270)
         for run in summary.itertuples():

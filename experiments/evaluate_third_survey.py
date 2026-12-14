@@ -14,7 +14,7 @@ from experiments import evaluate_hybrid as clustering
 from experiments import evaluate_hybrid_routing as routing
 from experiments import evaluate_reranking as retrieval
 from experiments.compare_seeds import score_pairs
-from experiments.paths import DATA, EXAMPLES
+from experiments.paths import DATA, EXAMPLES, SECOND_RESULTS
 from experiments.reports.third_survey_report import build_report
 from pipeline import cluster_embeddings
 
@@ -32,7 +32,7 @@ def frozen_file(name: str, directory: Path = SURVEY_DIR) -> Path:
 
 
 def baseline(folder):
-    return pd.read_csv(EXAMPLES / folder / "metrics.csv")
+    return pd.read_csv(SECOND_RESULTS / folder / "metrics.csv")
 
 
 def fixed_runs(pool, test, vectors, output):
