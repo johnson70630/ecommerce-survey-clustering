@@ -1,0 +1,241 @@
+id,intents,question,reference,route,eligible,qwen,openai,centroid,outcome
+W001,6,Was the envelope in your mailbox by the end of the advertised delivery period?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W002,6,Was your grocery order delivered inside the slot you reserved?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W003,6,The store says it sent the refund on Monday. Is the credit visible in your account now?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W004,6,Is your repayment still missing even though the shop has accepted your claim?,Refund received,Refund,True,Refund received,Refund received,Refund approval,both correct
+W005,6,Can you see a completed credit from the seller on your latest card statement?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W006,6,How many weeks did it take to receive the furniture after you ordered it online?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W007,6,Did you have to wait ten days or more after approval to get the cost of shipping back?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W008,6,How soon after the merchant signed off on your refund could you withdraw the money?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W009,6,Has the seller ruled against your claim for a refund?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W010,6,How many days late did the shipment arrive compared with the seller’s original estimate?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W011,6,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Refund approval,Refund,True,Refund received,Refund received,Refund received,both wrong
+W012,6,Was the packaging on the replacement item scuffed or scraped when it arrived?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W013,6,Has the refund moved from pending to posted on your account?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W014,6,How wet was the outside of the parcel when you brought it indoors?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W015,6,Did the courier hand over the parcel on the day the retailer had confirmed?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W016,6,"Including the time the shop spent packing it, how long did the order take to get to you?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W017,6,Did the outside of the parcel look as though it had been opened and sealed again?,Package condition,Delivery,True,Elapsed delivery time,Package condition,Package condition,fixed
+W018,6,Had the glued edge of the shipping envelope peeled apart by the time it got to you?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W019,6,Were the flaps on the shipping box still firmly closed at delivery?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W020,6,How long after you placed the order was the parcel delivered to your locker?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W021,6,Can you locate the store’s refund among the completed transactions in your payment app?,Refund received,Refund,True,Refund received,Refund received,Refund approval,both correct
+W022,6,Was there a wait of more than a fortnight between ordering and receiving your item?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W023,6,Was the last item in your order delivered by the promised completion date?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W024,6,"Regardless of the estimated delivery date, how long did it actually take from purchase to arrival?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W025,6,Did the store’s final response say it would reimburse you for the item you sent back?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W026,6,Did support agree to your request for a cash refund instead of a voucher?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W027,6,Has the reimbursement for your missing order cleared at your bank?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W028,6,Did the agent confirm that the store would refund the delivery fee?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W029,6,Were the straps around the shipping crate unbroken on arrival?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W030,6,How many nights went by between placing your order and finding the box on your doorstep?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W031,6,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W032,6,"When your order arrived, was any part of the cardboard soft from getting wet?",Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W033,6,Was the request to reverse the duplicate charge approved by the retailer?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W034,6,"Even though the carton was damaged, did it get there on schedule?",Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Package condition,fixed
+W035,6,What does your bank show for the credit relating to this return?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W036,6,Have you been told that the sale is final and your money-back request was declined?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W037,6,Have you received the money the courier promised to pay back for the damaged parcel?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W038,6,Did the agent say your request for a refund was successful?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W039,6,Did the driver make the noon deadline you paid extra for?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W040,6,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W041,6,"From the day you ordered to the day it arrived, how long was the wait?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W042,6,How many hours after you placed the order did your building’s front desk receive it?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W043,6,Did the parcel get to you by the delivery date shown at checkout?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W044,6,Was there a gap in the bottom of the box when you lifted it from the doorstep?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W045,6,Was your order already in the locker by the pickup time the store guaranteed?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W046,6,How well did the mailing tube hold its shape during delivery?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W047,6,"For your on-time delivery, was the shipping carton in one piece when you received it?",Package condition,Delivery,True,Arrival by promised date,Package condition,Package condition,fixed
+W048,6,"For a refund issued on Friday, did you have the funds back before the following Monday?",Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W049,6,Was the cash for your return handed back to you at the pickup counter?,Refund received,Refund,True,Refund received,Refund received,Refund approval,both correct
+W050,6,Was the meal at your door within an hour of ordering?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,both correct
+W051,6,"Before you opened the parcel, could you see the contents through any damage to the wrapping?",Package condition,Delivery,True,Elapsed delivery time,Package condition,Package condition,fixed
+W052,6,Did you find a puncture in the padded mailer when you took it out of the mailbox?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W053,6,How much of the refund you were promised has reached you so far?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W054,6,How would you rate the physical condition of the outer mailer on receipt?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W055,6,Has the duplicate charge been credited back to your card yet?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W056,6,"When the seller reviewed the photos of the torn packaging, did it agree to a refund?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W057,6,What did the marketplace decide about reimbursing you for the missing parcel?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W058,6,How many days apart were the date on the refund approval email and the date the credit cleared?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W059,6,Which decision appears beside your refund claim in the returns portal?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W060,6,"For the cancelled order, has the shop decided in your favor on the refund request?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W061,6,Did the shop accept your request to get your money back for the damaged item?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W062,6,Did more than two weeks pass between the refund authorization and the deposit into your account?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W063,6,How much of the shipping carton was crushed when you got it?,Package condition,Delivery,True,Elapsed delivery time,Package condition,Package condition,fixed
+W064,6,How many days did you wait for the last part of your order to arrive after checkout?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W065,6,"After you got the refund approval notice, how long was it before you could spend the money again?",Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W066,6,How many sides of the shipping box showed visible dents at drop-off?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W067,6,"When you appealed the refusal, did the shop change its decision and grant the refund?",Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W068,6,Did the promised refund actually land in your digital wallet?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W069,6,Did the retailer agree to repay the full price or just part of it?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W070,6,Did you have the parcel in hand less than 24 hours after you bought it?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W071,6,How long after the store agreed to pay for the damaged item did you receive the money?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W072,6,How many business days did it take from placing the order to receiving the shipment?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W073,6,Was the plastic sleeve around the shipment intact when it came off the truck?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W074,6,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W075,6,Did you have to wait past the latest date in your order confirmation to get the parcel?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W076,6,Did you wait at least five days from placing your order to receiving the box?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W077,6,Is the voucher balance you used for this purchase available to spend again after the refund?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W078,6,Was there an overnight wait between the merchant releasing your refund and the money reaching you?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W079,6,Did the parcel reach you without any visible damage to the outside?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W080,6,Were any of the cardboard seams split when the box arrived?,Package condition,Delivery,True,Elapsed delivery time,Package condition,Package condition,fixed
+W081,6,Was the money back on your card by the end of the day the seller authorized the refund?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W082,6,Was your claim for the late-delivery refund upheld?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W083,6,On which day after checkout did the parcel arrive at your door?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W084,6,Did the gift reach its recipient within two days of your purchase?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,both correct
+W085,6,"From the date your claim was accepted, how many business days did you wait for the bank credit?",Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W086,6,Is the money for your return back in the account you used to pay?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W087,6,Was your prepaid card balance replenished with the money for this return?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W088,6,Did you get back the shipping charge the store agreed to repay?,Refund received,Refund,True,Refund received,Refund received,Refund approval,both correct
+W089,6,Did your bank take more than five working days to post the credit once the store issued it?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W090,6,"Are you still out of pocket for the item you returned, despite the refund notice?",Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W091,6,Did the flowers arrive after the cutoff the florist guaranteed?,Arrival by promised date,Delivery,True,Arrival by promised date,Arrival by promised date,Arrival by promised date,both correct
+W092,6,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W093,6,The seller promised next-day delivery. Was the order at your address by the end of the following day?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W094,6,How much time passed between your online purchase and the driver ringing the bell?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W095,6,Did the courier hand you a parcel with torn outer paper?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W096,6,Did the merchant give the go-ahead to return the money to your debit card?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W097,6,How soon did the credit for the cancelled order show up after the refund was issued?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W098,6,"Although you missed the return deadline, did the seller still approve your refund?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W099,6,"After the seller approved your request, did a matching deposit appear in your bank account?",Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W100,6,How many days after the shop approved the refund did the deposit appear?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W101,6,Has your request to have the money returned to your account cleared the store’s review?,Refund approval,Refund,True,Refund received,Refund approval,Refund approval,fixed
+W102,6,How close was the actual arrival to the delivery date printed on your invoice?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W103,6,"By the end of the time window shown on the tracking page, had the driver left your package?",Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W104,6,Was the courier still on the way when your promised delivery window closed?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W105,6,Did the refund clear within the three days the shop quoted when it approved your claim?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W106,6,Has the amount you paid for the cancelled order been restored to your available balance?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W107,6,How did the delivery time compare with the appointment you booked?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W108,6,"After inspecting the returned goods, did the shop authorize your reimbursement?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W109,6,How many hours separated the seller’s refund confirmation and the increase in your wallet balance?,Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W110,6,How much time elapsed between buying the item and the courier handing it to you?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W111,6,Was the box dropped off earlier than the earliest time you were quoted?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W112,6,Have the funds for the returned shoes become available to withdraw?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W113,6,How many minutes did it take for the groceries to arrive after you submitted the order?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W114,6,"Was the time from ordering to delivery closer to a day, a week or a month?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W115,6,Did the shop keep its promise to get the gift to you before the holiday?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W116,6,"When the store reversed the second charge, how long did your bank take to restore the balance?",Refund processing time,Refund,True,Refund received,Refund processing time,Refund processing time,fixed
+W117,6,Did you receive the replacement by the new deadline the support agent gave you?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W118,6,Did the outer carton arrive with a corner pushed in?,Package condition,Delivery,True,Arrival by promised date,Package condition,Package condition,fixed
+W119,6,"For the order that arrived late, how many days in total passed between checkout and delivery?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W120,6,Did the delivery meet the revised date you agreed to after the delay?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W001,5,Was the envelope in your mailbox by the end of the advertised delivery period?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W002,5,Was your grocery order delivered inside the slot you reserved?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W003,5,The store says it sent the refund on Monday. Is the credit visible in your account now?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W004,5,Is your repayment still missing even though the shop has accepted your claim?,Refund received,Refund,True,Refund received,Refund received,Refund approval,both correct
+W005,5,Can you see a completed credit from the seller on your latest card statement?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W006,5,How many weeks did it take to receive the furniture after you ordered it online?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W007,5,Did you have to wait ten days or more after approval to get the cost of shipping back?,Refund processing time,Delivery,False,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both wrong
+W008,5,How soon after the merchant signed off on your refund could you withdraw the money?,Refund processing time,Refund,False,Refund received,Refund received,Refund approval,both wrong
+W009,5,Has the seller ruled against your claim for a refund?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W010,5,How many days late did the shipment arrive compared with the seller’s original estimate?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W011,5,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Refund approval,Refund,True,Refund received,Refund received,Refund received,both wrong
+W012,5,Was the packaging on the replacement item scuffed or scraped when it arrived?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W013,5,Has the refund moved from pending to posted on your account?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W014,5,How wet was the outside of the parcel when you brought it indoors?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W015,5,Did the courier hand over the parcel on the day the retailer had confirmed?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W016,5,"Including the time the shop spent packing it, how long did the order take to get to you?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W017,5,Did the outside of the parcel look as though it had been opened and sealed again?,Package condition,Delivery,True,Elapsed delivery time,Package condition,Package condition,fixed
+W018,5,Had the glued edge of the shipping envelope peeled apart by the time it got to you?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W019,5,Were the flaps on the shipping box still firmly closed at delivery?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W020,5,How long after you placed the order was the parcel delivered to your locker?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W021,5,Can you locate the store’s refund among the completed transactions in your payment app?,Refund received,Refund,True,Refund received,Refund received,Refund approval,both correct
+W022,5,Was there a wait of more than a fortnight between ordering and receiving your item?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W023,5,Was the last item in your order delivered by the promised completion date?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W024,5,"Regardless of the estimated delivery date, how long did it actually take from purchase to arrival?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W025,5,Did the store’s final response say it would reimburse you for the item you sent back?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W026,5,Did support agree to your request for a cash refund instead of a voucher?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W027,5,Has the reimbursement for your missing order cleared at your bank?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W028,5,Did the agent confirm that the store would refund the delivery fee?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W029,5,Were the straps around the shipping crate unbroken on arrival?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W030,5,How many nights went by between placing your order and finding the box on your doorstep?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W031,5,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Refund processing time,Refund,False,Refund received,Refund received,Refund received,both wrong
+W032,5,"When your order arrived, was any part of the cardboard soft from getting wet?",Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W033,5,Was the request to reverse the duplicate charge approved by the retailer?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W034,5,"Even though the carton was damaged, did it get there on schedule?",Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Package condition,fixed
+W035,5,What does your bank show for the credit relating to this return?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W036,5,Have you been told that the sale is final and your money-back request was declined?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W037,5,Have you received the money the courier promised to pay back for the damaged parcel?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W038,5,Did the agent say your request for a refund was successful?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W039,5,Did the driver make the noon deadline you paid extra for?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W040,5,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Refund processing time,Refund,False,Refund received,Refund received,Refund approval,both wrong
+W041,5,"From the day you ordered to the day it arrived, how long was the wait?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W042,5,How many hours after you placed the order did your building’s front desk receive it?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W043,5,Did the parcel get to you by the delivery date shown at checkout?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W044,5,Was there a gap in the bottom of the box when you lifted it from the doorstep?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W045,5,Was your order already in the locker by the pickup time the store guaranteed?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W046,5,How well did the mailing tube hold its shape during delivery?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W047,5,"For your on-time delivery, was the shipping carton in one piece when you received it?",Package condition,Delivery,True,Arrival by promised date,Package condition,Package condition,fixed
+W048,5,"For a refund issued on Friday, did you have the funds back before the following Monday?",Refund processing time,Refund,False,Refund received,Refund received,Refund received,both wrong
+W049,5,Was the cash for your return handed back to you at the pickup counter?,Refund received,Refund,True,Refund received,Refund received,Refund approval,both correct
+W050,5,Was the meal at your door within an hour of ordering?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,both correct
+W051,5,"Before you opened the parcel, could you see the contents through any damage to the wrapping?",Package condition,Delivery,True,Elapsed delivery time,Package condition,Package condition,fixed
+W052,5,Did you find a puncture in the padded mailer when you took it out of the mailbox?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W053,5,How much of the refund you were promised has reached you so far?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W054,5,How would you rate the physical condition of the outer mailer on receipt?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W055,5,Has the duplicate charge been credited back to your card yet?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W056,5,"When the seller reviewed the photos of the torn packaging, did it agree to a refund?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W057,5,What did the marketplace decide about reimbursing you for the missing parcel?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W058,5,How many days apart were the date on the refund approval email and the date the credit cleared?,Refund processing time,Refund,False,Refund approval,Refund received,Refund approval,both wrong
+W059,5,Which decision appears beside your refund claim in the returns portal?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W060,5,"For the cancelled order, has the shop decided in your favor on the refund request?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W061,5,Did the shop accept your request to get your money back for the damaged item?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W062,5,Did more than two weeks pass between the refund authorization and the deposit into your account?,Refund processing time,Refund,False,Refund approval,Refund received,Refund received,both wrong
+W063,5,How much of the shipping carton was crushed when you got it?,Package condition,Delivery,True,Elapsed delivery time,Package condition,Package condition,fixed
+W064,5,How many days did you wait for the last part of your order to arrive after checkout?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W065,5,"After you got the refund approval notice, how long was it before you could spend the money again?",Refund processing time,Refund,False,Refund received,Refund received,Refund approval,both wrong
+W066,5,How many sides of the shipping box showed visible dents at drop-off?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W067,5,"When you appealed the refusal, did the shop change its decision and grant the refund?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W068,5,Did the promised refund actually land in your digital wallet?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W069,5,Did the retailer agree to repay the full price or just part of it?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W070,5,Did you have the parcel in hand less than 24 hours after you bought it?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W071,5,How long after the store agreed to pay for the damaged item did you receive the money?,Refund processing time,Refund,False,Refund received,Refund received,Refund approval,both wrong
+W072,5,How many business days did it take from placing the order to receiving the shipment?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W073,5,Was the plastic sleeve around the shipment intact when it came off the truck?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W074,5,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Refund processing time,Refund,False,Refund received,Refund received,Refund received,both wrong
+W075,5,Did you have to wait past the latest date in your order confirmation to get the parcel?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W076,5,Did you wait at least five days from placing your order to receiving the box?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W077,5,Is the voucher balance you used for this purchase available to spend again after the refund?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W078,5,Was there an overnight wait between the merchant releasing your refund and the money reaching you?,Refund processing time,Refund,False,Refund approval,Refund received,Refund received,both wrong
+W079,5,Did the parcel reach you without any visible damage to the outside?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W080,5,Were any of the cardboard seams split when the box arrived?,Package condition,Delivery,True,Elapsed delivery time,Package condition,Package condition,fixed
+W081,5,Was the money back on your card by the end of the day the seller authorized the refund?,Refund processing time,Refund,False,Refund received,Refund received,Refund received,both wrong
+W082,5,Was your claim for the late-delivery refund upheld?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W083,5,On which day after checkout did the parcel arrive at your door?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W084,5,Did the gift reach its recipient within two days of your purchase?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,both correct
+W085,5,"From the date your claim was accepted, how many business days did you wait for the bank credit?",Refund processing time,Refund,False,Refund received,Refund received,Refund received,both wrong
+W086,5,Is the money for your return back in the account you used to pay?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W087,5,Was your prepaid card balance replenished with the money for this return?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W088,5,Did you get back the shipping charge the store agreed to repay?,Refund received,Refund,True,Refund received,Refund received,Refund approval,both correct
+W089,5,Did your bank take more than five working days to post the credit once the store issued it?,Refund processing time,Refund,False,Refund received,Refund received,Refund received,both wrong
+W090,5,"Are you still out of pocket for the item you returned, despite the refund notice?",Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W091,5,Did the flowers arrive after the cutoff the florist guaranteed?,Arrival by promised date,Delivery,True,Arrival by promised date,Arrival by promised date,Arrival by promised date,both correct
+W092,5,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Refund processing time,Refund,False,Refund received,Refund received,Refund approval,both wrong
+W093,5,The seller promised next-day delivery. Was the order at your address by the end of the following day?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W094,5,How much time passed between your online purchase and the driver ringing the bell?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W095,5,Did the courier hand you a parcel with torn outer paper?,Package condition,Delivery,True,Package condition,Package condition,Package condition,both correct
+W096,5,Did the merchant give the go-ahead to return the money to your debit card?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W097,5,How soon did the credit for the cancelled order show up after the refund was issued?,Refund processing time,Refund,False,Refund received,Refund received,Refund received,both wrong
+W098,5,"Although you missed the return deadline, did the seller still approve your refund?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W099,5,"After the seller approved your request, did a matching deposit appear in your bank account?",Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W100,5,How many days after the shop approved the refund did the deposit appear?,Refund processing time,Refund,False,Refund approval,Refund received,Refund approval,both wrong
+W101,5,Has your request to have the money returned to your account cleared the store’s review?,Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W102,5,How close was the actual arrival to the delivery date printed on your invoice?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W103,5,"By the end of the time window shown on the tracking page, had the driver left your package?",Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W104,5,Was the courier still on the way when your promised delivery window closed?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W105,5,Did the refund clear within the three days the shop quoted when it approved your claim?,Refund processing time,Refund,False,Refund approval,Refund received,Refund approval,both wrong
+W106,5,Has the amount you paid for the cancelled order been restored to your available balance?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W107,5,How did the delivery time compare with the appointment you booked?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W108,5,"After inspecting the returned goods, did the shop authorize your reimbursement?",Refund approval,Refund,True,Refund approval,Refund approval,Refund approval,both correct
+W109,5,How many hours separated the seller’s refund confirmation and the increase in your wallet balance?,Refund processing time,Refund,False,Refund approval,Refund received,Refund received,both wrong
+W110,5,How much time elapsed between buying the item and the courier handing it to you?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W111,5,Was the box dropped off earlier than the earliest time you were quoted?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W112,5,Have the funds for the returned shoes become available to withdraw?,Refund received,Refund,True,Refund received,Refund received,Refund received,both correct
+W113,5,How many minutes did it take for the groceries to arrive after you submitted the order?,Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W114,5,"Was the time from ordering to delivery closer to a day, a week or a month?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W115,5,Did the shop keep its promise to get the gift to you before the holiday?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W116,5,"When the store reversed the second charge, how long did your bank take to restore the balance?",Refund processing time,Refund,False,Refund received,Refund received,Refund received,both wrong
+W117,5,Did you receive the replacement by the new deadline the support agent gave you?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed
+W118,5,Did the outer carton arrive with a corner pushed in?,Package condition,Delivery,True,Arrival by promised date,Package condition,Package condition,fixed
+W119,5,"For the order that arrived late, how many days in total passed between checkout and delivery?",Elapsed delivery time,Delivery,True,Elapsed delivery time,Elapsed delivery time,Elapsed delivery time,both correct
+W120,5,Did the delivery meet the revised date you agreed to after the delay?,Arrival by promised date,Delivery,True,Elapsed delivery time,Arrival by promised date,Arrival by promised date,fixed

@@ -1,0 +1,13 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "temperature": 0,
+  "reasoning_effort": "none",
+  "max_completion_tokens": 16,
+  "store": false,
+  "responses": 180,
+  "input_tokens": 43529,
+  "cached_tokens": 0,
+  "output_tokens": 726,
+  "median_request_seconds": 0.863,
+  "p95_request_seconds": 1.384
+}

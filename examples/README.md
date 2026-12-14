@@ -13,6 +13,10 @@ CSV files can be viewed directly on GitHub. To use an interactive example, open 
 
 Use `run` to match configurations and `id` to match questions. Filter the comparison or changes CSV to `selected=True` for the README configurations. Cluster numbers are local to each run. Compare which questions share a group.
 
+### Classifier comparison
+
+[Report](../docs/CLASSIFIERS.md) · [Qwen, GPT-5.4 mini and routed centroid](fourth-survey/classifiers/metrics.csv) · [Review by question](fourth-survey/classifiers/review.csv) · [API usage](fourth-survey/classifiers/run.json)
+
 ## Earlier studies
 
 | Survey | Saved examples |

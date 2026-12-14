@@ -42,6 +42,8 @@ For classifiers, setup shows **intents × examples per intent**. A percentage gi
 
 [All 59 paired results](examples/fourth-survey/comparison.csv) · [Changed predictions](examples/fourth-survey/changes.csv) · [Embedding study](docs/EMBEDDINGS.md) · [MiniLM across surveys](docs/MINILM.md) · [Original 56 runs](docs/ALL-RESULTS.md)
 
+**Separate classifier comparison.** With the OpenAI topic routes fixed and all six intents available, GPT-5.4 mini matched 119/120 labels, Qwen matched 64/120 and routed centroid matched 112/120. The table above keeps the original five-intent Qwen setting for the embedding comparison. [Compare both classifier settings](docs/CLASSIFIERS.md)
+
 ## Set up and run
 
 These commands use Python 3.12 and a macOS or Linux terminal.
@@ -102,6 +104,8 @@ The first four diagrams show how groups form. The remaining diagrams follow a qu
 The app discovers the number of groups using a distance cutoff. In the fixed-count experiments, we supplied five groups for survey one and six for surveys two through four. [Compare the first three surveys](docs/UNSUPERVISED.md)
 
 ### Agglomerative clustering
+
+Agglomerative clustering is bottom-up hierarchical clustering. Each question starts alone. Each merge joins two groups, forming a tree that can be cut at a distance or a desired group count.
 
 The app embeds question wording with `all-MiniLM-L6-v2`, then groups questions using cosine distance and complete-linkage agglomerative clustering. In the 12-question sample, a **0.30 distance cutoff** accepts four merges and leaves **eight groups**, including four singletons. The green branches show those four merges.
 
@@ -222,4 +226,4 @@ Select a topic using MiniLM. Give Qwen the question, definitions and examples fo
 - [x] **Freeze [survey four](data/fourth-survey/) before scoring.** The 120 questions and separate reference key are frozen, with 20 questions per intent. Keep this set out of example selection and tuning.
 - [x] **Run the [MiniLM benchmark](docs/FOURTH-SURVEY.md).** All 59 configurations used the same 120 questions.
 - [x] **[Compare embedding models](docs/EMBEDDINGS.md).** Replay survey four with OpenAI embeddings and fixed settings.
-- [ ] **Compare classifiers.** Hold retrieval fixed for local and OpenAI classifiers. Record quality, latency and cost.
+- [x] **[Compare classifiers](docs/CLASSIFIERS.md).** Keep the OpenAI topic routes and prompts fixed for Qwen and GPT-5.4 mini.

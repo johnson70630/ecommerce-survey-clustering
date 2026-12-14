@@ -560,7 +560,7 @@ flowchart TD
 | How strict should merging be? | At 0.30 the first survey had no false merges on the labeled pairs. On survey two the same cutoff recovered just one of 18 true pairs. |
 | How many examples should represent an intent? | With five labels, the five-seed centroid got 15/18. Nearest seed fell from 14 to 13 as examples increased. |
 | When should keywords matter? | They hurt S07 and rescued S11. At 50% keywords, hybrid routing only got 32/36 on survey three. Reusing that weight for the intent centers gave 27/36. |
-| Do larger or more complex models help? | The tested TinyBERT and Qwen configurations trailed simpler alternatives. We did not test a larger embedding model, so these experiments cannot answer whether more dimensions would help. |
+| Do larger or more complex models help? | The tested TinyBERT and Qwen configurations trailed simpler alternatives. Survey four later compared embedding models and classifiers separately. |
 | How much can we trust a perfect result? | The original 7/7 and later 18/18 came from small samples. New wording exposed errors in both cases. |
 
 The main change was how we used the same embeddings. We moved from comparing every question with other questions to representing known categories with examples, then controlling which categories could compete. **The remaining uncertainty is how these choices transfer to real surveys with independent human labels.**
@@ -573,6 +573,10 @@ We replayed the 56 existing configurations plus three fixed-count clustering bas
 
 [Replaying all 59 configurations with OpenAI embeddings](EMBEDDINGS.md) raised K-means pair F1 from 0.583 to 0.879. Hybrid centroid corrected 17 classifications and introduced one new error. That error, W077, shows how the keyword score can reverse the semantic decision.
 
+### Switching classifiers
+
+With all six labels available, the saved OpenAI topic router was correct for every question. Changing the classifier from Qwen to GPT-5.4 mini raised exact matches from 64 to 119. [Follow W105 and inspect the remaining error](CLASSIFIERS.md#follow-two-decisions).
+
 ## Next experiments
 
 ### 16. Test whether definitions clarify the boundaries
@@ -582,6 +586,5 @@ These items are planned and remain on hold. They have no reported scores.
 1. **Embed intent definitions.** Describe the measurement explicitly. For example, refund processing time measures the interval from authorization or issuance to the customer receiving the money. Compare the question with that definition and combine the signal with the existing centroid and keyword scores. Qwen already saw short definitions in its prompt. Here the definitions would become vectors in the centroid classifier.
 2. **Add hard negatives.** For *Refund processing time*, “How many days did the refund take?” is a positive example. “Was your refund approved?” and “Did the money reach your account?” are related questions that belong elsewhere. Test whether using these exclusions reduces confusion.
 3. **Validate on [survey four](../data/fourth-survey/README.md).** The 120 questions and reference labels are frozen. Keep the sample out of tuning and example selection. Compare the baseline, the baseline with definitions and the version with both definitions and hard negatives. Measure accuracy, macro F1 and pair F1. Independent review would strengthen the reference labels.
-4. **Compare classifiers.** Hold retrieval fixed when comparing local and OpenAI classifiers on the same 120 questions. Record quality, latency and cost.
 
 [Track the TODOs](../README.md#to-do) · [Reproduce the experiments](../README.md#reproduce-the-comparisons) · [Return to the project](../README.md)

@@ -18,5 +18,6 @@
 | [9. Third survey](THIRD-SURVEY.md) | Do the same settings work on another 36 questions? | [Compare 56 configurations](../examples/third-survey/index.html) |
 | [10. Fourth survey](FOURTH-SURVEY.md) | How do the methods perform on the frozen 120 questions? | [MiniLM predictions](../examples/fourth-survey/minilm/review.csv) |
 | [11. Embedding models](EMBEDDINGS.md) | What changes when we swap MiniLM for OpenAI? | [59 paired results](../examples/fourth-survey/comparison.csv) · [Changed labels](../examples/fourth-survey/changes.csv) |
+| [12. Classifiers](CLASSIFIERS.md) | What changes when GPT-5.4 mini replaces Qwen on fixed routes? | [Review both decisions](../examples/fourth-survey/classifiers/review.csv) |
 
 [Browse all outputs](../examples/) · [Run the experiments](../experiments/) · [Survey data](../data/)
