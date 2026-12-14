@@ -14,9 +14,9 @@ We began with **clustering**, where the model discovers groups. Once we supplied
 | [Few-shot classification](#few-shot-classification) | Same 18 | How should we combine several examples per category? |
 | [Hierarchical classification](#hierarchical-classification) | Same 18 | Does choosing a topic first help? |
 | [Survey three](#survey-three) | 36 | Do the two perfect 20% hybrid routing runs repeat? |
-| [Next experiments](#next-experiments) | Planned | Can definitions and hard negatives help on a fourth survey? |
+| [Survey four](../data/fourth-survey/README.md) | 120 · frozen | Can definitions and hard negatives help on a fresh survey? Evaluation is [planned](#next-experiments). |
 
-**How to read the evidence.** All three surveys are synthetic. The author supplied the reference labels. The tables report saved runs. The method diagrams use “Was the carton torn?” to illustrate the structure and show only a subset of the competing intents. Open linked HTML files in a local checkout for interactive controls. The diagrams and CSVs are readable directly on GitHub.
+**How to read the evidence.** All surveys are synthetic. The author supplied the reference labels. The tables report saved runs. The method diagrams use “Was the carton torn?” to illustrate the structure and show only a subset of the competing intents. Open linked HTML files in a local checkout for interactive controls. The diagrams and CSVs are readable directly on GitHub.
 
 ## Survey one
 
@@ -572,7 +572,7 @@ These items are planned and remain on hold. They have no reported scores.
 
 1. **Embed intent definitions.** Describe the measurement explicitly. For example, refund processing time measures the interval from authorization or issuance to the customer receiving the money. Compare the question with that definition and combine the signal with the existing centroid and keyword scores. Qwen already saw short definitions in its prompt. Here the definitions would become vectors in the centroid classifier.
 2. **Add hard negatives.** For *Refund processing time*, “How many days did the refund take?” is a positive example. “Was your refund approved?” and “Did the money reach your account?” are related questions that belong elsewhere. Test whether using these exclusions reduces confusion.
-3. **Validate on a fourth survey.** Write unseen questions across all six intents, freeze the labels and keep the sample out of tuning and example selection. Compare the baseline, the baseline with definitions and the version with both definitions and hard negatives. Measure accuracy, macro F1 and pair F1. Independent review would strengthen the reference labels.
+3. **Validate on [survey four](../data/fourth-survey/README.md).** The 120 questions and reference labels are frozen. Keep the sample out of tuning and example selection. Compare the baseline, the baseline with definitions and the version with both definitions and hard negatives. Measure accuracy, macro F1 and pair F1. Independent review would strengthen the reference labels.
 4. **Finish with the same benchmark for every method.** Use the same fourth-survey questions and reference labels across all runs, including the unsupervised methods above. Compare embedding models first, then hold retrieval fixed when comparing local and OpenAI classifiers. Record quality, latency and cost.
 
 [Track the TODOs](../README.md#to-do) · [Reproduce the experiments](../README.md#reproduce-the-comparisons) · [Return to the project](../README.md)

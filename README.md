@@ -52,7 +52,7 @@ The app opens with 12 sample questions. To try your own, upload a CSV with colum
 | Where | What you can do |
 | --- | --- |
 | [app.py](app.py) · [pipeline.py](pipeline.py) | Review groups in Streamlit or run the CSV pipeline from a terminal. |
-| [data/](data/) | Find [survey one](data/first-survey/), [survey two](data/second-survey/), [survey three](data/third-survey/) and [extra labeled examples](data/seeds/). |
+| [data/](data/) | Find [survey one](data/first-survey/), [survey two](data/second-survey/), [survey three](data/third-survey/), [frozen survey four](data/fourth-survey/) and [extra labeled examples](data/seeds/). |
 | [docs/](docs/) | Start with [what belongs in a cluster](docs/MILESTONE-1.md), then follow the experiments in order. |
 | [experiments/](experiments/) | Reproduce evaluations and build offline pages with the [report templates](experiments/reports/templates/). |
 | [examples/](examples/) | Open saved walkthroughs locally or inspect predictions, scores and review exports on GitHub. |
@@ -238,5 +238,5 @@ python -m unittest discover -v
 
 - [ ] **Test intent definitions in hybrid centroid classification.** Embed each intent’s definition and combine its similarity to the question with the existing seed and keyword scores. Compare against the current baseline on fresh questions, especially those that distinguish refund approval, receipt and processing time.
 - [ ] **Add hard negative examples for each intent.** Choose questions that sound similar but measure different events. For example, “Was your refund approved?” is a hard negative for *Refund received*. Test whether these examples reduce confusion between related intents.
-- [ ] **Create a fourth survey for validation.** Write fresh questions across all six intents and freeze the reference labels before scoring. Keep this survey out of example selection and tuning. Measure accuracy, macro F1 and pair F1 for the baseline, the baseline with intent definitions and the version with both definitions and hard negatives.
+- [x] **Freeze [survey four](data/fourth-survey/) before scoring.** The 120 questions and separate reference key are frozen, with 20 questions per intent. Keep this set out of example selection and tuning.
 - [ ] **Finish with a shared model benchmark.** Run every applicable method on the same held-out fourth survey. Compare MiniLM with OpenAI embeddings, then compare local and OpenAI classifiers separately. Freeze settings first and record quality, latency and cost.
