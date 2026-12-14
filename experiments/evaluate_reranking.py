@@ -17,9 +17,13 @@ RERANKER = "cross-encoder/stsb-TinyBERT-L4"
 OUTPUT = EXAMPLES / "reranking"
 
 
-def retrieve(questions: pd.Series, seeds: pd.Series) -> tuple[pd.DataFrame, np.ndarray]:
+def retrieve(questions: pd.Series, seeds: pd.Series, *,
+             embeddings: pd.DataFrame | None = None) -> tuple[pd.DataFrame, np.ndarray]:
     """Rank the five examples for each query, fitting vocabulary on seeds only."""
-    vectors = embed_questions([*seeds, *questions])
+    if embeddings is None:
+        vectors = embed_questions([*seeds, *questions])
+    else:
+        vectors = embeddings.loc[seeds.index.append(questions.index)].to_numpy()
     query_vectors = vectors[len(seeds):]
     semantic = cosine_similarity(query_vectors, vectors[:len(seeds)])
     vectorizer = TfidfVectorizer(stop_words="english")

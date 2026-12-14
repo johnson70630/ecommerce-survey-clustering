@@ -13,15 +13,15 @@ from experiments.evaluate_third_survey import fixed_runs, frozen_file
 from experiments.evaluate_unsupervised import cluster_methods
 from experiments.paths import DATA, EXAMPLES
 from experiments.reports.comparison import best_by_method, compare, fixed_count_runs
-from pipeline import MODEL_NAME
+from pipeline import MODEL_NAME, embed_questions
 
 SURVEY = DATA / "fourth-survey"
 OUTPUT = EXAMPLES / "fourth-survey"
 
 
-def predict(output: Path) -> pd.DataFrame:
+def predict(output: Path, *, encoder=embed_questions) -> pd.DataFrame:
     """Save every prediction by ID before reading any fourth-survey reference label."""
-    pool, test, vectors = inputs(frozen_file("blind-review.csv", SURVEY))
+    pool, test, vectors = inputs(frozen_file("blind-review.csv", SURVEY), encoder=encoder)
     groups = cluster_methods(vectors.loc[test.index].to_numpy(), k=6)
     control = groups.pop("app_cutoff")
     predictions = pd.DataFrame(groups, index=test.index)
@@ -71,12 +71,12 @@ def score(output: Path, test: pd.DataFrame, configs: list[dict]) -> pd.DataFrame
     return metrics
 
 
-def run(output: Path = OUTPUT) -> None:
+def run(output: Path = OUTPUT, *, encoder=embed_questions, model: str = MODEL_NAME) -> None:
     output.mkdir(parents=True, exist_ok=True)
     configs = [*fixed_count_runs(), *compare()]
     start = perf_counter()
-    test = predict(output)
-    print(f"{MODEL_NAME} suite saved in {perf_counter() - start:.1f} seconds", flush=True)
+    test = predict(output, encoder=encoder)
+    print(f"{model} suite saved in {perf_counter() - start:.1f} seconds", flush=True)
     metrics = score(output, test, configs)
     print(metrics.loc[metrics.selected, ["method", "groups", "correct", "accuracy",
                                         "macro_f1", "pair_f1", "ari"]].round(3).to_string(index=False))

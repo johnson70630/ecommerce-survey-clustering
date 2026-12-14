@@ -1,0 +1,913 @@
+id,run,selected,question,answer_scale,reference_group,minilm,openai,outcome
+W007,nearest_seed,True,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W009,nearest_seed,True,Has the seller ruled against your claim for a refund?,Yes / No / Decision pending,Refund approval,Refund received,Refund approval,fixed
+W022,nearest_seed,True,Was there a wait of more than a fortnight between ordering and receiving your item?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W037,nearest_seed,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,nearest_seed,True,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W057,nearest_seed,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W059,nearest_seed,True,Which decision appears beside your refund claim in the returns portal?,Accepted / Rejected / Under review,Refund approval,Refund received,Refund approval,fixed
+W074,nearest_seed,True,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W076,nearest_seed,True,Did you wait at least five days from placing your order to receiving the box?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,nearest_seed,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W087,nearest_seed,True,Was your prepaid card balance replenished with the money for this return?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W089,nearest_seed,True,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W090,nearest_seed,True,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,nearest_seed,True,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W096,nearest_seed,True,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W100,nearest_seed,True,How many days after the shop approved the refund did the deposit appear?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W102,nearest_seed,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,nearest_seed,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,nearest_seed,True,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W006,hybrid_seed,True,How many weeks did it take to receive the furniture after you ordered it online?,Weeks (decimals allowed),Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W007,hybrid_seed,True,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W008,hybrid_seed,True,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W025,hybrid_seed,True,Did the store’s final response say it would reimburse you for the item you sent back?,Yes / No / No final response,Refund approval,Refund approval,Arrival by promised date,lost
+W046,hybrid_seed,True,How well did the mailing tube hold its shape during delivery?,Kept its shape / Slightly bent / Badly bent / Flattened,Package condition,Arrival by promised date,Package condition,fixed
+W047,hybrid_seed,True,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W053,hybrid_seed,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W069,hybrid_seed,True,Did the retailer agree to repay the full price or just part of it?,Full price / Part of the price / Neither / Undecided,Refund approval,Refund approval,Arrival by promised date,lost
+W074,hybrid_seed,True,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W084,hybrid_seed,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W087,hybrid_seed,True,Was your prepaid card balance replenished with the money for this return?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W089,hybrid_seed,True,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W090,hybrid_seed,True,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,hybrid_seed,True,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Arrival by promised date,Refund approval,fixed
+W102,hybrid_seed,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W039,rerank_global3,True,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W057,rerank_global3,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Arrival by promised date,both wrong
+W062,rerank_global3,True,Did more than two weeks pass between the refund authorization and the deposit into your account?,Yes / No / Unsure,Refund processing time,Refund received,Elapsed delivery time,both wrong
+W089,rerank_global3,True,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W120,rerank_global3,True,Did the delivery meet the revised date you agreed to after the delay?,Yes / No,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W007,few_1_centroid,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W009,few_1_centroid,False,Has the seller ruled against your claim for a refund?,Yes / No / Decision pending,Refund approval,Refund received,Refund approval,fixed
+W022,few_1_centroid,False,Was there a wait of more than a fortnight between ordering and receiving your item?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W037,few_1_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,few_1_centroid,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W057,few_1_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W059,few_1_centroid,False,Which decision appears beside your refund claim in the returns portal?,Accepted / Rejected / Under review,Refund approval,Refund received,Refund approval,fixed
+W074,few_1_centroid,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W076,few_1_centroid,False,Did you wait at least five days from placing your order to receiving the box?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,few_1_centroid,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W087,few_1_centroid,False,Was your prepaid card balance replenished with the money for this return?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W089,few_1_centroid,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W090,few_1_centroid,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,few_1_centroid,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W096,few_1_centroid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W100,few_1_centroid,False,How many days after the shop approved the refund did the deposit appear?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W102,few_1_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,few_1_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,few_1_centroid,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W007,few_1_nearest,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W009,few_1_nearest,False,Has the seller ruled against your claim for a refund?,Yes / No / Decision pending,Refund approval,Refund received,Refund approval,fixed
+W022,few_1_nearest,False,Was there a wait of more than a fortnight between ordering and receiving your item?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W037,few_1_nearest,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,few_1_nearest,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W057,few_1_nearest,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W059,few_1_nearest,False,Which decision appears beside your refund claim in the returns portal?,Accepted / Rejected / Under review,Refund approval,Refund received,Refund approval,fixed
+W074,few_1_nearest,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W076,few_1_nearest,False,Did you wait at least five days from placing your order to receiving the box?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,few_1_nearest,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W087,few_1_nearest,False,Was your prepaid card balance replenished with the money for this return?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W089,few_1_nearest,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W090,few_1_nearest,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,few_1_nearest,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W096,few_1_nearest,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W100,few_1_nearest,False,How many days after the shop approved the refund did the deposit appear?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W102,few_1_nearest,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,few_1_nearest,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,few_1_nearest,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W007,few_1_top_two,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W009,few_1_top_two,False,Has the seller ruled against your claim for a refund?,Yes / No / Decision pending,Refund approval,Refund received,Refund approval,fixed
+W022,few_1_top_two,False,Was there a wait of more than a fortnight between ordering and receiving your item?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W037,few_1_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,few_1_top_two,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W057,few_1_top_two,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W059,few_1_top_two,False,Which decision appears beside your refund claim in the returns portal?,Accepted / Rejected / Under review,Refund approval,Refund received,Refund approval,fixed
+W074,few_1_top_two,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W076,few_1_top_two,False,Did you wait at least five days from placing your order to receiving the box?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,few_1_top_two,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W087,few_1_top_two,False,Was your prepaid card balance replenished with the money for this return?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W089,few_1_top_two,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W090,few_1_top_two,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,few_1_top_two,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W096,few_1_top_two,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W100,few_1_top_two,False,How many days after the shop approved the refund did the deposit appear?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W102,few_1_top_two,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,few_1_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,few_1_top_two,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W006,few_1_hybrid,False,How many weeks did it take to receive the furniture after you ordered it online?,Weeks (decimals allowed),Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W007,few_1_hybrid,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W008,few_1_hybrid,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W025,few_1_hybrid,False,Did the store’s final response say it would reimburse you for the item you sent back?,Yes / No / No final response,Refund approval,Refund approval,Arrival by promised date,lost
+W046,few_1_hybrid,False,How well did the mailing tube hold its shape during delivery?,Kept its shape / Slightly bent / Badly bent / Flattened,Package condition,Arrival by promised date,Package condition,fixed
+W047,few_1_hybrid,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W053,few_1_hybrid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W069,few_1_hybrid,False,Did the retailer agree to repay the full price or just part of it?,Full price / Part of the price / Neither / Undecided,Refund approval,Refund approval,Arrival by promised date,lost
+W074,few_1_hybrid,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W084,few_1_hybrid,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W087,few_1_hybrid,False,Was your prepaid card balance replenished with the money for this return?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W089,few_1_hybrid,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Arrival by promised date,Elapsed delivery time,both wrong
+W090,few_1_hybrid,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,few_1_hybrid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Arrival by promised date,Refund approval,fixed
+W102,few_1_hybrid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W001,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W002,few_1_reranked,False,,,,Arrival by promised date,Arrival by promised date,both wrong
+W003,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W004,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W005,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W006,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W007,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W008,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W009,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W010,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W011,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W012,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W013,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W014,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W015,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W016,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W017,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W018,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W019,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W020,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W021,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W022,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W023,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W024,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W025,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W026,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W027,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W028,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W029,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W030,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W031,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W032,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W033,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W034,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W035,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W036,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W037,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W038,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W039,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W040,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W041,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W042,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W043,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W044,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W045,few_1_reranked,False,,,,Arrival by promised date,Arrival by promised date,both wrong
+W046,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W047,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W048,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W049,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W050,few_1_reranked,False,,,,Arrival by promised date,Arrival by promised date,both wrong
+W051,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W052,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W053,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W054,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W055,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W056,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W057,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W058,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W059,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W060,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W061,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W062,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W063,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W064,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W065,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W066,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W067,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W068,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W069,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W070,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W071,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W072,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W073,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W074,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W075,few_1_reranked,False,,,,Arrival by promised date,Arrival by promised date,both wrong
+W076,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W077,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W078,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W079,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W080,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W081,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W082,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W083,few_1_reranked,False,,,,Arrival by promised date,Arrival by promised date,both wrong
+W084,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W085,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W086,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W087,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W088,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W089,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W090,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W091,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W092,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W093,few_1_reranked,False,,,,Arrival by promised date,Arrival by promised date,both wrong
+W094,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W095,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W096,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W097,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W098,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W099,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W100,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W101,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W102,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W103,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W104,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W105,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W106,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W107,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W108,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W109,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W110,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W111,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W112,few_1_reranked,False,,,,Refund received,Refund received,both wrong
+W113,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W114,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W115,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W116,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W117,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W118,few_1_reranked,False,,,,Package condition,Package condition,both wrong
+W119,few_1_reranked,False,,,,Elapsed delivery time,Elapsed delivery time,both wrong
+W120,few_1_reranked,False,,,,Refund approval,Refund approval,both wrong
+W008,few_3_centroid,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W011,few_3_centroid,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W015,few_3_centroid,False,Did the courier hand over the parcel on the day the retailer had confirmed?,Yes / No / No day specified,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W022,few_3_centroid,False,Was there a wait of more than a fortnight between ordering and receiving your item?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W031,few_3_centroid,False,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W037,few_3_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W053,few_3_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W056,few_3_centroid,False,"When the seller reviewed the photos of the torn packaging, did it agree to a refund?",Yes / No / Awaiting review,Refund approval,Refund approval,Package condition,lost
+W057,few_3_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Package condition,Refund approval,fixed
+W070,few_3_centroid,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W074,few_3_centroid,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W076,few_3_centroid,False,Did you wait at least five days from placing your order to receiving the box?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W078,few_3_centroid,False,Was there an overnight wait between the merchant releasing your refund and the money reaching you?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W084,few_3_centroid,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W085,few_3_centroid,False,"From the date your claim was accepted, how many business days did you wait for the bank credit?",Business days (0 for same day),Refund processing time,Refund received,Elapsed delivery time,both wrong
+W089,few_3_centroid,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W090,few_3_centroid,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,few_3_centroid,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W096,few_3_centroid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W101,few_3_centroid,False,Has your request to have the money returned to your account cleared the store’s review?,Yes / No / Under review,Refund approval,Refund received,Refund approval,fixed
+W102,few_3_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W107,few_3_centroid,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W109,few_3_centroid,False,How many hours separated the seller’s refund confirmation and the increase in your wallet balance?,Hours (decimals allowed),Refund processing time,Refund received,Elapsed delivery time,both wrong
+W111,few_3_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W001,few_3_nearest,False,Was the envelope in your mailbox by the end of the advertised delivery period?,Yes / No,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,few_3_nearest,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Refund approval,Elapsed delivery time,both wrong
+W008,few_3_nearest,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W015,few_3_nearest,False,Did the courier hand over the parcel on the day the retailer had confirmed?,Yes / No / No day specified,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W021,few_3_nearest,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W022,few_3_nearest,False,Was there a wait of more than a fortnight between ordering and receiving your item?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W027,few_3_nearest,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W037,few_3_nearest,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W040,few_3_nearest,False,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Number of nights,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W058,few_3_nearest,False,How many days apart were the date on the refund approval email and the date the credit cleared?,Calendar days (0 for same day),Refund processing time,Refund received,Refund approval,both wrong
+W059,few_3_nearest,False,Which decision appears beside your refund claim in the returns portal?,Accepted / Rejected / Under review,Refund approval,Refund received,Refund approval,fixed
+W070,few_3_nearest,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W075,few_3_nearest,False,Did you have to wait past the latest date in your order confirmation to get the parcel?,Yes / No,Arrival by promised date,Arrival by promised date,Elapsed delivery time,lost
+W076,few_3_nearest,False,Did you wait at least five days from placing your order to receiving the box?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,few_3_nearest,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W087,few_3_nearest,False,Was your prepaid card balance replenished with the money for this return?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W089,few_3_nearest,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Arrival by promised date,Refund approval,both wrong
+W090,few_3_nearest,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W099,few_3_nearest,False,"After the seller approved your request, did a matching deposit appear in your bank account?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W102,few_3_nearest,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W107,few_3_nearest,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,few_3_nearest,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W112,few_3_nearest,False,Have the funds for the returned shoes become available to withdraw?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W116,few_3_nearest,False,"When the store reversed the second charge, how long did your bank take to restore the balance?",Under a day / 1 to under 4 days / 4 days or more,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W117,few_3_nearest,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W007,few_3_top_two,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Refund approval,Elapsed delivery time,both wrong
+W008,few_3_top_two,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W010,few_3_top_two,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,few_3_top_two,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W027,few_3_top_two,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W031,few_3_top_two,False,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W037,few_3_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W048,few_3_top_two,False,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W053,few_3_top_two,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W056,few_3_top_two,False,"When the seller reviewed the photos of the torn packaging, did it agree to a refund?",Yes / No / Awaiting review,Refund approval,Refund approval,Package condition,lost
+W058,few_3_top_two,False,How many days apart were the date on the refund approval email and the date the credit cleared?,Calendar days (0 for same day),Refund processing time,Refund received,Refund approval,both wrong
+W062,few_3_top_two,False,Did more than two weeks pass between the refund authorization and the deposit into your account?,Yes / No / Unsure,Refund processing time,Refund received,Refund approval,both wrong
+W070,few_3_top_two,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W074,few_3_top_two,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W076,few_3_top_two,False,Did you wait at least five days from placing your order to receiving the box?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,few_3_top_two,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W085,few_3_top_two,False,"From the date your claim was accepted, how many business days did you wait for the bank credit?",Business days (0 for same day),Refund processing time,Refund received,Elapsed delivery time,both wrong
+W090,few_3_top_two,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,few_3_top_two,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W102,few_3_top_two,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W106,few_3_top_two,False,Has the amount you paid for the cancelled order been restored to your available balance?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W107,few_3_top_two,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W109,few_3_top_two,False,How many hours separated the seller’s refund confirmation and the increase in your wallet balance?,Hours (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W111,few_3_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W112,few_3_top_two,False,Have the funds for the returned shoes become available to withdraw?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W117,few_3_top_two,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W008,few_3_hybrid,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W010,few_3_hybrid,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,few_3_hybrid,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W027,few_3_hybrid,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Arrival by promised date,Refund received,fixed
+W031,few_3_hybrid,False,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W037,few_3_hybrid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W053,few_3_hybrid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W058,few_3_hybrid,False,How many days apart were the date on the refund approval email and the date the credit cleared?,Calendar days (0 for same day),Refund processing time,Refund received,Refund approval,both wrong
+W077,few_3_hybrid,False,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W078,few_3_hybrid,False,Was there an overnight wait between the merchant releasing your refund and the money reaching you?,Yes / No / Unsure,Refund processing time,Refund received,Refund approval,both wrong
+W083,few_3_hybrid,False,On which day after checkout did the parcel arrive at your door?,Day of checkout / Next day / Second day / Third day / Fourth day or later,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,few_3_hybrid,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W089,few_3_hybrid,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W090,few_3_hybrid,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,few_3_hybrid,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Refund approval,Refund received,both wrong
+W096,few_3_hybrid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W099,few_3_hybrid,False,"After the seller approved your request, did a matching deposit appear in your bank account?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W102,few_3_hybrid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W106,few_3_hybrid,False,Has the amount you paid for the cancelled order been restored to your available balance?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W109,few_3_hybrid,False,How many hours separated the seller’s refund confirmation and the increase in your wallet balance?,Hours (decimals allowed),Refund processing time,Refund received,Refund approval,both wrong
+W111,few_3_hybrid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W112,few_3_hybrid,False,Have the funds for the returned shoes become available to withdraw?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W001,few_3_reranked,False,Was the envelope in your mailbox by the end of the advertised delivery period?,Yes / No,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W009,few_3_reranked,False,Has the seller ruled against your claim for a refund?,Yes / No / Decision pending,Refund approval,Refund received,Refund approval,fixed
+W016,few_3_reranked,False,"Including the time the shop spent packing it, how long did the order take to get to you?",Under a day / 1 to under 3 days / 3 to under 7 days / 7 days or more,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W043,few_3_reranked,False,Did the parcel get to you by the delivery date shown at checkout?,Yes / No / No date shown,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W054,few_3_reranked,False,How would you rate the physical condition of the outer mailer on receipt?,1 (severely damaged) to 5 (intact),Package condition,Refund received,Elapsed delivery time,both wrong
+W057,few_3_reranked,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Package condition,Refund approval,fixed
+W116,few_3_reranked,False,"When the store reversed the second charge, how long did your bank take to restore the balance?",Under a day / 1 to under 4 days / 4 days or more,Refund processing time,Package condition,Elapsed delivery time,both wrong
+W008,few_5_centroid,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W010,few_5_centroid,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,few_5_centroid,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,few_5_centroid,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W031,few_5_centroid,False,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W034,few_5_centroid,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,few_5_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W040,few_5_centroid,False,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Number of nights,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W047,few_5_centroid,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W053,few_5_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W070,few_5_centroid,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,few_5_centroid,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W074,few_5_centroid,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W078,few_5_centroid,False,Was there an overnight wait between the merchant releasing your refund and the money reaching you?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W081,few_5_centroid,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund received,both wrong
+W084,few_5_centroid,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W089,few_5_centroid,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W090,few_5_centroid,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,few_5_centroid,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W096,few_5_centroid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W097,few_5_centroid,False,How soon did the credit for the cancelled order show up after the refund was issued?,Same day / Next day / Later,Refund processing time,Refund approval,Refund received,both wrong
+W102,few_5_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W107,few_5_centroid,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,few_5_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W001,few_5_nearest,False,Was the envelope in your mailbox by the end of the advertised delivery period?,Yes / No,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W008,few_5_nearest,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W010,few_5_nearest,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W021,few_5_nearest,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W027,few_5_nearest,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W034,few_5_nearest,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,few_5_nearest,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W040,few_5_nearest,False,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Number of nights,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W058,few_5_nearest,False,How many days apart were the date on the refund approval email and the date the credit cleared?,Calendar days (0 for same day),Refund processing time,Refund received,Refund approval,both wrong
+W071,few_5_nearest,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W074,few_5_nearest,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W075,few_5_nearest,False,Did you have to wait past the latest date in your order confirmation to get the parcel?,Yes / No,Arrival by promised date,Arrival by promised date,Elapsed delivery time,lost
+W081,few_5_nearest,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund received,both wrong
+W084,few_5_nearest,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W085,few_5_nearest,False,"From the date your claim was accepted, how many business days did you wait for the bank credit?",Business days (0 for same day),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W089,few_5_nearest,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W090,few_5_nearest,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W092,few_5_nearest,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W096,few_5_nearest,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W099,few_5_nearest,False,"After the seller approved your request, did a matching deposit appear in your bank account?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W102,few_5_nearest,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W107,few_5_nearest,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,few_5_nearest,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,few_5_nearest,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W008,few_5_top_two,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W010,few_5_top_two,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W027,few_5_top_two,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W031,few_5_top_two,False,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W034,few_5_top_two,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,few_5_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W040,few_5_top_two,False,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Number of nights,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W053,few_5_top_two,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W058,few_5_top_two,False,How many days apart were the date on the refund approval email and the date the credit cleared?,Calendar days (0 for same day),Refund processing time,Refund received,Refund approval,both wrong
+W062,few_5_top_two,False,Did more than two weeks pass between the refund authorization and the deposit into your account?,Yes / No / Unsure,Refund processing time,Refund received,Refund approval,both wrong
+W071,few_5_top_two,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W074,few_5_top_two,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W084,few_5_top_two,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W089,few_5_top_two,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W092,few_5_top_two,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W102,few_5_top_two,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W107,few_5_top_two,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W109,few_5_top_two,False,How many hours separated the seller’s refund confirmation and the increase in your wallet balance?,Hours (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W111,few_5_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W116,few_5_top_two,False,"When the store reversed the second charge, how long did your bank take to restore the balance?",Under a day / 1 to under 4 days / 4 days or more,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W117,few_5_top_two,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W008,few_5_hybrid,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W010,few_5_hybrid,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W015,few_5_hybrid,False,Did the courier hand over the parcel on the day the retailer had confirmed?,Yes / No / No day specified,Arrival by promised date,Arrival by promised date,Refund approval,lost
+W027,few_5_hybrid,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Arrival by promised date,Refund received,fixed
+W031,few_5_hybrid,False,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W037,few_5_hybrid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,few_5_hybrid,False,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W040,few_5_hybrid,False,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Number of nights,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W053,few_5_hybrid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W056,few_5_hybrid,False,"When the seller reviewed the photos of the torn packaging, did it agree to a refund?",Yes / No / Awaiting review,Refund approval,Refund approval,Package condition,lost
+W058,few_5_hybrid,False,How many days apart were the date on the refund approval email and the date the credit cleared?,Calendar days (0 for same day),Refund processing time,Refund received,Refund approval,both wrong
+W077,few_5_hybrid,False,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W084,few_5_hybrid,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W089,few_5_hybrid,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W092,few_5_hybrid,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Refund approval,Refund received,both wrong
+W099,few_5_hybrid,False,"After the seller approved your request, did a matching deposit appear in your bank account?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W102,few_5_hybrid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W109,few_5_hybrid,False,How many hours separated the seller’s refund confirmation and the increase in your wallet balance?,Hours (decimals allowed),Refund processing time,Refund received,Refund approval,both wrong
+W111,few_5_hybrid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,few_5_hybrid,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,few_5_reranked,True,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W015,few_5_reranked,True,Did the courier hand over the parcel on the day the retailer had confirmed?,Yes / No / No day specified,Arrival by promised date,Arrival by promised date,Refund approval,lost
+W036,few_5_reranked,True,Have you been told that the sale is final and your money-back request was declined?,Yes / No / No response yet,Refund approval,Refund approval,Refund received,lost
+W037,few_5_reranked,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W039,few_5_reranked,True,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Refund received,Elapsed delivery time,both wrong
+W050,few_5_reranked,True,Was the meal at your door within an hour of ordering?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W062,few_5_reranked,True,Did more than two weeks pass between the refund authorization and the deposit into your account?,Yes / No / Unsure,Refund processing time,Refund received,Elapsed delivery time,both wrong
+W081,few_5_reranked,True,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund received,Refund approval,both wrong
+W083,few_5_reranked,True,On which day after checkout did the parcel arrive at your door?,Day of checkout / Next day / Second day / Third day / Fourth day or later,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W103,few_5_reranked,True,"By the end of the time window shown on the tracking page, had the driver left your package?",Yes / No / Unsure,Arrival by promised date,Refund received,Package condition,both wrong
+W106,few_5_reranked,True,Has the amount you paid for the cancelled order been restored to your available balance?,Yes / No / Unsure,Refund received,Elapsed delivery time,Refund received,fixed
+W007,kw0%_flat_centroid,True,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw0%_flat_centroid,True,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,kw0%_flat_centroid,True,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,kw0%_flat_centroid,True,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,kw0%_flat_centroid,True,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw0%_flat_centroid,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw0%_flat_centroid,True,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw0%_flat_centroid,True,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw0%_flat_centroid,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W070,kw0%_flat_centroid,True,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W081,kw0%_flat_centroid,True,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw0%_flat_centroid,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W089,kw0%_flat_centroid,True,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W090,kw0%_flat_centroid,True,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,kw0%_flat_centroid,True,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw0%_flat_centroid,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw0%_flat_centroid,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw0%_flat_centroid,True,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw0%_flat_centroid,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,kw0%_routed_centroid,True,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw0%_routed_centroid,True,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,kw0%_routed_centroid,True,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,kw0%_routed_centroid,True,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,kw0%_routed_centroid,True,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw0%_routed_centroid,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw0%_routed_centroid,True,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw0%_routed_centroid,True,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw0%_routed_centroid,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw0%_routed_centroid,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw0%_routed_centroid,True,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw0%_routed_centroid,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw0%_routed_centroid,True,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw0%_routed_centroid,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W090,kw0%_routed_centroid,True,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,kw0%_routed_centroid,True,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw0%_routed_centroid,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw0%_routed_centroid,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw0%_routed_centroid,True,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw0%_routed_centroid,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,kw0%_flat_top_two,True,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw0%_flat_top_two,True,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W027,kw0%_flat_top_two,True,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W034,kw0%_flat_top_two,True,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw0%_flat_top_two,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W053,kw0%_flat_top_two,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W071,kw0%_flat_top_two,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Refund processing time,Refund approval,lost
+W081,kw0%_flat_top_two,True,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw0%_flat_top_two,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W102,kw0%_flat_top_two,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw0%_flat_top_two,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw0%_flat_top_two,True,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw0%_flat_top_two,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw0%_flat_top_two,True,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W007,kw0%_routed_top_two,True,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw0%_routed_top_two,True,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W027,kw0%_routed_top_two,True,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W034,kw0%_routed_top_two,True,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw0%_routed_top_two,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W053,kw0%_routed_top_two,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw0%_routed_top_two,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Arrival by promised date,Refund approval,fixed
+W071,kw0%_routed_top_two,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W081,kw0%_routed_top_two,True,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw0%_routed_top_two,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W102,kw0%_routed_top_two,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw0%_routed_top_two,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw0%_routed_top_two,True,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw0%_routed_top_two,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,kw0%_hybrid_route_only,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw0%_hybrid_route_only,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,kw0%_hybrid_route_only,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,kw0%_hybrid_route_only,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,kw0%_hybrid_route_only,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw0%_hybrid_route_only,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw0%_hybrid_route_only,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw0%_hybrid_route_only,False,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw0%_hybrid_route_only,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw0%_hybrid_route_only,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw0%_hybrid_route_only,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw0%_hybrid_route_only,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw0%_hybrid_route_only,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw0%_hybrid_route_only,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W090,kw0%_hybrid_route_only,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,kw0%_hybrid_route_only,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw0%_hybrid_route_only,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw0%_hybrid_route_only,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw0%_hybrid_route_only,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw0%_hybrid_route_only,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,kw10%_flat_centroid,True,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw10%_flat_centroid,True,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W037,kw10%_flat_centroid,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw10%_flat_centroid,True,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw10%_flat_centroid,True,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw10%_flat_centroid,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw10%_flat_centroid,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw10%_flat_centroid,True,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw10%_flat_centroid,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W077,kw10%_flat_centroid,True,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W081,kw10%_flat_centroid,True,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund received,Refund processing time,fixed
+W089,kw10%_flat_centroid,True,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W096,kw10%_flat_centroid,True,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W101,kw10%_flat_centroid,True,Has your request to have the money returned to your account cleared the store’s review?,Yes / No / Under review,Refund approval,Refund received,Refund approval,fixed
+W102,kw10%_flat_centroid,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw10%_flat_centroid,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw10%_flat_centroid,True,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw10%_flat_centroid,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,kw10%_routed_centroid,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw10%_routed_centroid,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W037,kw10%_routed_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw10%_routed_centroid,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw10%_routed_centroid,False,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw10%_routed_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw10%_routed_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw10%_routed_centroid,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw10%_routed_centroid,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W077,kw10%_routed_centroid,False,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W081,kw10%_routed_centroid,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund received,Refund processing time,fixed
+W096,kw10%_routed_centroid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W101,kw10%_routed_centroid,False,Has your request to have the money returned to your account cleared the store’s review?,Yes / No / Under review,Refund approval,Refund received,Refund approval,fixed
+W102,kw10%_routed_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw10%_routed_centroid,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw10%_routed_centroid,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw10%_routed_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W010,kw10%_flat_top_two,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W027,kw10%_flat_top_two,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W037,kw10%_flat_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W050,kw10%_flat_top_two,False,Was the meal at your door within an hour of ordering?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W053,kw10%_flat_top_two,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W071,kw10%_flat_top_two,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Refund processing time,Refund approval,lost
+W077,kw10%_flat_top_two,False,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W081,kw10%_flat_top_two,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw10%_flat_top_two,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W102,kw10%_flat_top_two,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw10%_flat_top_two,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw10%_flat_top_two,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw10%_flat_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw10%_flat_top_two,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Refund approval,Arrival by promised date,fixed
+W007,kw10%_routed_top_two,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw10%_routed_top_two,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W027,kw10%_routed_top_two,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W037,kw10%_routed_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W050,kw10%_routed_top_two,False,Was the meal at your door within an hour of ordering?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W053,kw10%_routed_top_two,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw10%_routed_top_two,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Arrival by promised date,Refund approval,fixed
+W071,kw10%_routed_top_two,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W077,kw10%_routed_top_two,False,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W081,kw10%_routed_top_two,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw10%_routed_top_two,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W102,kw10%_routed_top_two,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw10%_routed_top_two,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw10%_routed_top_two,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw10%_routed_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw10%_routed_top_two,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W007,kw10%_hybrid_route_only,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,kw10%_hybrid_route_only,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,kw10%_hybrid_route_only,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,kw10%_hybrid_route_only,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,kw10%_hybrid_route_only,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw10%_hybrid_route_only,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw10%_hybrid_route_only,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw10%_hybrid_route_only,False,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw10%_hybrid_route_only,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw10%_hybrid_route_only,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw10%_hybrid_route_only,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw10%_hybrid_route_only,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw10%_hybrid_route_only,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw10%_hybrid_route_only,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W090,kw10%_hybrid_route_only,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,kw10%_hybrid_route_only,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw10%_hybrid_route_only,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw10%_hybrid_route_only,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw10%_hybrid_route_only,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw10%_hybrid_route_only,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,kw20%_flat_centroid,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W037,kw20%_flat_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,kw20%_flat_centroid,False,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W047,kw20%_flat_centroid,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W053,kw20%_flat_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw20%_flat_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw20%_flat_centroid,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw20%_flat_centroid,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw20%_flat_centroid,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund received,Refund processing time,fixed
+W096,kw20%_flat_centroid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw20%_flat_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw20%_flat_centroid,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw20%_flat_centroid,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw20%_flat_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W113,kw20%_flat_centroid,False,How many minutes did it take for the groceries to arrive after you submitted the order?,Number of minutes,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W037,kw20%_routed_centroid,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,kw20%_routed_centroid,True,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W047,kw20%_routed_centroid,True,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W053,kw20%_routed_centroid,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw20%_routed_centroid,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw20%_routed_centroid,True,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw20%_routed_centroid,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw20%_routed_centroid,True,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund received,Refund processing time,fixed
+W096,kw20%_routed_centroid,True,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw20%_routed_centroid,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw20%_routed_centroid,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw20%_routed_centroid,True,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw20%_routed_centroid,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W113,kw20%_routed_centroid,True,How many minutes did it take for the groceries to arrive after you submitted the order?,Number of minutes,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W010,kw20%_flat_top_two,True,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W015,kw20%_flat_top_two,True,Did the courier hand over the parcel on the day the retailer had confirmed?,Yes / No / No day specified,Arrival by promised date,Arrival by promised date,Refund approval,lost
+W021,kw20%_flat_top_two,True,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W027,kw20%_flat_top_two,True,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W037,kw20%_flat_top_two,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,kw20%_flat_top_two,True,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W053,kw20%_flat_top_two,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W056,kw20%_flat_top_two,True,"When the seller reviewed the photos of the torn packaging, did it agree to a refund?",Yes / No / Awaiting review,Refund approval,Refund approval,Package condition,lost
+W062,kw20%_flat_top_two,True,Did more than two weeks pass between the refund authorization and the deposit into your account?,Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W071,kw20%_flat_top_two,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Refund processing time,Refund approval,lost
+W077,kw20%_flat_top_two,True,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W084,kw20%_flat_top_two,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W099,kw20%_flat_top_two,True,"After the seller approved your request, did a matching deposit appear in your bank account?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W102,kw20%_flat_top_two,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw20%_flat_top_two,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W111,kw20%_flat_top_two,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw20%_flat_top_two,True,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W010,kw20%_routed_top_two,True,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W021,kw20%_routed_top_two,True,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W027,kw20%_routed_top_two,True,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W037,kw20%_routed_top_two,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,kw20%_routed_top_two,True,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W053,kw20%_routed_top_two,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw20%_routed_top_two,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W062,kw20%_routed_top_two,True,Did more than two weeks pass between the refund authorization and the deposit into your account?,Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W071,kw20%_routed_top_two,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W077,kw20%_routed_top_two,True,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W084,kw20%_routed_top_two,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W099,kw20%_routed_top_two,True,"After the seller approved your request, did a matching deposit appear in your bank account?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W102,kw20%_routed_top_two,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw20%_routed_top_two,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W111,kw20%_routed_top_two,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw20%_routed_top_two,True,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W010,kw20%_hybrid_route_only,True,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,kw20%_hybrid_route_only,True,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,kw20%_hybrid_route_only,True,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,kw20%_hybrid_route_only,True,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw20%_hybrid_route_only,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw20%_hybrid_route_only,True,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw20%_hybrid_route_only,True,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw20%_hybrid_route_only,True,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw20%_hybrid_route_only,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw20%_hybrid_route_only,True,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw20%_hybrid_route_only,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw20%_hybrid_route_only,True,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw20%_hybrid_route_only,True,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W090,kw20%_hybrid_route_only,True,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,kw20%_hybrid_route_only,True,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw20%_hybrid_route_only,True,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw20%_hybrid_route_only,True,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw20%_hybrid_route_only,True,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw20%_hybrid_route_only,True,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W037,kw30%_flat_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,kw30%_flat_centroid,False,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W053,kw30%_flat_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw30%_flat_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W062,kw30%_flat_centroid,False,Did more than two weeks pass between the refund authorization and the deposit into your account?,Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W071,kw30%_flat_centroid,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw30%_flat_centroid,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund received,Refund processing time,fixed
+W102,kw30%_flat_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw30%_flat_centroid,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W111,kw30%_flat_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw30%_flat_centroid,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W037,kw30%_routed_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,kw30%_routed_centroid,False,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W053,kw30%_routed_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw30%_routed_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W062,kw30%_routed_centroid,False,Did more than two weeks pass between the refund authorization and the deposit into your account?,Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W071,kw30%_routed_centroid,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw30%_routed_centroid,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund received,Refund processing time,fixed
+W102,kw30%_routed_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw30%_routed_centroid,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W111,kw30%_routed_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw30%_routed_centroid,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W021,kw30%_flat_top_two,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W027,kw30%_flat_top_two,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Arrival by promised date,Refund received,fixed
+W037,kw30%_flat_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,kw30%_flat_top_two,False,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W053,kw30%_flat_top_two,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W071,kw30%_flat_top_two,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Refund processing time,Refund approval,lost
+W077,kw30%_flat_top_two,False,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W083,kw30%_flat_top_two,False,On which day after checkout did the parcel arrive at your door?,Day of checkout / Next day / Second day / Third day / Fourth day or later,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,kw30%_flat_top_two,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W099,kw30%_flat_top_two,False,"After the seller approved your request, did a matching deposit appear in your bank account?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W102,kw30%_flat_top_two,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw30%_flat_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw30%_flat_top_two,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W021,kw30%_routed_top_two,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W027,kw30%_routed_top_two,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund processing time,Refund received,fixed
+W037,kw30%_routed_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W039,kw30%_routed_top_two,False,Did the driver make the noon deadline you paid extra for?,Yes / No,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W053,kw30%_routed_top_two,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw30%_routed_top_two,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W071,kw30%_routed_top_two,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W077,kw30%_routed_top_two,False,Is the voucher balance you used for this purchase available to spend again after the refund?,Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W083,kw30%_routed_top_two,False,On which day after checkout did the parcel arrive at your door?,Day of checkout / Next day / Second day / Third day / Fourth day or later,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W084,kw30%_routed_top_two,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W099,kw30%_routed_top_two,False,"After the seller approved your request, did a matching deposit appear in your bank account?",Yes / No / Unsure,Refund received,Refund received,Refund approval,lost
+W102,kw30%_routed_top_two,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw30%_routed_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W117,kw30%_routed_top_two,False,Did you receive the replacement by the new deadline the support agent gave you?,Yes / No / No new deadline,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W010,kw30%_hybrid_route_only,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,kw30%_hybrid_route_only,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,kw30%_hybrid_route_only,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,kw30%_hybrid_route_only,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw30%_hybrid_route_only,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw30%_hybrid_route_only,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw30%_hybrid_route_only,False,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw30%_hybrid_route_only,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw30%_hybrid_route_only,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,kw30%_hybrid_route_only,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw30%_hybrid_route_only,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw30%_hybrid_route_only,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw30%_hybrid_route_only,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W090,kw30%_hybrid_route_only,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,kw30%_hybrid_route_only,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw30%_hybrid_route_only,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw30%_hybrid_route_only,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,kw30%_hybrid_route_only,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw30%_hybrid_route_only,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W017,kw50%_flat_centroid,False,Did the outside of the parcel look as though it had been opened and sealed again?,Yes / No / Unsure,Package condition,Arrival by promised date,Package condition,fixed
+W037,kw50%_flat_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W046,kw50%_flat_centroid,False,How well did the mailing tube hold its shape during delivery?,Kept its shape / Slightly bent / Badly bent / Flattened,Package condition,Arrival by promised date,Package condition,fixed
+W053,kw50%_flat_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund approval,both wrong
+W057,kw50%_flat_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Arrival by promised date,both wrong
+W083,kw50%_flat_centroid,False,On which day after checkout did the parcel arrive at your door?,Day of checkout / Next day / Second day / Third day / Fourth day or later,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W105,kw50%_flat_centroid,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W110,kw50%_flat_centroid,False,How much time elapsed between buying the item and the courier handing it to you?,Under 12 hours / 12 to under 24 hours / 24 to under 48 hours / 48 hours or more,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W118,kw50%_flat_centroid,False,Did the outer carton arrive with a corner pushed in?,Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W017,kw50%_routed_centroid,False,Did the outside of the parcel look as though it had been opened and sealed again?,Yes / No / Unsure,Package condition,Arrival by promised date,Package condition,fixed
+W027,kw50%_routed_centroid,False,Has the reimbursement for your missing order cleared at your bank?,Yes / No / Unsure,Refund received,Refund processing time,Refund received,fixed
+W037,kw50%_routed_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W046,kw50%_routed_centroid,False,How well did the mailing tube hold its shape during delivery?,Kept its shape / Slightly bent / Badly bent / Flattened,Package condition,Arrival by promised date,Package condition,fixed
+W053,kw50%_routed_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund approval,both wrong
+W057,kw50%_routed_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Arrival by promised date,both wrong
+W071,kw50%_routed_centroid,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W083,kw50%_routed_centroid,False,On which day after checkout did the parcel arrive at your door?,Day of checkout / Next day / Second day / Third day / Fourth day or later,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W105,kw50%_routed_centroid,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W106,kw50%_routed_centroid,False,Has the amount you paid for the cancelled order been restored to your available balance?,Yes / No / Unsure,Refund received,Refund received,Elapsed delivery time,lost
+W110,kw50%_routed_centroid,False,How much time elapsed between buying the item and the courier handing it to you?,Under 12 hours / 12 to under 24 hours / 24 to under 48 hours / 48 hours or more,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W118,kw50%_routed_centroid,False,Did the outer carton arrive with a corner pushed in?,Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W017,kw50%_flat_top_two,False,Did the outside of the parcel look as though it had been opened and sealed again?,Yes / No / Unsure,Package condition,Arrival by promised date,Package condition,fixed
+W037,kw50%_flat_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W042,kw50%_flat_top_two,False,How many hours after you placed the order did your building’s front desk receive it?,Number of hours / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W052,kw50%_flat_top_two,False,Did you find a puncture in the padded mailer when you took it out of the mailbox?,Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W070,kw50%_flat_top_two,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W071,kw50%_flat_top_two,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W082,kw50%_flat_top_two,False,Was your claim for the late-delivery refund upheld?,Yes / No / Awaiting a decision,Refund approval,Refund approval,Arrival by promised date,lost
+W092,kw50%_flat_top_two,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Refund processing time,Refund received,lost
+W106,kw50%_flat_top_two,False,Has the amount you paid for the cancelled order been restored to your available balance?,Yes / No / Unsure,Refund received,Elapsed delivery time,Arrival by promised date,both wrong
+W111,kw50%_flat_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W017,kw50%_routed_top_two,False,Did the outside of the parcel look as though it had been opened and sealed again?,Yes / No / Unsure,Package condition,Arrival by promised date,Package condition,fixed
+W037,kw50%_routed_top_two,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W042,kw50%_routed_top_two,False,How many hours after you placed the order did your building’s front desk receive it?,Number of hours / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W052,kw50%_routed_top_two,False,Did you find a puncture in the padded mailer when you took it out of the mailbox?,Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W057,kw50%_routed_top_two,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Arrival by promised date,both wrong
+W070,kw50%_routed_top_two,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W071,kw50%_routed_top_two,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W092,kw50%_routed_top_two,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Refund processing time,Refund received,lost
+W106,kw50%_routed_top_two,False,Has the amount you paid for the cancelled order been restored to your available balance?,Yes / No / Unsure,Refund received,Refund received,Arrival by promised date,lost
+W111,kw50%_routed_top_two,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W010,kw50%_hybrid_route_only,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,kw50%_hybrid_route_only,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,kw50%_hybrid_route_only,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,kw50%_hybrid_route_only,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,kw50%_hybrid_route_only,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,kw50%_hybrid_route_only,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,kw50%_hybrid_route_only,False,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,kw50%_hybrid_route_only,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,kw50%_hybrid_route_only,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Arrival by promised date,both wrong
+W070,kw50%_hybrid_route_only,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,kw50%_hybrid_route_only,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,kw50%_hybrid_route_only,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,kw50%_hybrid_route_only,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W090,kw50%_hybrid_route_only,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,kw50%_hybrid_route_only,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,kw50%_hybrid_route_only,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,kw50%_hybrid_route_only,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W106,kw50%_hybrid_route_only,False,Has the amount you paid for the cancelled order been restored to your available balance?,Yes / No / Unsure,Refund received,Refund received,Arrival by promised date,lost
+W107,kw50%_hybrid_route_only,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,kw50%_hybrid_route_only,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W008,hierarchy_5_flat,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W010,hierarchy_5_flat,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,hierarchy_5_flat,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,hierarchy_5_flat,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W031,hierarchy_5_flat,False,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W034,hierarchy_5_flat,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,hierarchy_5_flat,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W040,hierarchy_5_flat,False,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Number of nights,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W047,hierarchy_5_flat,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W053,hierarchy_5_flat,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W070,hierarchy_5_flat,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,hierarchy_5_flat,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W074,hierarchy_5_flat,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W078,hierarchy_5_flat,False,Was there an overnight wait between the merchant releasing your refund and the money reaching you?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W081,hierarchy_5_flat,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund received,both wrong
+W084,hierarchy_5_flat,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W089,hierarchy_5_flat,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W090,hierarchy_5_flat,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W092,hierarchy_5_flat,False,How many minutes did it take for the refund to reach your payment app once the seller sent it?,Number of minutes,Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W096,hierarchy_5_flat,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W097,hierarchy_5_flat,False,How soon did the credit for the cancelled order show up after the refund was issued?,Same day / Next day / Later,Refund processing time,Refund approval,Refund received,both wrong
+W102,hierarchy_5_flat,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W107,hierarchy_5_flat,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,hierarchy_5_flat,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W008,hierarchy_5_routed_centroid,False,How soon after the merchant signed off on your refund could you withdraw the money?,Same day / Next day / Two to three days later / Four or more days later,Refund processing time,Refund received,Refund approval,both wrong
+W010,hierarchy_5_routed_centroid,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,hierarchy_5_routed_centroid,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,hierarchy_5_routed_centroid,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W031,hierarchy_5_routed_centroid,False,How long was the gap between the store marking your refund as sent and the bank showing it as posted?,Calendar days (0 for same day),Refund processing time,Refund approval,Refund received,both wrong
+W034,hierarchy_5_routed_centroid,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,hierarchy_5_routed_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W040,hierarchy_5_routed_centroid,False,How many nights passed between the shop agreeing to reimburse you and the funds clearing?,Number of nights,Refund processing time,Refund received,Refund approval,both wrong
+W047,hierarchy_5_routed_centroid,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W053,hierarchy_5_routed_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund approval,Refund received,fixed
+W057,hierarchy_5_routed_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,hierarchy_5_routed_centroid,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,hierarchy_5_routed_centroid,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund approval,both wrong
+W074,hierarchy_5_routed_centroid,False,Was the credit on your prepaid card available less than an hour after the shop issued the refund?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W078,hierarchy_5_routed_centroid,False,Was there an overnight wait between the merchant releasing your refund and the money reaching you?,Yes / No / Unsure,Refund processing time,Refund approval,Refund received,both wrong
+W081,hierarchy_5_routed_centroid,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund received,both wrong
+W084,hierarchy_5_routed_centroid,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W089,hierarchy_5_routed_centroid,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W090,hierarchy_5_routed_centroid,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,hierarchy_5_routed_centroid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W097,hierarchy_5_routed_centroid,False,How soon did the credit for the cancelled order show up after the refund was issued?,Same day / Next day / Later,Refund processing time,Refund approval,Refund received,both wrong
+W102,hierarchy_5_routed_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W107,hierarchy_5_routed_centroid,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,hierarchy_5_routed_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W037,hierarchy_5_routed_llm,True,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W057,hierarchy_5_routed_llm,True,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W071,hierarchy_5_routed_llm,True,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Package condition,Refund received,both wrong
+W089,hierarchy_5_routed_llm,True,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W007,hierarchy_6_flat,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,hierarchy_6_flat,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,hierarchy_6_flat,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,hierarchy_6_flat,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,hierarchy_6_flat,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,hierarchy_6_flat,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,hierarchy_6_flat,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,hierarchy_6_flat,False,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,hierarchy_6_flat,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W070,hierarchy_6_flat,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W081,hierarchy_6_flat,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,hierarchy_6_flat,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W089,hierarchy_6_flat,False,Did your bank take more than five working days to post the credit once the store issued it?,Yes / No / Unsure,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W090,hierarchy_6_flat,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,hierarchy_6_flat,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,hierarchy_6_flat,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,hierarchy_6_flat,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,hierarchy_6_flat,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,hierarchy_6_flat,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,hierarchy_6_routed_centroid,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W010,hierarchy_6_routed_centroid,False,How many days late did the shipment arrive compared with the seller’s original estimate?,Days late (0 if on time or early),Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W011,hierarchy_6_routed_centroid,False,"Has the retailer committed to paying you back, even if the credit has yet to appear?",Yes / No / Unsure,Refund approval,Refund approval,Refund received,lost
+W021,hierarchy_6_routed_centroid,False,Can you locate the store’s refund among the completed transactions in your payment app?,Yes / No,Refund received,Refund received,Refund approval,lost
+W034,hierarchy_6_routed_centroid,False,"Even though the carton was damaged, did it get there on schedule?",Yes / No / No schedule given,Arrival by promised date,Arrival by promised date,Package condition,lost
+W037,hierarchy_6_routed_centroid,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W047,hierarchy_6_routed_centroid,False,"For your on-time delivery, was the shipping carton in one piece when you received it?",Yes / No,Package condition,Arrival by promised date,Package condition,fixed
+W048,hierarchy_6_routed_centroid,False,"For a refund issued on Friday, did you have the funds back before the following Monday?",Yes / No / Unsure,Refund processing time,Refund received,Refund processing time,fixed
+W053,hierarchy_6_routed_centroid,False,How much of the refund you were promised has reached you so far?,All of it / Some of it / None of it / Unsure,Refund received,Refund processing time,Refund received,fixed
+W057,hierarchy_6_routed_centroid,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W070,hierarchy_6_routed_centroid,False,Did you have the parcel in hand less than 24 hours after you bought it?,Yes / No,Elapsed delivery time,Arrival by promised date,Elapsed delivery time,fixed
+W071,hierarchy_6_routed_centroid,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Elapsed delivery time,Refund processing time,fixed
+W081,hierarchy_6_routed_centroid,False,Was the money back on your card by the end of the day the seller authorized the refund?,Yes / No,Refund processing time,Refund approval,Refund processing time,fixed
+W084,hierarchy_6_routed_centroid,False,Did the gift reach its recipient within two days of your purchase?,Yes / No / Unsure,Elapsed delivery time,Elapsed delivery time,Arrival by promised date,lost
+W090,hierarchy_6_routed_centroid,False,"Are you still out of pocket for the item you returned, despite the refund notice?",Yes / No / Unsure,Refund received,Refund approval,Refund received,fixed
+W096,hierarchy_6_routed_centroid,False,Did the merchant give the go-ahead to return the money to your debit card?,Yes / No / Still waiting for a decision,Refund approval,Refund received,Refund approval,fixed
+W102,hierarchy_6_routed_centroid,False,How close was the actual arrival to the delivery date printed on your invoice?,Two or more days early / One day early / On that date / One day late / Two or more days late,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W105,hierarchy_6_routed_centroid,False,Did the refund clear within the three days the shop quoted when it approved your claim?,Yes / No / Unsure,Refund processing time,Refund approval,Refund processing time,fixed
+W107,hierarchy_6_routed_centroid,False,How did the delivery time compare with the appointment you booked?,Before the slot / Within the slot / After the slot,Arrival by promised date,Elapsed delivery time,Arrival by promised date,fixed
+W111,hierarchy_6_routed_centroid,False,Was the box dropped off earlier than the earliest time you were quoted?,Yes / No / No time quoted,Arrival by promised date,Package condition,Arrival by promised date,fixed
+W007,hierarchy_6_routed_llm,False,Did you have to wait ten days or more after approval to get the cost of shipping back?,Yes / No,Refund processing time,Elapsed delivery time,Refund received,both wrong
+W037,hierarchy_6_routed_llm,False,Have you received the money the courier promised to pay back for the damaged parcel?,Yes / No / Unsure,Refund received,Package condition,Refund received,fixed
+W057,hierarchy_6_routed_llm,False,What did the marketplace decide about reimbursing you for the missing parcel?,Full reimbursement / Partial reimbursement / Denied / Still reviewing,Refund approval,Elapsed delivery time,Refund approval,fixed
+W071,hierarchy_6_routed_llm,False,How long after the store agreed to pay for the damaged item did you receive the money?,Days (decimals allowed),Refund processing time,Package condition,Refund received,both wrong

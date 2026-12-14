@@ -568,6 +568,10 @@ The main change was how we used the same embeddings. We moved from comparing eve
 
 We replayed the 56 existing configurations plus three fixed-count clustering baselines. K-means led unsupervised clustering with pair F1 of 0.583. With five examples per intent, Top two matched 104 of 120 reference labels. The two hybrid routing configurations that got 18/18 on survey two matched 98 and 100 labels. [See the benchmark and two questions where Top two and centroid disagreed](FOURTH-SURVEY.md).
 
+### Switching embedding models
+
+[Replaying all 59 configurations with OpenAI embeddings](EMBEDDINGS.md) raised K-means pair F1 from 0.583 to 0.879. Hybrid centroid corrected 17 classifications and introduced one new error. That error, W077, shows how the keyword score can reverse the semantic decision.
+
 ## Next experiments
 
 ### 16. Test whether definitions clarify the boundaries
@@ -577,6 +581,6 @@ These items are planned and remain on hold. They have no reported scores.
 1. **Embed intent definitions.** Describe the measurement explicitly. For example, refund processing time measures the interval from authorization or issuance to the customer receiving the money. Compare the question with that definition and combine the signal with the existing centroid and keyword scores. Qwen already saw short definitions in its prompt. Here the definitions would become vectors in the centroid classifier.
 2. **Add hard negatives.** For *Refund processing time*, “How many days did the refund take?” is a positive example. “Was your refund approved?” and “Did the money reach your account?” are related questions that belong elsewhere. Test whether using these exclusions reduces confusion.
 3. **Validate on [survey four](../data/fourth-survey/README.md).** The 120 questions and reference labels are frozen. Keep the sample out of tuning and example selection. Compare the baseline, the baseline with definitions and the version with both definitions and hard negatives. Measure accuracy, macro F1 and pair F1. Independent review would strengthen the reference labels.
-4. **Finish with the same benchmark for every method.** Use the same fourth-survey questions and reference labels across all runs, including the unsupervised methods above. Compare embedding models first, then hold retrieval fixed when comparing local and OpenAI classifiers. Record quality, latency and cost.
+4. **Compare classifiers.** Hold retrieval fixed when comparing local and OpenAI classifiers on the same 120 questions. Record quality, latency and cost.
 
 [Track the TODOs](../README.md#to-do) · [Reproduce the experiments](../README.md#reproduce-the-comparisons) · [Return to the project](../README.md)

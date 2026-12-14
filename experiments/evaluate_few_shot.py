@@ -62,9 +62,14 @@ def model_scores(pool: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, 
     if not texts.index.is_unique or texts.str.strip().str.casefold().duplicated().any():
         raise ValueError("Seed and evaluation rows must have distinct IDs and wording.")
     vectors = pd.DataFrame(normalize(embed_questions(texts.tolist())), index=texts.index)
+    return vectors, cross_scores(pool, test)
+
+
+def cross_scores(pool: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+    """TinyBERT reads the question and example texts directly."""
     model = CrossEncoder(RERANKER, device="cpu")
     scores = model.predict(list(product(test.question, pool.question)), show_progress_bar=False)
-    return vectors, pd.DataFrame(scores.reshape(len(test), -1), index=test.index, columns=pool.index)
+    return pd.DataFrame(scores.reshape(len(test), -1), index=test.index, columns=pool.index)
 
 
 def predict(seeds: pd.DataFrame, test: pd.DataFrame, vectors: pd.DataFrame,

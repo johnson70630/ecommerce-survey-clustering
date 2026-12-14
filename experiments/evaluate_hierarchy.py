@@ -34,7 +34,7 @@ SYSTEM = ("You classify eCommerce survey questions by the measurement they ask a
           "Select the best matching intent. Reply with only its letter.")
 
 
-def inputs(survey: Path = SURVEY):
+def inputs(survey: Path = SURVEY, *, encoder=embed_questions):
     original = load_pool()
     path = SEEDS / "refund-time-seeds.csv"
     extra = load_questions(path).set_index("id")
@@ -46,7 +46,7 @@ def inputs(survey: Path = SURVEY):
         raise ValueError("Seeds and queries need distinct IDs and wording.")
     if set(pool.group) != set(INTENTS) or not pool.groupby("group").size().eq(5).all():
         raise ValueError("Expected five seeds per intent.")
-    vectors = pd.DataFrame(normalize(embed_questions(texts.tolist())), index=texts.index)
+    vectors = pd.DataFrame(normalize(encoder(texts.tolist())), index=texts.index)
     return pool, test, vectors
 
 

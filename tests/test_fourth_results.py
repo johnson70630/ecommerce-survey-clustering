@@ -9,17 +9,17 @@ from sklearn.metrics import adjusted_rand_score
 from experiments.paths import DATA, EXAMPLES
 from experiments.reports.comparison import best_by_method, compare, fixed_count_runs, score
 
-OUTPUT = EXAMPLES / "fourth-survey"
-
 
 class FourthResultsTests(unittest.TestCase):
+    output = EXAMPLES / "fourth-survey"
+
     @classmethod
     def setUpClass(cls):
         cls.test = pd.read_csv(DATA / "fourth-survey/blind-review.csv", index_col="id")
         cls.truth = pd.read_csv(DATA / "fourth-survey/author-key.csv", index_col="id").reference_group
-        cls.pred = pd.read_csv(OUTPUT / "predictions.csv", index_col="id")
-        cls.review = pd.read_csv(OUTPUT / "review.csv", index_col="id")
-        cls.metrics = pd.read_csv(OUTPUT / "metrics.csv", index_col="run")
+        cls.pred = pd.read_csv(cls.output / "predictions.csv", index_col="id")
+        cls.review = pd.read_csv(cls.output / "review.csv", index_col="id")
+        cls.metrics = pd.read_csv(cls.output / "metrics.csv", index_col="run")
 
     def test_same_ids_and_preselected_runs(self):
         configs = [*compare(), *fixed_count_runs()]
@@ -66,7 +66,7 @@ class FourthResultsTests(unittest.TestCase):
                     self.assertEqual(errors, "" if pd.isna(row.wrong_ids) else row.wrong_ids)
 
     def test_saved_routes(self):
-        traces = json.loads((OUTPUT / "hierarchy.json").read_text(encoding="utf-8"))
+        traces = json.loads((self.output / "hierarchy.json").read_text(encoding="utf-8"))
         for count in ("5", "6"):
             rows = traces["runs"][count]
             self.assertCountEqual([r["id"] for r in rows], self.test.index)
@@ -74,7 +74,11 @@ class FourthResultsTests(unittest.TestCase):
                 self.assertEqual(row["question"], self.test.at[row["id"], "question"])
                 self.assertEqual(max(row["choices"], key=row["choices"].get),
                                  self.pred.at[row["id"], f"hierarchy_{count}_routed_llm"])
-        scores = pd.read_csv(OUTPUT / "routing-scores.csv")
+        scores = pd.read_csv(self.output / "routing-scores.csv")
         self.assertTrue(scores.groupby("id").size().eq(8).all())
         self.assertEqual(len(scores), 960)
         self.assertLess((scores.hybrid - .8 * scores.semantic - .2 * scores.keyword).abs().max(), 1e-6)
+
+
+class OpenAIResultsTests(FourthResultsTests):
+    output = EXAMPLES / "fourth-survey-openai"

@@ -47,14 +47,14 @@ def fixed_runs(pool, test, vectors, output):
 
     original = pool[pool.group != hierarchy.EXTRA]
     first = original.loc[list(next(few.selections(original, 1)))]
-    scores, _ = retrieval.retrieve(test.question, first.question)
+    scores, _ = retrieval.retrieve(test.question, first.question, embeddings=vectors)
     scores["group"] = scores.seed_id.map(first.group)
     candidates = retrieval.rerank(scores, test.question, first.question)
     yield "nearest_seed", old.loc["nearest_seed"], retrieval.winners(scores, "embedding"), 5
     yield "hybrid_seed", old.loc["hybrid"], retrieval.winners(scores, "hybrid"), 5
     yield "rerank_global3", old.loc["reranked"], retrieval.winners(candidates, "reranker"), 5
 
-    _, cross = few.model_scores(original, test)
+    cross = few.cross_scores(original, test)
     fixed = baseline("few-shot")
     for shots, configs in fixed.groupby("shots"):
         seeds = original.loc[configs.iloc[0].seed_ids.split()]

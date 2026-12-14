@@ -7,3 +7,5 @@ venv/
 .coverage
 .env
 .streamlit/secrets.toml
+
+.embedding-cache/

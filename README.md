@@ -92,6 +92,10 @@ The Streamlit app discovers groups from wording. The classification experiments 
 
 ## Survey comparison
 
+**[MiniLM vs OpenAI on the same 120 questions](docs/EMBEDDINGS.md)** · [All 59 paired results](examples/fourth-survey-openai/comparison.csv) · [Changed answers](examples/fourth-survey-openai/changes.csv)
+
+With OpenAI embeddings, K-means pair F1 rose from 0.583 to 0.879 and hybrid centroid accuracy rose from 97/120 to 113/120. The table below keeps the original MiniLM results across surveys.
+
 [Clustering benchmarks](docs/UNSUPERVISED.md) · [Original 56 runs](docs/ALL-RESULTS.md) · [Original metrics CSV](examples/comparison/metrics.csv) · [Inspect errors locally](examples/third-survey/index.html)
 
 **One configuration per method.** We selected the highest accuracy on survey two (S2, 18 questions) and kept that configuration for survey three (S3, 36 questions) and [survey four](docs/FOURTH-SURVEY.md) (S4, 120 questions). All surveys are synthetic. For clustering, which produces numbered groups, we used pair F1. [How we resolved ties](docs/ALL-RESULTS.md#selection-rule)
@@ -242,4 +246,5 @@ python -m unittest discover -v
 - [ ] **Add hard negative examples for each intent.** Choose questions that sound similar but measure different events. For example, “Was your refund approved?” is a hard negative for *Refund received*. Test whether these examples reduce confusion between related intents.
 - [x] **Freeze [survey four](data/fourth-survey/) before scoring.** The 120 questions and separate reference key are frozen, with 20 questions per intent. Keep this set out of example selection and tuning.
 - [x] **Run the [MiniLM benchmark](docs/FOURTH-SURVEY.md).** All 59 configurations used the same 120 questions.
-- [ ] **Compare embedding models and classifiers.** Compare MiniLM with OpenAI embeddings on survey four, then compare local and OpenAI classifiers separately. Freeze settings first and record quality, latency and cost.
+- [x] **[Compare embedding models](docs/EMBEDDINGS.md).** Replay survey four with OpenAI embeddings and fixed settings.
+- [ ] **Compare classifiers.** Hold retrieval fixed for local and OpenAI classifiers. Record quality, latency and cost.
