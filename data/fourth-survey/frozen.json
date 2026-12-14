@@ -1,0 +1,33 @@
+{
+  "survey": "fourth-survey",
+  "version": 1,
+  "frozen_on": "2026-12-14",
+  "baseline": "b1d8b1196f61b8735732f75d1c3c405cdf964fae",
+  "purpose": "Shared held-out evaluation dataset. Exclude these rows from seed selection, prompt design, hard negatives and tuning.",
+  "provenance": "Synthetic English questions and provisional intent labels written together by the AI assistant. No independent annotation.",
+  "input_fields": [
+    "question"
+  ],
+  "id_field": "id",
+  "reference_field": "reference_group",
+  "questions": 120,
+  "intents": 6,
+  "counts": {
+    "Arrival by promised date": 20,
+    "Elapsed delivery time": 20,
+    "Package condition": 20,
+    "Refund approval": 20,
+    "Refund processing time": 20,
+    "Refund received": 20
+  },
+  "reference_pairs": {
+    "total": 7140,
+    "same_intent": 1140,
+    "different_intent": 6000
+  },
+  "hash_format": "SHA-256 over UTF-8 CSV bytes with LF line endings",
+  "sha256": {
+    "blind-review.csv": "4fd37fe8c9e36296ab7dbad7fda29e7265bc9bf3cb54709f2541a3b35e05fe39",
+    "author-key.csv": "4165c866ded95fc84c74f0e457b6bd29020935e4747b7c514e98146673ff47ba"
+  }
+}
