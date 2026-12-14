@@ -4,6 +4,8 @@ Which survey questions measure the same thing? “Did your order arrive on time?
 
 [Run the demo](#set-up-and-run) · [Compare embeddings](#survey-comparison) · [Method diagrams](#how-each-method-works) · [Experiment walkthrough](docs/WALKTHROUGH.md) · [Repository guide](#repository-guide)
 
+**[How we’d approach 500,000 English survey questions](docs/500k-questions/README.md)** — A one-time project plan with pilot steps, evaluation criteria and estimated costs.
+
 ## Survey comparison
 
 We ran **MiniLM** (`all-MiniLM-L6-v2`) and **OpenAI** (`text-embedding-3-large`) on the same [120 frozen questions](data/fourth-survey/). We kept the [configuration chosen on survey two](docs/ALL-RESULTS.md#selection-rule) for each of the 18 methods. These synthetic questions and their reference labels await independent human review.

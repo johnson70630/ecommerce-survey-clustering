@@ -20,4 +20,4 @@
 | [11. Embedding models](EMBEDDINGS.md) | What changes when we swap MiniLM for OpenAI? | [59 paired results](../examples/fourth-survey/comparison.csv) · [Changed labels](../examples/fourth-survey/changes.csv) |
 | [12. Classifiers](CLASSIFIERS.md) | What changes when GPT-5.4 mini replaces Qwen on fixed routes? | [Review both decisions](../examples/fourth-survey/classifiers/review.csv) |
 
-[Browse all outputs](../examples/) · [Run the experiments](../experiments/) · [Survey data](../data/)
+[Plan for 500,000 questions](500k-questions/README.md) · [Browse all outputs](../examples/) · [Run the experiments](../experiments/) · [Survey data](../data/)
