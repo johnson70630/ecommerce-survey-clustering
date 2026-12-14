@@ -7,7 +7,7 @@ from math import isclose
 
 from experiments.paths import DATA, EXAMPLES, ROOT
 from experiments.reports.method_figures import figures
-from experiments.reports.structures import diagrams
+from experiments.reports.structures import diagrams, kmeans_diagram, linkage_diagram
 
 START = "<!-- comparison:start -->"
 END = "<!-- comparison:end -->"
@@ -170,8 +170,20 @@ def best_by_method(rows):
     return {name: max(group, key=selection_key) for name, group in groups.items()}
 
 
+def fixed_count_runs():
+    """Read the later baselines without changing the original 56-run replay."""
+    scores = {(r["survey"], r["method"]): r for r in read(EXAMPLES / "unsupervised/metrics.csv")}
+    names = {"complete_k": "Agglomerative clustering", "average_k": "Average linkage", "kmeans": "K-means"}
+    for code, title in names.items():
+        a, b = scores["S2", code], scores["S3", code]
+        if a["setting"] != b["setting"]:
+            raise ValueError(f"Different cluster counts for {code}")
+        yield dict(run=code, method=title, intents=None, seeds=None, setting=a["setting"],
+                   s2_accuracy=None, s2_pair_f1=float(a["f1"]), s3_pair_f1=float(b["f1"]))
+
+
 def overview(rows):
-    yield "| Method | Intents × seeds | Keyword weight / cutoff | S2 accuracy | S3 accuracy | Pair F1 · S2 → S3 |"
+    yield "| Method | Intents × seeds | Keywords / stopping rule | S2 accuracy | S3 accuracy | Pair F1 · S2 → S3 |"
     yield "| --- | ---: | ---: | ---: | ---: | ---: |"
     for row in rows:
         name = row["method"]
@@ -187,10 +199,11 @@ def overview(rows):
 
 def build(root=ROOT):
     rows = list(compare())
-    selected = best_by_method(rows)
+    selected = best_by_method([*rows, *fixed_count_runs()])
     structures = diagrams()
     charts = figures()
-    methods = ["Agglomerative clustering", *structures]
+    baselines = {"Average linkage": linkage_diagram(), "K-means": kmeans_diagram()}
+    methods = ["Agglomerative clustering", *baselines, *structures]
     if set(selected) != set(methods) or set(charts) != set(structures):
         raise ValueError("Every method needs a diagram")
     directory = root / "examples/comparison"
@@ -203,6 +216,8 @@ def build(root=ROOT):
             "[Best configuration per method](../README.md#survey-comparison) · "
             "[CSV with pair precision and recall](../examples/comparison/metrics.csv) · "
             "[Inspect individual errors locally](../examples/third-survey/index.html)", "",
+            "This is the original replay. The [fixed-count clustering comparison](UNSUPERVISED.md) "
+            "was added later and is included in the main README summary.", "",
             "Each row uses the same configuration on [survey two](SECOND-SURVEY.md) and "
             "[survey three](THIRD-SURVEY.md). Accuracy counts correct intent names. "
             "Δ pp is the change in accuracy in percentage points. Macro F1 weights each of the six "
@@ -224,12 +239,15 @@ def build(root=ROOT):
               for line in table(rows)], "", "## Worked decisions", ""]
     parts = [START, "", *overview(selected[name] for name in methods), "",
              "## How each method works", "",
-             "The [merge tree](#agglomerative-clustering) and hybrid clustering diagram show how groups form. "
+             "The [opening comparison](#unsupervised-clustering) and hybrid clustering diagram show how groups form. "
              "The other methods assign a new question to an existing intent. "
              "Follow **“Was the carton torn?”** through each diagram. Green marks the example path. "
              "The diagrams are schematic and show a subset of intents for clarity.", ""]
     drawings = root / "examples/methods"
     drawings.mkdir(exist_ok=True, parents=True)
+    for title, (svg, _) in baselines.items():
+        filename = title.lower().replace(" ", "-") + ".svg"
+        (drawings / filename).write_text(svg, encoding="utf-8")
     for title, (svg, caption) in structures.items():
         filename = title.lower().replace(" ", "-") + ".svg"
         (drawings / filename).write_text(svg, encoding="utf-8")

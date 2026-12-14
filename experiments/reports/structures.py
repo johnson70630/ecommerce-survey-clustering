@@ -287,3 +287,63 @@ def diagrams():
     ]:
         charts[title] = routed(title, mode, hybrid, caption)
     return charts
+
+
+def linkage_diagram():
+    """Contrast two linkage rules on a schematic pair of candidate merges."""
+    d = Diagram("Average linkage", "Complete linkage uses the largest cross-group distance. "
+                "Average linkage uses all cross-group distances equally.",
+                304, "Which question joins the pair next?")
+    d.headers((169, "Candidate distances"), (512, "Complete linkage"), (837, "Average linkage"))
+    for x, y, label in [(55, 133, "A"), (55, 251, "B"), (276, 133, "C"), (276, 251, "D")]:
+        color = BLUE if x == 55 else GREEN
+        d.dot(x, y, color, 16)
+        d.text(x, y + 6, label, 16, WHITE, bold=True)
+    d.path("M55 150 V234", BLUE, 4)
+    d.path("M72 133 H259 M72 251 H259 M70 141 L261 243 M70 243 L261 141", MID)
+    for x, y, label in [(165, 124, "0.20"), (165, 275, "0.34"),
+                        (101, 224, "0.40"), (101, 160, "0.34")]:
+        d.rect(x - 22, y - 16, 44, 21, WHITE, WHITE)
+        d.text(x, y, label, 15)
+    for x, picked in [(390, "D"), (712, "C")]:
+        rule = "max" if picked == "D" else "mean"
+        c = "0.40" if picked == "D" else "0.30"
+        d.text(x + 123, 141, f"C    {rule}(0.20, 0.40) = {c}", 17, INK)
+        d.text(x + 123, 179, f"D    {rule}(0.34, 0.34) = 0.34", 17, INK)
+        d.node(x, 232, f"Join {picked} to A + B", 246, GREEN, MINT)
+    d.text(500, 289, "A and B already form a group. C and D are farther apart than either proposed merge.", 15, MID)
+    return d.output()
+
+
+def kmeans_diagram():
+    """Show assignment and center updates for an illustrative K of two."""
+    d = Diagram("K-means", "Each question goes to the nearest center. Each center moves to "
+                "the mean of its assigned questions. Repeat until assignments stabilize.",
+                310, "How do the centers move?")
+    d.headers((164, "1   Start with two centers"), (500, "2   Assign each question"), (830, "3   Move to the means"))
+    # Two banks of four points with means at (−63, 175) and (63, 213).
+    points = [(-99, 155), (-68, 127), (-50, 198), (-35, 220),
+              (35, 171), (45, 242), (74, 201), (98, 238)]
+    for step, origin in enumerate((164, 500, 830)):
+        d.rect(origin - 127, 105, 254, 158, PALE, "#d1dfe2")
+        for i, (x, y) in enumerate(points):
+            color = BLUE if i < 4 else GREEN
+            cx, cy = (-99, 155) if i < 4 else (98, 238)
+            if step == 2:
+                cx, cy = (-63, 175) if i < 4 else (63, 213)
+            if step:
+                d.path(f"M{origin + x} {y} L{origin + cx} {cy}", color, 1.5, True)
+            d.dot(origin + x, y, color if step else LINE, 6)
+        for sign, color in [(-1, BLUE), (1, GREEN)]:
+            x, y = ((-99, 155) if sign < 0 else (98, 238))
+            if step == 2:
+                x, y = (sign * 63, 175 if sign < 0 else 213)
+            d.diamond(origin + x, y, color)
+    d.arrow(298, 185, 366, MID)
+    d.arrow(634, 185, 696, MID)
+    d.dot(134, 287, MID)
+    d.text(151, 293, "Question", 16, MID, "start")
+    d.diamond(311, 287, MID)
+    d.text(330, 293, "Center", 16, MID, "start")
+    d.text(721, 293, "Repeat steps 2 and 3 until stable.", 16, GREEN, bold=True)
+    return d.output()

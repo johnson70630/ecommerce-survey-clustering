@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
 from experiments.paths import EXAMPLES, ROOT
-from experiments.reports.comparison import END, START, best_by_method, build, compare, read
+from experiments.reports.comparison import END, START, best_by_method, build, compare, fixed_count_runs, read
 
 
 class ComparisonTests(unittest.TestCase):
@@ -25,8 +25,8 @@ class ComparisonTests(unittest.TestCase):
                     with self.subTest(path=relative):
                         self.assertEqual(path.read_bytes(), (ROOT / relative).read_bytes())
         targets = re.findall(r"^\| \[.*?\]\(#([^)]*)\)", body, re.MULTILINE)
-        self.assertEqual(len(targets), 16)
-        self.assertEqual(len(set(targets)), 16)
+        self.assertEqual(len(targets), 18)
+        self.assertEqual(len(set(targets)), 18)
         for target in set(targets):
             with self.subTest(method=target):
                 sections = re.split(r"^#{2,3} ", readme, flags=re.MULTILINE)
@@ -39,9 +39,10 @@ class ComparisonTests(unittest.TestCase):
                 self.assertIsNotNone(tree.find("{*}desc"))
 
     def test_selection_uses_survey_two_only(self):
-        runs = list(compare())
+        runs = [*compare(), *fixed_count_runs()]
         selected = best_by_method(runs)
-        self.assertEqual(len(selected), 16)
+        self.assertEqual(len(selected), 18)
+        self.assertEqual(selected["Agglomerative clustering"]["run"], "complete_k")
         self.assertEqual(selected["Hybrid centroid"]["run"], "kw10%_flat_centroid")
         self.assertEqual(selected["Hybrid clustering"]["run"], "cluster_kw20%_cut0.61")
         self.assertEqual(selected["Routed hybrid centroid"]["run"], "kw20%_routed_centroid")

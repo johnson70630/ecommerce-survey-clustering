@@ -70,6 +70,29 @@ We initially tried [0.40](../examples/first-survey/suggestions-threshold-0.40.cs
 
 The numbers identify membership. A reviewer supplies the name. [Step through the merges](../examples/first-survey/merge-explorer.html).
 
+#### What if we specify the group count?
+
+We added this comparison later and place it here because all three methods work without labeled seeds. We used the same normalized MiniLM vectors for each method within each survey. We supplied K = 5 for survey one and K = 6 for surveys two and three, based on the survey designs. The app’s original cutoff remains a separate baseline.
+
+**Complete linkage** can stop when K groups remain. **Average linkage** changes how we choose each merge. It averages every distance across the two proposed groups. A single distant pair therefore has less influence.
+
+![Complete and average linkage choose different neighbors for the same group](../examples/methods/average-linkage.svg)
+
+**K-means** starts with K centers, assigns each question to its nearest center and updates each center to the mean of its members. It can reassign a question on the next pass. An agglomerative merge is permanent.
+
+![Points move into groups as K-means updates the centers](../examples/methods/k-means.svg)
+
+On survey one, K-means grouped Q01, Q02 and Q03 together, recovering the opposite wording of “Was your delivery late?” It also pulled in Q04, which measures elapsed days. Getting five groups did not guarantee five correct measurements.
+
+| Pair F1 on all pairs | Survey one | Survey two | Survey three |
+| --- | ---: | ---: | ---: |
+| Complete linkage with the app cutoff | 0.571 | 0.105 | 0.043 |
+| Complete linkage at K | 0.545 | **0.522** | **0.532** |
+| Average linkage at K | 0.545 | **0.522** | 0.452 |
+| K-means | **0.762** | 0.486 | 0.450 |
+
+[Inspect the group memberships and trade-offs](UNSUPERVISED.md). If we do not know K, we still need a way to decide where to stop merging. That was the question behind the original threshold study.
+
 ### 3. Choose a cutoff and measure the trade-off
 
 We labeled [19 question pairs](../data/first-survey/labeled_pairs.csv) within the three subject areas. Ten should be together and nine separate. We tried 51 cutoffs from 0.30 to 0.80 in steps of 0.01.
@@ -449,11 +472,13 @@ Our two primary methods were **routed hybrid centroid** and **hybrid routing onl
 
 ### The final comparison
 
-We replayed 56 configurations, including repeated controls. This table shows one configuration per method using the [README selection rule](ALL-RESULTS.md#selection-rule). We picked by survey-two accuracy, using pair F1 to break ties. Clustering uses pair F1 alone. A dash marks a method that assigns group numbers without names. Every row uses the same settings across both surveys.
+We replayed 56 configurations, including repeated controls. This summary also includes the [later fixed-count comparison](UNSUPERVISED.md). It shows one configuration per method using the [README selection rule](ALL-RESULTS.md#selection-rule). We picked by survey-two accuracy, using pair F1 to break ties. Clustering uses pair F1 alone. A dash marks a method that assigns group numbers without names. Every row uses the same settings across both surveys.
 
 | Method | Survey two accuracy | Survey three accuracy | Pair F1 on survey two | Pair F1 on survey three |
 | --- | ---: | ---: | ---: | ---: |
-| [Agglomerative clustering](../README.md#agglomerative-clustering) | — | — | 0.105 | 0.043 |
+| [Complete linkage at K](../README.md#agglomerative-clustering) | — | — | 0.522 | 0.532 |
+| [Average linkage at K](../README.md#average-linkage) | — | — | 0.522 | 0.452 |
+| [K-means](../README.md#k-means) | — | — | 0.486 | 0.450 |
 | [Hybrid clustering](../README.md#hybrid-clustering) | — | — | 0.429 | 0.369 |
 | [Nearest seed](../README.md#nearest-seed) | 14/18 (77.8%) | 25/36 (69.4%) | 0.696 | 0.537 |
 | [Hybrid retrieval](../README.md#hybrid-retrieval) | 12/18 (66.7%) | 24/36 (66.7%) | 0.522 | 0.512 |
@@ -548,5 +573,6 @@ These items are planned and remain on hold. They have no reported scores.
 1. **Embed intent definitions.** Describe the measurement explicitly. For example, refund processing time measures the interval from authorization or issuance to the customer receiving the money. Compare the question with that definition and combine the signal with the existing centroid and keyword scores. Qwen already saw short definitions in its prompt. Here the definitions would become vectors in the centroid classifier.
 2. **Add hard negatives.** For *Refund processing time*, “How many days did the refund take?” is a positive example. “Was your refund approved?” and “Did the money reach your account?” are related questions that belong elsewhere. Test whether using these exclusions reduces confusion.
 3. **Validate on a fourth survey.** Write unseen questions across all six intents, freeze the labels and keep the sample out of tuning and example selection. Compare the baseline, the baseline with definitions and the version with both definitions and hard negatives. Measure accuracy, macro F1 and pair F1. Independent review would strengthen the reference labels.
+4. **Finish with the same benchmark for every method.** Use the same fourth-survey questions and reference labels across all runs, including the unsupervised methods above. Compare embedding models first, then hold retrieval fixed when comparing local and OpenAI classifiers. Record quality, latency and cost.
 
 [Track the TODOs](../README.md#to-do) · [Reproduce the experiments](../README.md#reproduce-the-comparisons) · [Return to the project](../README.md)

@@ -4,13 +4,31 @@ A Python and Streamlit demo for finding survey questions that may measure the sa
 
 [Full experiment walkthrough](docs/WALKTHROUGH.md) · [Compare both surveys](#survey-comparison) · [See each method](#how-each-method-works) · [Run the demo](#set-up-and-run) · [Repository guide](#repository-guide)
 
-## Agglomerative clustering
+## Unsupervised clustering
+
+Start with the same MiniLM vectors and no labeled examples. The app discovers how many groups to keep. For a controlled comparison we also gave three algorithms the same target count, five groups for survey one and six for surveys two and three.
+
+### Agglomerative clustering
 
 The app embeds question wording with `all-MiniLM-L6-v2`, then groups questions using cosine distance and complete-linkage agglomerative clustering. In the 12-question sample, a **0.30 distance cutoff** accepts four merges and leaves **eight groups**, including four singletons. The green branches show those four merges.
 
 ![Merge tree for the 12 sample questions, with four merges below the dashed 0.30 cutoff](examples/first-survey/merge-tree.svg)
 
 Complete linkage checks the farthest pair across two groups. The groups can merge only when that distance falls below the cutoff. [Step through the merges](examples/first-survey/merge-explorer.html) · [Compare results](#survey-comparison)
+
+### Average linkage
+
+Complete linkage uses the **largest** distance between members of two groups. Average linkage uses the **mean** of all those distances. In this example the two rules disagree about which question should join A and B next.
+
+![Complete linkage picks D while average linkage picks C for the same candidate distances](examples/methods/average-linkage.svg)
+
+### K-means
+
+Start with K centers, assign each question to its nearest center, then move each center to the mean of its members. Repeat until stable. The diagram uses two centers for clarity. K-means learns its centers from the questions being grouped.
+
+![K-means assigns questions to centers and moves each center to the mean of its group](examples/methods/k-means.svg)
+
+**Which method worked best?** K-means led on survey one. Both linkage rules tied on survey two. Complete linkage led on survey three. [Compare all four settings on the three surveys](docs/UNSUPERVISED.md) · [Inspect individual assignments](examples/unsupervised/assignments.csv)
 
 ## Set up and run
 
@@ -59,6 +77,7 @@ The Streamlit app discovers groups from wording. The classification experiments 
 
 | Question | Walkthrough | Evidence |
 | --- | --- | --- |
+| What changes when we specify the number of groups? | [Compare linkage rules and K-means](docs/UNSUPERVISED.md) | [All clustering metrics](examples/unsupervised/metrics.csv) |
 | Which questions merge when the cutoff changes? | [Step through the merge tree](examples/first-survey/merge-explorer.html) | [Threshold evaluation](docs/MILESTONE-3.md) |
 | Which labeled example wins for each new question? | [Inspect all five seed similarities](examples/first-survey/seed-explorer.html) | [Seven held-out assignments](docs/SEED-EXPERIMENT.md) |
 | How do both methods perform on a second survey? | [Explore the metric calculations](examples/second-survey/evaluation-explorer.html) | [Second-survey comparison](docs/SECOND-SURVEY.md) |
@@ -72,17 +91,19 @@ The Streamlit app discovers groups from wording. The classification experiments 
 
 ## Survey comparison
 
-[All 56 configurations and worked decisions](docs/ALL-RESULTS.md) · [Download metrics CSV](examples/comparison/metrics.csv) · [Inspect errors locally](examples/third-survey/index.html)
+[Clustering benchmarks](docs/UNSUPERVISED.md) · [Original 56 runs](docs/ALL-RESULTS.md) · [Original metrics CSV](examples/comparison/metrics.csv) · [Inspect errors locally](examples/third-survey/index.html)
 
 **One configuration per method.** We selected the highest accuracy on survey two (S2, 18 questions) and show that same configuration on survey three (S3, 36 questions). Both surveys are synthetic. For clustering, which produces numbered groups, we used pair F1. [How we resolved ties](docs/ALL-RESULTS.md#selection-rule)
 
-Select a method to see how it groups questions. **Intents × seeds** means labels × examples per label. Five-label methods lack *Refund processing time*, so their accuracy ceiling is 83.3%. Keyword weight is the share of TF-IDF wherever a method blends it with MiniLM. Only clustering uses a distance cutoff.
+Select a method to see how it groups questions. **Intents × seeds** means labels × examples per label. Five-label methods lack *Refund processing time*, so their accuracy ceiling is 83.3%. Keyword weight is the share of TF-IDF wherever a method blends it with MiniLM. Clustering stops at a distance cutoff or a target group count (k). The agglomerative row uses complete linkage. The app still defaults to 0.30.
 
 <!-- comparison:start -->
 
-| Method | Intents × seeds | Keyword weight / cutoff | S2 accuracy | S3 accuracy | Pair F1 · S2 → S3 |
+| Method | Intents × seeds | Keywords / stopping rule | S2 accuracy | S3 accuracy | Pair F1 · S2 → S3 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Agglomerative clustering](#agglomerative-clustering) | — | 0% / 0.30 | — | — | 0.105 → 0.043 |
+| [Agglomerative clustering](#agglomerative-clustering) | — | 0% / k=6 | — | — | 0.522 → 0.532 |
+| [Average linkage](#average-linkage) | — | 0% / k=6 | — | — | 0.522 → 0.452 |
+| [K-means](#k-means) | — | 0% / k=6 | — | — | 0.486 → 0.450 |
 | [Hybrid clustering](#hybrid-clustering) | — | 20% / 0.61 | — | — | 0.429 → 0.369 |
 | [Nearest seed](#nearest-seed) | 5 × 1 | 0% | 14/18 (77.8%) | 25/36 (69.4%) | 0.696 → 0.537 |
 | [Hybrid retrieval](#hybrid-retrieval) | 5 × 1 | 20% | 12/18 (66.7%) | 24/36 (66.7%) | 0.522 → 0.512 |
@@ -101,7 +122,7 @@ Select a method to see how it groups questions. **Intents × seeds** means label
 
 ## How each method works
 
-The [merge tree](#agglomerative-clustering) and hybrid clustering diagram show how groups form. The other methods assign a new question to an existing intent. Follow **“Was the carton torn?”** through each diagram. Green marks the example path. The diagrams are schematic and show a subset of intents for clarity.
+The [opening comparison](#unsupervised-clustering) and hybrid clustering diagram show how groups form. The other methods assign a new question to an existing intent. Follow **“Was the carton torn?”** through each diagram. Green marks the example path. The diagrams are schematic and show a subset of intents for clarity.
 
 ### Hybrid clustering
 
@@ -202,6 +223,7 @@ To rebuild the README summary, full results, CSV and diagrams from saved results
 From the activated Python environment, run the scripts below to regenerate the reports. The first runs download MiniLM, TinyBERT and about 3 GB of Qwen weights. To check the saved results without downloading model weights, run only the final command.
 
 ```sh
+python -m experiments.evaluate_unsupervised
 python -m experiments.evaluate_hybrid
 python -m experiments.evaluate_reranking
 python -m experiments.evaluate_few_shot
@@ -217,3 +239,4 @@ python -m unittest discover -v
 - [ ] **Test intent definitions in hybrid centroid classification.** Embed each intent’s definition and combine its similarity to the question with the existing seed and keyword scores. Compare against the current baseline on fresh questions, especially those that distinguish refund approval, receipt and processing time.
 - [ ] **Add hard negative examples for each intent.** Choose questions that sound similar but measure different events. For example, “Was your refund approved?” is a hard negative for *Refund received*. Test whether these examples reduce confusion between related intents.
 - [ ] **Create a fourth survey for validation.** Write fresh questions across all six intents and freeze the reference labels before scoring. Keep this survey out of example selection and tuning. Measure accuracy, macro F1 and pair F1 for the baseline, the baseline with intent definitions and the version with both definitions and hard negatives.
+- [ ] **Finish with a shared model benchmark.** Run every applicable method on the same held-out fourth survey. Compare MiniLM with OpenAI embeddings, then compare local and OpenAI classifiers separately. Freeze settings first and record quality, latency and cost.

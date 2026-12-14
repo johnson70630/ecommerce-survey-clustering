@@ -2,6 +2,8 @@
 
 [Best configuration per method](../README.md#survey-comparison) · [CSV with pair precision and recall](../examples/comparison/metrics.csv) · [Inspect individual errors locally](../examples/third-survey/index.html)
 
+This is the original replay. The [fixed-count clustering comparison](UNSUPERVISED.md) was added later and is included in the main README summary.
+
 Each row uses the same configuration on [survey two](SECOND-SURVEY.md) and [survey three](THIRD-SURVEY.md). Accuracy counts correct intent names. Δ pp is the change in accuracy in percentage points. Macro F1 weights each of the six reference intents equally. Pair F1 compares which questions belong together.
 
 The first seven runs cluster questions without assigning intent names. The app uses a 0.30 cutoff. Other clustering rows give keyword weight and cutoff calibrated on survey one. For classifiers, the setting identifies the study or keyword weight. Intents × seeds gives the number of labels and examples per label.

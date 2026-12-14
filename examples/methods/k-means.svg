@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>K-means</title><desc>Each question goes to the nearest center. Each center moves to the mean of its assigned questions. Repeat until assignments stabilize.</desc>
+<rect x="1" y="1" width="998" height="308" rx="14" fill="#ffffff" stroke="#dbe6e8"/>
+<rect x="22" y="17" width="6" height="26" rx="3" fill="#08735f" stroke="#08735f"/>
+<text x="42" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#17353d">How do the centers move?</text>
+<text x="972" y="35" text-anchor="end" font-size="15" font-weight="700" fill="#47636d">K-MEANS</text>
+<path d="M22 59 H978" stroke="#dbe6e8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="164" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">1   Start with two centers</text>
+<text x="500" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">2   Assign each question</text>
+<text x="830" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#47636d">3   Move to the means</text>
+<rect x="37" y="105" width="254" height="158" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<circle cx="65" cy="155" r="6" fill="#96aeb7"/>
+<circle cx="96" cy="127" r="6" fill="#96aeb7"/>
+<circle cx="114" cy="198" r="6" fill="#96aeb7"/>
+<circle cx="129" cy="220" r="6" fill="#96aeb7"/>
+<circle cx="199" cy="171" r="6" fill="#96aeb7"/>
+<circle cx="209" cy="242" r="6" fill="#96aeb7"/>
+<circle cx="238" cy="201" r="6" fill="#96aeb7"/>
+<circle cx="262" cy="238" r="6" fill="#96aeb7"/>
+<path d="M65 146 l9 9 -9 9 -9 -9Z" fill="#386ca0"/>
+<path d="M262 229 l9 9 -9 9 -9 -9Z" fill="#08735f"/>
+<rect x="373" y="105" width="254" height="158" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<path d="M401 155 L401 155" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="401" cy="155" r="6" fill="#386ca0"/>
+<path d="M432 127 L401 155" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="432" cy="127" r="6" fill="#386ca0"/>
+<path d="M450 198 L401 155" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="450" cy="198" r="6" fill="#386ca0"/>
+<path d="M465 220 L401 155" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="465" cy="220" r="6" fill="#386ca0"/>
+<path d="M535 171 L598 238" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="535" cy="171" r="6" fill="#08735f"/>
+<path d="M545 242 L598 238" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="545" cy="242" r="6" fill="#08735f"/>
+<path d="M574 201 L598 238" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="574" cy="201" r="6" fill="#08735f"/>
+<path d="M598 238 L598 238" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="598" cy="238" r="6" fill="#08735f"/>
+<path d="M401 146 l9 9 -9 9 -9 -9Z" fill="#386ca0"/>
+<path d="M598 229 l9 9 -9 9 -9 -9Z" fill="#08735f"/>
+<rect x="703" y="105" width="254" height="158" rx="8" fill="#f1f5f6" stroke="#d1dfe2"/>
+<path d="M731 155 L767 175" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="731" cy="155" r="6" fill="#386ca0"/>
+<path d="M762 127 L767 175" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="762" cy="127" r="6" fill="#386ca0"/>
+<path d="M780 198 L767 175" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="780" cy="198" r="6" fill="#386ca0"/>
+<path d="M795 220 L767 175" stroke="#386ca0" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="795" cy="220" r="6" fill="#386ca0"/>
+<path d="M865 171 L893 213" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="865" cy="171" r="6" fill="#08735f"/>
+<path d="M875 242 L893 213" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="875" cy="242" r="6" fill="#08735f"/>
+<path d="M904 201 L893 213" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="904" cy="201" r="6" fill="#08735f"/>
+<path d="M928 238 L893 213" stroke="#08735f" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="928" cy="238" r="6" fill="#08735f"/>
+<path d="M767 166 l9 9 -9 9 -9 -9Z" fill="#386ca0"/>
+<path d="M893 204 l9 9 -9 9 -9 -9Z" fill="#08735f"/>
+<path d="M298 185 H362" stroke="#47636d" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M358 180 l8 5 -8 5Z" fill="#47636d"/>
+<path d="M634 185 H692" stroke="#47636d" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M688 180 l8 5 -8 5Z" fill="#47636d"/>
+<circle cx="134" cy="287" r="6" fill="#47636d"/>
+<text x="151" y="293" text-anchor="start" font-size="16" font-weight="400" fill="#47636d">Question</text>
+<path d="M311 278 l9 9 -9 9 -9 -9Z" fill="#47636d"/>
+<text x="330" y="293" text-anchor="start" font-size="16" font-weight="400" fill="#47636d">Center</text>
+<text x="721" y="293" text-anchor="middle" font-size="16" font-weight="700" fill="#08735f">Repeat steps 2 and 3 until stable.</text>
+</svg>

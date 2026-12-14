@@ -7,7 +7,8 @@
 | Study | Question | Saved walkthrough |
 | --- | --- | --- |
 | [1. Human expectations](MILESTONE-1.md) | Which questions measure the same event? | [First survey](../data/first-survey/questions.csv) |
-| [2. Thresholds](MILESTONE-3.md) | Which merges should a reviewer accept? | [Merge tree](../examples/first-survey/merge-explorer.html) |
+| [2a. Unsupervised clustering](UNSUPERVISED.md) | How do complete linkage, average linkage and K-means group the same questions? | [Side-by-side assignments](../examples/unsupervised/assignments.csv) |
+| [2b. Thresholds](MILESTONE-3.md) | Which merges should a reviewer accept? | [Merge tree](../examples/first-survey/merge-explorer.html) |
 | [3. Nearest seed](SEED-EXPERIMENT.md) | Can one example per intent guide assignment? | [Seed similarities](../examples/first-survey/seed-explorer.html) |
 | [4. Second survey](SECOND-SURVEY.md) | How well do the groups transfer to new questions? | [Pair and intent metrics](../examples/second-survey/evaluation-explorer.html) |
 | [5. Hybrid search](HYBRID.md) | When do keyword overlap and reranking help? | [Score breakdown](../examples/reranking/hybrid-mechanics.html) |
